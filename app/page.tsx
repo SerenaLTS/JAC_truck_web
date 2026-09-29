@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X, ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -61,11 +61,72 @@ const solutions = [
 ];
 
 export default function Home() {
+  const pageRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root || !('IntersectionObserver' in window)) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const animations = new Set<Animation>();
+    let observer: IntersectionObserver | undefined;
+    const setup = () => {
+      observer?.disconnect();
+      animations.forEach((animation) => animation.cancel());
+      animations.clear();
+      if (preference.matches) return;
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            observer?.unobserve(target);
+            const siblings = Array.from(target.parentElement?.children ?? []);
+            const stagger = target.matches(
+              '.solution, .story, .partner-grid > article',
+            )
+              ? (siblings.indexOf(target) % 3) * 85
+              : 0;
+            const animation = target.animate(
+              [
+                { opacity: 0, transform: 'translateY(24px)' },
+                { opacity: 1, transform: 'translateY(0)' },
+              ],
+              {
+                duration: 650,
+                delay: stagger,
+                easing: 'cubic-bezier(.22,1,.36,1)',
+                fill: 'backwards',
+              },
+            );
+            animations.add(animation);
+            animation.onfinish = () => animations.delete(animation);
+          });
+        },
+        { threshold: 0.08 },
+      );
+      root
+        .querySelectorAll(
+          '.intro > .container, .gallery, .section-heading, #benefits h2, .benefits-grid, .partner-grid > article, .model-row, .solution, .test-drive > .container, .story, .contact-grid > div, .enquiry-form',
+        )
+        .forEach((element) => observer?.observe(element));
+    };
+    setup();
+    preference.addEventListener('change', setup);
+    return () => {
+      observer?.disconnect();
+      animations.forEach((animation) => animation.cancel());
+      preference.removeEventListener('change', setup);
+    };
+  }, []);
   const [menu, setMenu] = useState(false);
   const [sent, setSent] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
   const go = () =>
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    document
+      .getElementById('contact')
+      ?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
+      });
   return (
     <>
       <div className="announcement">JAC. Built for the road ahead.</div>
@@ -112,7 +173,7 @@ export default function Home() {
           </Button>
         </div>
       </header>
-      <main id="home">
+      <main id="home" ref={pageRef}>
         <section className="hero" aria-label="JAC Fleet, ready for business">
           <picture>
             <source media="(max-width: 600px)" srcSet="/images/hero.webp" />

@@ -893,3 +893,140 @@ select:focus-visible {
     animation: none !important;
   }
 }
+
+/* Motion system: one-time entrances and subtle interactive feedback. */
+:root {
+  --jac-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --jac-motion-fast: 240ms;
+  --jac-motion-image: 700ms;
+}
+.hero {
+  overflow: hidden;
+}
+.hero img {
+  animation: jac-hero-in 1400ms var(--jac-ease) both;
+}
+@keyframes jac-hero-in {
+  from {
+    opacity: 0.65;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.btn {
+  transition:
+    transform var(--jac-motion-fast) var(--jac-ease),
+    background 240ms,
+    box-shadow 240ms;
+}
+.btn svg,
+.text-link svg,
+.solution a svg,
+.story a svg {
+  transition: transform var(--jac-motion-fast) var(--jac-ease);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn:focus-visible svg,
+.text-link:focus-visible svg,
+.solution a:focus-visible svg,
+.story a:focus-visible svg {
+  transform: translateX(3px);
+}
+.benefit-image,
+.story {
+  overflow: hidden;
+}
+.benefit-image img,
+.story img,
+.model-row img {
+  transition: transform var(--jac-motion-image) var(--jac-ease);
+}
+.story img {
+  transform-origin: center;
+}
+.solution {
+  transition:
+    transform 350ms var(--jac-ease),
+    border-color 350ms,
+    box-shadow 350ms;
+}
+.enquiry-form input,
+.enquiry-form select,
+.newsletter input {
+  transition:
+    border-color 240ms,
+    box-shadow 240ms;
+}
+.enquiry-form input:focus,
+.enquiry-form select:focus {
+  border-color: var(--jac-red);
+  box-shadow: 0 0 0 3px rgb(215 25 32 / 7%);
+}
+.main-nav a::after {
+  transition: width 300ms var(--jac-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover svg,
+  .text-link:hover svg,
+  .solution a:hover svg,
+  .story a:hover svg {
+    transform: translateX(3px);
+  }
+  .btn-red:hover {
+    box-shadow: 0 7px 18px rgb(215 25 32 / 18%);
+  }
+  .solution:hover {
+    transform: translateY(-5px);
+    border-color: #aaa;
+    box-shadow: 0 12px 26px rgb(28 31 35 / 7%);
+  }
+  .benefit-image:hover img {
+    transform: scale(1.035);
+  }
+  .story:hover img {
+    transform: scale(1.035);
+  }
+  .model-row:hover img {
+    transform: translateY(-5px) scale(1.015);
+  }
+}
+@media (max-width: 760px) {
+  .main-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition:
+      opacity 220ms,
+      transform 300ms var(--jac-ease),
+      visibility 220ms;
+  }
+  .main-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero img,
+  .btn,
+  .btn svg,
+  .text-link svg,
+  .solution,
+  .solution a svg,
+  .story img,
+  .story a svg,
+  .benefit-image img,
+  .model-row img {
+    transform: none !important;
+  }
+}
