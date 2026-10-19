@@ -1,11 +1,33 @@
+/* Same Montserrat font files served by the JAC Hunter reference page. */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/Montserrat-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/Montserrat-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/Montserrat-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
 /* JAC reference style system. Framework-independent styles for reuse.
    Colours and proportions are interpreted from the supplied screenshot.
    Import this file after any CSS reset. */
 :root {
-  --jac-red: #d71920;
-  --jac-red-hover: #b9131a;
+  --jac-accent: #d71920;
+  --jac-accent-hover: #b9131a;
   --jac-charcoal: #1c1f23;
-  --jac-nav: #262827;
+  --jac-nav: #1c1f23;
   --jac-ink: #3b3c3f;
   --jac-muted: #767779;
   --jac-surface: #f3f3f3;
@@ -15,6 +37,7 @@
   --jac-container: 1120px;
   --jac-radius: 999px;
   --jac-space: 8px;
+  --jac-font: 'Montserrat', Arial, Helvetica, sans-serif;
   --background: #fff;
   --foreground: #3b3c3f;
   --primary: #d71920;
@@ -32,7 +55,7 @@ html {
 }
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--jac-font);
   color: var(--jac-ink);
   background: #fff;
   font-size: 14px;
@@ -68,8 +91,8 @@ p {
 }
 h1,
 h2 {
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  letter-spacing: normal;
   line-height: 1.15;
 }
 h1 {
@@ -79,6 +102,7 @@ h2 {
   font-size: clamp(28px, 2.8vw, 38px);
 }
 h3 {
+  font-weight: 600;
   font-size: 19px;
   line-height: 1.35;
 }
@@ -96,7 +120,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--jac-red);
+  outline: 3px solid var(--jac-accent);
   outline-offset: 5px;
 }
 .container {
@@ -114,7 +138,7 @@ select:focus-visible {
 }
 .eyebrow {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   margin-bottom: 18px;
@@ -147,12 +171,12 @@ select:focus-visible {
 .btn:hover {
   transform: translateY(-2px);
 }
-.btn-red {
-  background: var(--jac-red);
+.btn-primary {
+  background: var(--jac-accent);
   color: #fff;
 }
-.btn-red:hover {
-  background: var(--jac-red-hover);
+.btn-primary:hover {
+  background: var(--jac-accent-hover);
 }
 .btn-outline {
   border-color: #aaa;
@@ -210,6 +234,7 @@ select:focus-visible {
   white-space: nowrap;
 }
 .brand strong {
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 27px;
   line-height: 1;
   font-style: italic;
@@ -217,17 +242,21 @@ select:focus-visible {
   letter-spacing: -2px;
 }
 .brand span {
-  font-size: 9px;
-  letter-spacing: 0.05em;
+  font-family: var(--jac-font);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
 }
 .main-nav {
   display: flex;
-  gap: 30px;
+  gap: clamp(24px, 2.6vw, 50px);
   margin-left: auto;
   margin-right: auto;
 }
 .main-nav a {
-  font-size: 11px;
+  font-family: var(--jac-font);
+  font-size: 18px;
+  line-height: 1.4;
   font-weight: 600;
   position: relative;
 }
@@ -241,7 +270,7 @@ select:focus-visible {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--jac-red);
+  background: var(--jac-accent);
   transition: width 0.2s;
 }
 .main-nav a:hover:after {
@@ -315,7 +344,7 @@ select:focus-visible {
   align-items: flex-end;
   font-size: 30px;
   line-height: 1.15;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
   grid-column: 3;
   grid-row: 2;
@@ -384,7 +413,7 @@ select:focus-visible {
 }
 .partner-number {
   font-size: 10px;
-  color: var(--jac-red);
+  color: var(--jac-accent);
   letter-spacing: 0.12em;
 }
 .partner-grid h3 {
@@ -964,7 +993,7 @@ select:focus-visible {
 }
 .enquiry-form input:focus,
 .enquiry-form select:focus {
-  border-color: var(--jac-red);
+  border-color: var(--jac-accent);
   box-shadow: 0 0 0 3px rgb(215 25 32 / 7%);
 }
 .main-nav a::after {
@@ -977,7 +1006,7 @@ select:focus-visible {
   .story a:hover svg {
     transform: translateX(3px);
   }
-  .btn-red:hover {
+  .btn-primary:hover {
     box-shadow: 0 7px 18px rgb(215 25 32 / 18%);
   }
   .solution:hover {
@@ -1028,5 +1057,22 @@ select:focus-visible {
   .benefit-image img,
   .model-row img {
     transform: none !important;
+  }
+}
+
+/* Compact desktop navigation keeps the larger reference typography in bounds. */
+@media (min-width: 761px) and (max-width: 1200px) {
+  .main-nav {
+    gap: 18px;
+  }
+  .main-nav a {
+    font-size: 14px;
+  }
+  .site-header {
+    gap: 20px;
+    padding-inline: 22px;
+  }
+  .dealer-link {
+    display: none;
   }
 }

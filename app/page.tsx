@@ -120,13 +120,11 @@ export default function Home() {
   const [sent, setSent] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
   const go = () =>
-    document
-      .getElementById('contact')
-      ?.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'instant'
-          : 'smooth',
-      });
+    document.getElementById('contact')?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth',
+    });
   return (
     <>
       <div className="announcement">JAC. Built for the road ahead.</div>
@@ -153,7 +151,7 @@ export default function Home() {
           ))}
         </nav>
         <div className="header-actions">
-          <a className="btn btn-red btn-small" href="#contact">
+          <a className="btn btn-primary btn-small" href="#contact">
             Book a test drive
           </a>
           <a
@@ -313,7 +311,7 @@ export default function Home() {
                   <li>Comfort and technology for every journey</li>
                   <li>Accessories to suit your work</li>
                 </ul>
-                <a href="#contact" className="btn btn-red">
+                <a href="#contact" className="btn btn-primary">
                   Explore the T9 <ArrowUpRight size={14} />
                 </a>
               </div>
@@ -334,7 +332,7 @@ export default function Home() {
                   <li>A modern, connected cabin</li>
                   <li>Explore options for your fleet</li>
                 </ul>
-                <a href="#contact" className="btn btn-red">
+                <a href="#contact" className="btn btn-primary">
                   Discover Hunter <ArrowUpRight size={14} />
                 </a>
               </div>
@@ -354,7 +352,7 @@ export default function Home() {
                 One vehicle or a whole fleet. Let’s find the right fit for your
                 business.
               </p>
-              <a className="btn btn-red" href="#contact">
+              <a className="btn btn-primary" href="#contact">
                 Speak with our Fleet Team
               </a>
             </div>
@@ -484,7 +482,7 @@ export default function Home() {
                   <option>General enquiry</option>
                 </select>
               </label>
-              <Button type="submit" className="btn btn-red">
+              <Button type="submit" className="btn btn-primary">
                 {sent ? (
                   <>
                     <Check size={16} />

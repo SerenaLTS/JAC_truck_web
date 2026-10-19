@@ -11,5 +11,5 @@
   --color-ring: var(--primary);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: var(--jac-font);
 }

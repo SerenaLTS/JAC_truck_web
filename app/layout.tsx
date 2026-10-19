@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   description:
     'Explore the JAC range and discover a fleet solution built around your business. Homepage concept demo.',
   openGraph: {
-    images: ['/og.png'],
+    images: ['/images/hero-fleet-desktop.webp'],
     title: 'JAC Motors | Drive Your Business Further',
     description: 'A working partner for every day. Explore the JAC fleet.',
   },
   twitter: {
-    images: ['/og.png'],
+    images: ['/images/hero-fleet-desktop.webp'],
     card: 'summary_large_image',
     title: 'JAC Motors | Drive Your Business Further',
     description: 'A working partner for every day. Explore the JAC fleet.',
