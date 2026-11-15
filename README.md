@@ -25,3 +25,15 @@ Verified from https://jacute.com.au/models/jac-hunter/ on 2026-09-30 using compu
 Public HTML, CSS and delivered JavaScript can be inspected; this does not recover the vendor’s original components, build project, backend or CMS.
 
 The black-and-red theme uses `--jac-accent` / `--jac-accent-hover` and `.btn-primary`; neutral cream accents complement the red and charcoal palette.
+
+## JAC Trucks frontend (November 2026)
+- `/`: information-first Trucks homepage.
+- `/models`: one page for N45EV / N65EV, including `#n45ev`, `#n65ev`, `#brochure`.
+- `/assurance`, `/about`: independent information pages.
+- `/contact?tab=fleet-evaluation` and `/contact?tab=eoi`: accessible tabbed forms, with native required/email/postcode validation. Fleet evaluation adds company and fleet-size fields. Each tab retains its draft while switching; no entries are transmitted or persisted.
+- `/privacy`, `/legal`: explicitly marked placeholders pending approved copy.
+- `/sitemap`: links to the complete frontend.
+- Shared footer links to the supplied JAC Trucks Australia LinkedIn page. Fixed bottom bar provides Brochure / EOI.
+- Brochure PDF, final product specifications, approved assurance/legal/privacy text and destination enquiry email remain to be supplied. No Ute specifications or warranty promises are used for Trucks.
+- `/visual` remains an archived previous Ute concept and is not linked from the Trucks navigation.
+- Local browser automation was unavailable during this update; build, typecheck and HTTP-rendered route/deep-link checks were used. Interactive visual/mobile QA remains outstanding.

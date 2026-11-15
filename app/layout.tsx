@@ -4,19 +4,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     'https://jac-fleet-home-demo.fine-leaf-7000.chatgpt.site',
   ),
-  title: 'JAC Motors | Drive Your Business Further',
+  title: 'JAC Trucks Australia | N45EV / N65EV',
   description:
-    'Explore the JAC range and discover a fleet solution built around your business. Homepage concept demo.',
+    'Explore JAC Trucks N45EV and N65EV, assurance and fleet enquiries. Frontend website preview.',
   openGraph: {
-    images: ['/images/hero-fleet-desktop.webp'],
-    title: 'JAC Motors | Drive Your Business Further',
-    description: 'A working partner for every day. Explore the JAC fleet.',
+    title: 'JAC Trucks Australia',
+    description: 'N45EV / N65EV · Fleet evaluation · Expression of interest',
+    images: [],
   },
   twitter: {
-    images: ['/images/hero-fleet-desktop.webp'],
-    card: 'summary_large_image',
-    title: 'JAC Motors | Drive Your Business Further',
-    description: 'A working partner for every day. Explore the JAC fleet.',
+    card: 'summary',
+    title: 'JAC Trucks Australia',
+    description: 'Explore the electric truck range.',
+    images: [],
   },
 };
 export default function RootLayout({
