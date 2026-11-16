@@ -27,7 +27,7 @@ export default function Home() {
           </a>
         </div>
         </div>
-        <PhotoPlaceholder title="Your truck. At work." suggestion="Suggested photo: N45EV / N65EV in an Australian working environment." />
+        <PhotoPlaceholder title="Your truck. At work." ratio="21:9" suggestion="Suggested photo: a wide landscape of N45EV / N65EV in an Australian working environment." />
       </section>
       <nav className="truck-quick-nav" aria-label="Explore JAC Trucks">
         <span>QUICK LINKS</span>

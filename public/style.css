@@ -2338,7 +2338,6 @@ select:focus-visible {
 }
 
 /* Reserved photography spaces: replace with approved truck assets. */
-.truck-home-with-photo,
 .truck-model-with-photo,
 .truck-about-with-photo {
   display: grid;
@@ -2388,4 +2387,17 @@ select:focus-visible {
 @media (max-width: 800px) {
   .truck-home-with-photo, .truck-model-with-photo, .truck-about-with-photo { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .truck-photo-center { font-size: 15px; }
+}
+
+/* A full-width panoramic hero image for the homepage. */
+.truck-home-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+.truck-home-with-photo .truck-photo-center { font-size: 22px; }
+.truck-home-with-photo .truck-photo-frame { min-height: 250px; }
+@media (max-width: 800px) {
+  .truck-home-with-photo { gap: 30px; }
+  .truck-home-with-photo .truck-photo-center { font-size: 17px; }
 }

@@ -3,7 +3,7 @@ import { ImageIcon } from 'lucide-react';
 export function PhotoPlaceholder({ title, suggestion, ratio = '4:3' }: {
   title: string;
   suggestion: string;
-  ratio?: '4:3' | '3:2';
+  ratio?: '4:3' | '3:2' | '21:9';
 }) {
   return (
     <figure className="truck-photo-placeholder">
