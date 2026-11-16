@@ -1,3 +1,4 @@
+import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
 import { ArrowUpRight, FileText } from 'lucide-react';
 import {
@@ -20,6 +21,8 @@ export default function Models() {
         <a href="#specifications">Specifications</a>
         <a href="#brochure">Brochure</a>
       </nav>
+      <div className="truck-model-with-photo">
+      <PhotoPlaceholder title="N45EV / N65EV" suggestion="Suggested photo: a clear front three-quarter view of the truck, with the full vehicle visible." />
       <section className="truck-model-panel" id="overview">
         <span id="n45ev" className="truck-anchor-alias" aria-hidden="true" />
         <span id="n65ev" className="truck-anchor-alias" aria-hidden="true" />
@@ -49,6 +52,7 @@ export default function Models() {
           <ArrowUpRight size={16} />
         </a>
       </section>
+      </div>
       <section className="truck-brochure" id="brochure">
         <FileText size={27} />
         <div>

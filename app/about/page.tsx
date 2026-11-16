@@ -1,3 +1,4 @@
+import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
 import { TruckShell, PageHeading, fleetHref } from '@/components/trucks/shell';
@@ -10,6 +11,7 @@ export default function About() {
       <PageHeading eyebrow="ABOUT US" title="JAC Trucks Australia.">
         A place to explore your next step in electric trucking.
       </PageHeading>
+      <div className="truck-about-with-photo">
       <section className="truck-editorial">
         <h2>Start with your business.</h2>
         <p>
@@ -32,6 +34,8 @@ export default function About() {
           </a>
         </div>
       </section>
+      <PhotoPlaceholder title="The people behind your truck." suggestion="Suggested photo: the JAC Trucks Australia team, or a truck at your depot." ratio="3:2" />
+      </div>
       <section className="truck-callout">
         <div>
           <h2>Stay connected.</h2>

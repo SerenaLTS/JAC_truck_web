@@ -1,9 +1,11 @@
+import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { TruckShell, fleetHref, eoiHref } from '@/components/trucks/shell';
 export default function Home() {
   return (
     <TruckShell>
-      <section className="truck-home-intro">
+      <section className="truck-home-intro truck-home-with-photo">
+        <div className="truck-home-copy">
         <p className="eyebrow">JAC TRUCKS AUSTRALIA</p>
         <h1>
           Your next move.
@@ -24,6 +26,8 @@ export default function Home() {
             <ArrowUpRight size={16} />
           </a>
         </div>
+        </div>
+        <PhotoPlaceholder title="Your truck. At work." suggestion="Suggested photo: N45EV / N65EV in an Australian working environment." />
       </section>
       <nav className="truck-quick-nav" aria-label="Explore JAC Trucks">
         <span>QUICK LINKS</span>

@@ -1606,7 +1606,8 @@ select:focus-visible {
   line-height: 1.15;
   letter-spacing: -0.025em;
 }
-.truck-home-intro > p:not(.eyebrow) {
+.truck-home-intro > p:not(.eyebrow),
+.truck-home-copy > p:not(.eyebrow) {
   margin-top: 24px;
   font-size: 15px;
   line-height: 1.85;
@@ -2137,7 +2138,8 @@ select:focus-visible {
   .truck-home-intro h1 {
     font-size: 39px;
   }
-  .truck-home-intro > p:not(.eyebrow) {
+  .truck-home-intro > p:not(.eyebrow),
+.truck-home-copy > p:not(.eyebrow) {
     font-size: 14px;
   }
   .truck-desktop-break {
@@ -2333,4 +2335,57 @@ select:focus-visible {
     700 20px/1 Arial,
     sans-serif;
   letter-spacing: -1px;
+}
+
+/* Reserved photography spaces: replace with approved truck assets. */
+.truck-home-with-photo,
+.truck-model-with-photo,
+.truck-about-with-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+}
+.truck-home-with-photo .truck-desktop-break { display: none; }
+.truck-photo-placeholder { margin: 0; min-width: 0; }
+.truck-photo-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0ee;
+  border: 1px solid #e2e2df;
+  color: #777974;
+  overflow: hidden;
+}
+.truck-photo-label {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  padding-left: 12px;
+  border-left: 2px solid var(--jac-accent);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+}
+.truck-photo-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 55px 24px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+}
+.truck-photo-center svg { opacity: .6; }
+.truck-photo-ratio { position: absolute; bottom: 20px; right: 24px; font-size: 10px; letter-spacing: .7px; }
+.truck-photo-placeholder figcaption { margin-top: 12px; color: #777; font-size: 11px; line-height: 1.7; }
+.truck-model-with-photo { align-items: start; margin-bottom: 40px; gap: 32px; }
+.truck-model-with-photo .truck-model-panel { margin: 0; }
+.truck-about-with-photo { padding: 20px 0 64px; }
+.truck-about-with-photo .truck-editorial { padding: 0; }
+@media (max-width: 800px) {
+  .truck-home-with-photo, .truck-model-with-photo, .truck-about-with-photo { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .truck-photo-center { font-size: 15px; }
 }
