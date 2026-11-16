@@ -40,3 +40,6 @@ The black-and-red theme uses `--jac-accent` / `--jac-accent-hover` and `.btn-pri
 
 ## Single model update
 N45EV / N65EV is presented as one model, with one homepage card and one model overview at `/models`. Section links are `#overview`, `#specifications`, `#brochure`; old model anchors remain aliases to the same overview. Both contact forms omit the redundant model choice; EOI refers to N45EV / N65EV. The legacy model query parameter is ignored and removed when switching tabs.
+
+## Font loading
+Montserrat 400/500/600 is preloaded from the shared HTML head with matching anonymous CORS font requests. `font-display: optional` prevents a late fallback-to-Montserrat swap; slow first loads may retain the fallback for that page view. No JavaScript font gate hides content. Safari cold-cache visual verification remains outstanding because browser tooling is unavailable.

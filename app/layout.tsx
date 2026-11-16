@@ -26,6 +26,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        {['Regular', 'Medium', 'SemiBold'].map((weight) => (
+          <link
+            key={weight}
+            rel="preload"
+            href={`/fonts/Montserrat-${weight}.woff2`}
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+        ))}
+      </head>
       <body>{children}</body>
     </html>
   );

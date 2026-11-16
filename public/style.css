@@ -1,24 +1,25 @@
-/* Same Montserrat font files served by the JAC Hunter reference page. */
+/* Local Montserrat faces are preloaded in app/layout.tsx. Optional prevents
+   late font swaps on slow connections without hiding page content. */
 @font-face {
   font-family: 'Montserrat';
   src: url('/fonts/Montserrat-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: 'Montserrat';
   src: url('/fonts/Montserrat-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: 'Montserrat';
   src: url('/fonts/Montserrat-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 /* JAC reference style system. Framework-independent styles for reuse.
    Colours and proportions are interpreted from the supplied screenshot.
