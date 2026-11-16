@@ -55,50 +55,32 @@ export function TruckShell({ children }: { children: React.ReactNode }) {
       <main id="main-content" className="truck-main">
         {children}
       </main>
-      <footer className="truck-footer">
-        <div className="truck-footer-top">
-          <div>
-            <a href="/" className="truck-logo" aria-label="JAC Trucks home">
-              <img src="/images/jac-trucks-logo.png" alt="JAC Trucks" />
-            </a>
-            <p>
-              Electric trucks. A conversation
-              <br />
-              about your next move.
-            </p>
-          </div>
-          <div>
-            <h2>Information</h2>
-            <a href="/privacy">Privacy</a>
-            <a href="/legal">Legal</a>
-            <a href="/sitemap">Sitemap</a>
-          </div>
-          <div>
-            <h2>Contact</h2>
-            <a href={fleetHref}>Fleet evaluation</a>
-            <a href={eoiHref}>Expression of interest</a>
-            <a href="/contact">Contact JAC Trucks</a>
-          </div>
-          <div>
-            <h2>Social media</h2>
+      <footer className="truck-footer truck-footer-reference">
+        <div className="truck-footer-inner">
+          <div className="truck-footer-social-row">
             <a
-              className="truck-social"
+              className="truck-footer-linkedin"
               href="https://www.linkedin.com/company/jac-trucks-australia/home/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="JAC Trucks Australia on LinkedIn (opens in a new tab)"
+              title="JAC Trucks Australia on LinkedIn"
             >
-              <span className="truck-linkedin-mark" aria-hidden="true">
-                in
-              </span>
-              LinkedIn
-              <ArrowUpRight size={14} />
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span aria-hidden="true">in</span>
             </a>
           </div>
-        </div>
-        <div className="truck-footer-bottom">
-          <span>© {new Date().getFullYear()} JAC Trucks Australia</span>
-          <span>Website preview</span>
+          <div className="truck-footer-utility">
+            <p>
+              © {new Date().getFullYear()} JAC Trucks Australia. All Rights
+              Reserved.
+            </p>
+            <nav aria-label="Footer navigation">
+              <a href="/privacy">Privacy</a>
+              <a href="/legal">Legal</a>
+              <a href="/sitemap">Sitemap</a>
+              <a href="/contact">Contact</a>
+            </nav>
+          </div>
         </div>
       </footer>
       <nav className="truck-bottom-bar" aria-label="Quick actions">

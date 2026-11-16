@@ -2311,3 +2311,81 @@ select:focus-visible {
     height: 14px;
   }
 }
+
+/* Ute reference footer styling, retaining the Trucks-only information structure. */
+.truck-footer.truck-footer-reference {
+  background: #181b20;
+  color: #ccc;
+  padding: 72px 40px 80px;
+  border-top: 4px solid #383838;
+}
+.truck-footer-inner {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.truck-footer-social-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 52px;
+}
+.truck-footer-reference .truck-footer-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  background: #c7c5b8;
+  color: #181b20;
+  transition: background 180ms;
+}
+.truck-footer-reference .truck-footer-linkedin:hover {
+  background: #e7e5d7;
+  text-decoration: none;
+}
+.truck-footer-linkedin span {
+  font:
+    700 20px/1 Arial,
+    sans-serif;
+  letter-spacing: -1px;
+}
+.truck-footer-utility {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.truck-footer-reference .truck-footer-utility p {
+  color: #ccc;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+.truck-footer-utility nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 42px;
+}
+.truck-footer-utility nav a {
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 400;
+}
+.truck-footer-utility nav a:hover {
+  color: #fff;
+}
+@media (max-width: 800px) {
+  .truck-footer.truck-footer-reference {
+    padding: 48px 22px 50px;
+  }
+  .truck-footer-social-row {
+    margin-bottom: 34px;
+  }
+  .truck-footer-utility {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .truck-footer-utility nav {
+    gap: 28px;
+  }
+}
