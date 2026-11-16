@@ -1926,15 +1926,10 @@ select:focus-visible {
   display: flex;
   gap: 40px;
   align-items: center;
+  justify-content: flex-end;
   box-shadow: 0 5px 24px #0002;
 }
-.truck-bottom-bar > span {
-  margin-right: auto;
-  color: #bbb;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-}
-.truck-bottom-bar > a {
+.truck-bottom-bar > a:not(.btn) {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1942,14 +1937,6 @@ select:focus-visible {
 }
 .truck-bottom-bar > a > svg {
   color: #e62b32;
-}
-.truck-bottom-bar .truck-bottom-eoi {
-  background: var(--jac-accent);
-  padding: 11px 30px;
-  border-radius: 99px;
-}
-.truck-bottom-bar .truck-bottom-eoi svg {
-  color: white;
 }
 .truck-contact-tabs {
   display: block;
@@ -2085,7 +2072,7 @@ select:focus-visible {
   .truck-nav a {
     font-size: 13px;
   }
-  .truck-header .btn {
+  :is(.truck-header, .truck-bottom-bar) .btn {
     font-size: 11px;
     padding-inline: 18px;
   }
@@ -2106,7 +2093,7 @@ select:focus-visible {
     width: 165px;
     margin-right: auto;
   }
-  .truck-header .btn {
+  :is(.truck-header, .truck-bottom-bar) .btn {
     min-height: 38px;
     padding: 10px 15px;
     font-size: 10px;
@@ -2234,12 +2221,6 @@ select:focus-visible {
     min-height: 64px;
     padding: 10px 18px;
   }
-  .truck-bottom-bar > span {
-    display: none;
-  }
-  .truck-bottom-bar > a:first-of-type {
-    margin-right: auto;
-  }
   .truck-site {
     padding-bottom: 94px;
   }
@@ -2266,7 +2247,7 @@ select:focus-visible {
   .truck-header .truck-logo {
     width: 135px;
   }
-  .truck-header .btn {
+  :is(.truck-header, .truck-bottom-bar) .btn {
     padding-inline: 12px;
     font-size: 9px;
   }
@@ -2314,4 +2295,19 @@ select:focus-visible {
 }
 .truck-anchor-alias {
   display: block;
+}
+
+@media (max-width: 520px) {
+  .truck-bottom-bar {
+    gap: 14px;
+    padding-inline: 12px;
+  }
+  .truck-bottom-bar > a:not(.btn) {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .truck-bottom-bar > a:not(.btn) svg {
+    width: 14px;
+    height: 14px;
+  }
 }

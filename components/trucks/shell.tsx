@@ -102,14 +102,16 @@ export function TruckShell({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
       <nav className="truck-bottom-bar" aria-label="Quick actions">
-        <span>JAC TRUCKS AUSTRALIA</span>
         <a href="/models#brochure">
           <FileText size={17} />
           Brochure
         </a>
-        <a href={eoiHref} className="truck-bottom-eoi">
+        <a href={eoiHref}>
           EOI
           <ArrowUpRight size={16} />
+        </a>
+        <a className="btn btn-primary truck-header-cta" href={fleetHref}>
+          Fleet evaluation
         </a>
       </nav>
     </div>
