@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   ),
   title: 'JAC Trucks Australia | N45EV / N65EV',
   description:
-    'Explore JAC Trucks N45EV and N65EV, assurance and fleet enquiries. Frontend website preview.',
+    'Explore JAC Trucks N45EV / N65EV, assurance and fleet enquiries. Frontend website preview.',
   openGraph: {
     title: 'JAC Trucks Australia',
     description: 'N45EV / N65EV · Fleet evaluation · Expression of interest',
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary',
     title: 'JAC Trucks Australia',
-    description: 'Explore the electric truck range.',
+    description: 'Explore the N45EV / N65EV electric truck.',
     images: [],
   },
 };

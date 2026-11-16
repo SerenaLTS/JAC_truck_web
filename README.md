@@ -37,3 +37,6 @@ The black-and-red theme uses `--jac-accent` / `--jac-accent-hover` and `.btn-pri
 - Brochure PDF, final product specifications, approved assurance/legal/privacy text and destination enquiry email remain to be supplied. No Ute specifications or warranty promises are used for Trucks.
 - `/visual` remains an archived previous Ute concept and is not linked from the Trucks navigation.
 - Local browser automation was unavailable during this update; build, typecheck and HTTP-rendered route/deep-link checks were used. Interactive visual/mobile QA remains outstanding.
+
+## Single model update
+N45EV / N65EV is presented as one model, with one homepage card and one model overview at `/models`. Section links are `#overview`, `#specifications`, `#brochure`; old model anchors remain aliases to the same overview. Both contact forms omit the redundant model choice; EOI refers to N45EV / N65EV. The legacy model query parameter is ignored and removed when switching tabs.

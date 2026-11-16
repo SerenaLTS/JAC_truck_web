@@ -11,12 +11,12 @@ export default function Home() {
           Made electric.
         </h1>
         <p>
-          Explore N45EV and N65EV, learn about ownership support,
+          Explore N45EV / N65EV, learn about ownership support,
           <br className="truck-desktop-break" /> or talk to us about your fleet.
         </p>
         <div className="truck-actions">
           <a className="btn btn-primary" href="/models">
-            Explore the models
+            Explore the truck
             <ArrowRight size={16} />
           </a>
           <a className="truck-text-link" href={fleetHref}>
@@ -48,25 +48,23 @@ export default function Home() {
         <div className="truck-section-heading">
           <span className="truck-index">01</span>
           <div>
-            <h2>Meet the range.</h2>
-            <p>Two models. One place to start.</p>
+            <h2>Meet N45EV / N65EV.</h2>
+            <p>Your next step in electric trucking.</p>
           </div>
           <a className="truck-text-link" href="/models">
-            View models
+            View model
             <ArrowUpRight size={16} />
           </a>
         </div>
-        <div className="truck-home-models">
-          {['N45EV', 'N65EV'].map((model) => (
-            <a href={`/models#${model.toLowerCase()}`} key={model}>
-              <span className="eyebrow">ELECTRIC TRUCK</span>
-              <h3>{model}</h3>
-              <span>
-                Explore model information
-                <ArrowUpRight size={18} />
-              </span>
-            </a>
-          ))}
+        <div className="truck-home-models truck-single-model">
+          <a href="/models#overview">
+            <span className="eyebrow">ELECTRIC TRUCK</span>
+            <h3>N45EV / N65EV</h3>
+            <span>
+              Explore model information
+              <ArrowUpRight size={18} />
+            </span>
+          </a>
         </div>
       </section>
       <section className="truck-home-section truck-home-directory">

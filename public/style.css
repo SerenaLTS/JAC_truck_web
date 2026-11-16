@@ -2305,3 +2305,13 @@ select:focus-visible {
   width: 17px;
   text-align: center;
 }
+.truck-home-models.truck-single-model {
+  grid-template-columns: 1fr;
+}
+.truck-model-panel #specifications,
+.truck-anchor-alias {
+  scroll-margin-top: 120px;
+}
+.truck-anchor-alias {
+  display: block;
+}

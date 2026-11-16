@@ -5,15 +5,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 
 type Tab = 'fleet-evaluation' | 'eoi';
-function EnquiryForm({
-  kind,
-  initialModel,
-  topic,
-}: {
-  kind: Tab;
-  initialModel: string;
-  topic: string;
-}) {
+function EnquiryForm({ kind, topic }: { kind: Tab; topic: string }) {
   const [submitted, setSubmitted] = useState(false);
   return (
     <form
@@ -28,7 +20,7 @@ function EnquiryForm({
       <p className="truck-form-intro">
         {kind === 'fleet-evaluation'
           ? 'Tell us about your business and your fleet evaluation requirements.'
-          : 'Register your interest in the JAC Trucks electric range.'}
+          : 'Register your interest in the JAC Trucks N45EV / N65EV.'}
       </p>
       <div className="truck-form-grid">
         <label>
@@ -80,16 +72,6 @@ function EnquiryForm({
             maxLength={4}
             required
           />
-        </label>
-        <label>
-          Model of Interest
-          <select name="model" defaultValue={initialModel}>
-            <option value="">Please select</option>
-            <option>N45EV</option>
-            <option>N65EV</option>
-            <option>Both models</option>
-            <option>Not sure yet</option>
-          </select>
         </label>
         {kind === 'fleet-evaluation' && (
           <>
@@ -160,8 +142,6 @@ export default function ContactForm() {
   const query = useSearchParams();
   const router = useRouter();
   const tab: Tab = query.get('tab') === 'eoi' ? 'eoi' : 'fleet-evaluation';
-  const rawModel = query.get('model') ?? '';
-  const model = ['N45EV', 'N65EV'].includes(rawModel) ? rawModel : '';
   return (
     <Tabs
       className="truck-contact-tabs"
@@ -169,6 +149,7 @@ export default function ContactForm() {
       onValueChange={(value) => {
         const params = new URLSearchParams(query.toString());
         params.set('tab', String(value));
+        params.delete('model');
         router.replace(`/contact?${params.toString()}`, { scroll: false });
       }}
     >
@@ -177,18 +158,10 @@ export default function ContactForm() {
         <TabsTrigger value="eoi">EOI</TabsTrigger>
       </TabsList>
       <TabsContent value="fleet-evaluation" keepMounted>
-        <EnquiryForm
-          kind="fleet-evaluation"
-          initialModel={model}
-          topic={query.get('topic') ?? ''}
-        />
+        <EnquiryForm kind="fleet-evaluation" topic={query.get('topic') ?? ''} />
       </TabsContent>
       <TabsContent value="eoi" keepMounted>
-        <EnquiryForm
-          kind="eoi"
-          initialModel={model}
-          topic={query.get('topic') ?? ''}
-        />
+        <EnquiryForm kind="eoi" topic={query.get('topic') ?? ''} />
       </TabsContent>
     </Tabs>
   );

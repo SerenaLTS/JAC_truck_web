@@ -13,7 +13,7 @@ export default function About() {
       <section className="truck-editorial">
         <h2>Start with your business.</h2>
         <p>
-          Every operation has different requirements. Explore N45EV and N65EV,
+          Every operation has different requirements. Explore N45EV / N65EV,
           review ownership information, and tell us what you need from your next
           truck.
         </p>
