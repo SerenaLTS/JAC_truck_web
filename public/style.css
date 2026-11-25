@@ -2450,7 +2450,9 @@ select:focus-visible {
   width: 100%;
 }
 .truck-main:has(> .truck-photo-hero)
-  > :not(.truck-photo-hero):not(.truck-history-panel) {
+  > :not(.truck-photo-hero):not(.truck-history-panel):not(
+    .truck-range-carousel
+  ) {
   width: min(1200px, calc(100% - 80px));
   margin-inline: auto;
 }
@@ -2535,7 +2537,9 @@ select:focus-visible {
 }
 @media (max-width: 800px) {
   .truck-main:has(> .truck-photo-hero)
-    > :not(.truck-photo-hero):not(.truck-history-panel) {
+    > :not(.truck-photo-hero):not(.truck-history-panel):not(
+      .truck-range-carousel
+    ) {
     width: calc(100% - 44px);
   }
 }
@@ -2575,4 +2579,132 @@ select:focus-visible {
   color: #fff;
   font-size: clamp(1rem, 1.4vw, 1.5rem);
   line-height: 1.75;
+}
+
+/* Full-width, centered vehicle carousel with adjacent slides in view. */
+.truck-range-carousel {
+  width: 100%;
+  padding: 56px 0 40px;
+  background: #fff;
+  color: var(--jac-charcoal);
+}
+.truck-range-carousel h2 {
+  margin: 0 24px 40px;
+  text-align: center;
+  font-size: clamp(1.875rem, 2.7vw, 3rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.truck-range-stage {
+  position: relative;
+}
+.truck-range-viewport {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.truck-range-track {
+  display: flex;
+}
+.truck-range-slide {
+  flex: 0 0 26%;
+  min-width: 0;
+  margin-right: 3.5%;
+}
+.truck-range-slide a {
+  display: block;
+  border-radius: 18px;
+}
+.truck-range-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.truck-range-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 88%);
+  border: 1px solid #e1e1e1;
+  color: #181b20;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 8%);
+}
+.truck-range-control:hover {
+  background: #fff;
+}
+.truck-range-prev {
+  left: 20px;
+}
+.truck-range-next {
+  right: 20px;
+}
+.truck-range-dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 28px;
+}
+.truck-range-dots button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.truck-range-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #d2d2d2;
+}
+.truck-range-dots button[aria-current='true'] span {
+  background: #181b20;
+}
+.truck-range-carousel a:focus-visible,
+.truck-range-carousel button:focus-visible {
+  outline: 2px solid var(--jac-accent);
+  outline-offset: 3px;
+}
+.truck-range-slide a:focus-visible {
+  outline-offset: -4px;
+}
+@media (max-width: 1000px) {
+  .truck-range-slide {
+    flex-basis: 40%;
+    margin-right: 4%;
+  }
+}
+@media (max-width: 600px) {
+  .truck-range-carousel {
+    padding: 40px 0 28px;
+  }
+  .truck-range-carousel h2 {
+    margin-bottom: 24px;
+  }
+  .truck-range-slide {
+    flex-basis: 80%;
+    margin-right: 4%;
+  }
+  .truck-range-control {
+    width: 40px;
+    height: 40px;
+  }
+  .truck-range-prev {
+    left: 8px;
+  }
+  .truck-range-next {
+    right: 8px;
+  }
+  .truck-range-dots {
+    margin-top: 18px;
+  }
 }

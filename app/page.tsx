@@ -1,3 +1,4 @@
+import { TruckRangeCarousel } from '@/components/trucks/range-carousel';
 import { ArrowUpRight } from 'lucide-react';
 import { TruckShell, fleetHref, eoiHref } from '@/components/trucks/shell';
 export default function Home() {
@@ -35,6 +36,7 @@ export default function Home() {
           </p>
         </div>
       </section>
+      <TruckRangeCarousel />
       <nav className="truck-quick-nav" aria-label="Explore JAC Trucks">
         <span>QUICK LINKS</span>
         <a href="/models">
