@@ -36,3 +36,7 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# Local review screenshots and original supplied photograph
+/screesnshot/
+/JAC_N45_EV_Truck_Static Image.jpeg

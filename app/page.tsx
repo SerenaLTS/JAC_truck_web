@@ -1,33 +1,27 @@
-import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { TruckShell, fleetHref, eoiHref } from '@/components/trucks/shell';
 export default function Home() {
   return (
     <TruckShell>
-      <section className="truck-home-intro truck-home-with-photo">
-        <div className="truck-home-copy">
-        <p className="eyebrow">JAC TRUCKS AUSTRALIA</p>
-        <h1>
-          Your next move.
-          <br />
-          Made electric.
-        </h1>
-        <p>
-          Explore N45EV / N65EV, learn about ownership support,
-          <br className="truck-desktop-break" /> or talk to us about your fleet.
-        </p>
-        <div className="truck-actions">
+      <section className="truck-photo-hero" aria-labelledby="truck-hero-title">
+        <img
+          className="truck-photo-hero-image"
+          src="/images/jac-n45-ev-hero.jpeg"
+          alt="White JAC N45 EV electric truck at an Australian port"
+          width={2048}
+          height={1366}
+          fetchPriority="high"
+          loading="eager"
+        />
+        <div className="truck-photo-hero-content">
+          <h1 id="truck-hero-title">The electric truck with serious range</h1>
+          <p>
+            The EV truck you can drive on a car licence - Launching early 2027
+          </p>
           <a className="btn btn-primary" href="/models">
-            Explore the truck
-            <ArrowRight size={16} />
-          </a>
-          <a className="truck-text-link" href={fleetHref}>
-            Fleet evaluation
-            <ArrowUpRight size={16} />
+            Explore
           </a>
         </div>
-        </div>
-        <PhotoPlaceholder title="Your truck. At work." ratio="21:9" suggestion="Suggested photo: a wide landscape of N45EV / N65EV in an Australian working environment." />
       </section>
       <nav className="truck-quick-nav" aria-label="Explore JAC Trucks">
         <span>QUICK LINKS</span>
