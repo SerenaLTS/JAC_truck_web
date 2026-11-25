@@ -2449,13 +2449,7 @@ select:focus-visible {
 .truck-main:has(> .truck-photo-hero) {
   width: 100%;
 }
-.truck-main:has(> .truck-photo-hero)
-  > :not(.truck-photo-hero):not(.truck-history-panel):not(
-    .truck-range-carousel
-  ) {
-  width: min(1200px, calc(100% - 80px));
-  margin-inline: auto;
-}
+
 .truck-photo-hero {
   position: relative;
   isolation: isolate;
@@ -2533,14 +2527,6 @@ select:focus-visible {
   }
   .truck-photo-hero p {
     margin: 14px 0 20px;
-  }
-}
-@media (max-width: 800px) {
-  .truck-main:has(> .truck-photo-hero)
-    > :not(.truck-photo-hero):not(.truck-history-panel):not(
-      .truck-range-carousel
-    ) {
-    width: calc(100% - 44px);
   }
 }
 
