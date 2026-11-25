@@ -1501,7 +1501,7 @@ select:focus-visible {
 .truck-site {
   color: #17191f;
   background: #fff;
-  padding-bottom: 110px;
+  padding-bottom: 0;
   font-family: var(--jac-font);
 }
 .truck-site h1,
@@ -2827,5 +2827,58 @@ select:focus-visible {
 @media (max-width: 360px) {
   .truck-contact-panel-fields {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Stop the action bar above Contact; the dark footer reaches the page edge. */
+.truck-site {
+  padding-bottom: 0;
+}
+.truck-footer {
+  width: 100%;
+  margin: 0;
+  background: #181b20;
+  padding-bottom: 40px;
+}
+.truck-action-dock {
+  position: relative;
+  width: 100%;
+  min-height: 70px;
+}
+.truck-bottom-bar {
+  --dock-gap: 16px;
+}
+.truck-bottom-bar.is-floating {
+  position: fixed;
+  bottom: var(--dock-gap);
+}
+.truck-bottom-bar.is-docked {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.truck-footer [data-reveal] {
+  transition:
+    opacity 520ms ease-out,
+    transform 520ms ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.truck-footer [data-reveal='pending'] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.truck-footer [data-reveal='visible'],
+.truck-footer [data-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .truck-footer [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

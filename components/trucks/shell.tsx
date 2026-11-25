@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Menu, X, FileText, ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -12,9 +12,92 @@ export const truckLinks = [
   ['About JAC Trucks', '/about'],
   ['Contact', '/contact'],
 ];
-export function TruckShell({ children }: { children: React.ReactNode }) {
+export function TruckShell({
+  children,
+  contactPanel,
+}: {
+  children: React.ReactNode;
+  contactPanel?: React.ReactNode;
+}) {
   const path = usePathname();
   const [menu, setMenu] = useState(false);
+  const [floating, setFloating] = useState(false);
+  const dockRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const dock = dockRef.current;
+    const bar = barRef.current;
+    if (!dock || !bar) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      // Reserve the same height in normal flow so docking never shifts content.
+      dock.style.height = `${bar.getBoundingClientRect().height}px`;
+      const bottomGap =
+        Number.parseFloat(
+          getComputedStyle(bar).getPropertyValue('--dock-gap'),
+        ) || 16;
+      setFloating(
+        dock.getBoundingClientRect().bottom > window.innerHeight - bottomGap,
+      );
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    observer.observe(bar);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [path]);
+
+  useEffect(() => {
+    const footer = footerRef.current;
+    if (!footer || !('IntersectionObserver' in window)) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) return;
+    const items = Array.from(
+      footer.querySelectorAll<HTMLElement>(
+        '.truck-footer-top > div, .truck-footer-bottom',
+      ),
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset.reveal = 'visible';
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.08 },
+    );
+    items.forEach((item, index) => {
+      if (item.getBoundingClientRect().top >= window.innerHeight) {
+        item.dataset.reveal = 'pending';
+        item.style.setProperty(
+          '--reveal-delay',
+          `${Math.min(index, 3) * 60}ms`,
+        );
+        observer.observe(item);
+      }
+    });
+    return () => {
+      observer.disconnect();
+      items.forEach((item) => {
+        delete item.dataset.reveal;
+      });
+    };
+  }, [path]);
   return (
     <div className="truck-site">
       <a className="truck-skip" href="#main-content">
@@ -55,7 +138,27 @@ export function TruckShell({ children }: { children: React.ReactNode }) {
       <main id="main-content" className="truck-main">
         {children}
       </main>
-      <footer className="truck-footer">
+      <div className="truck-action-dock" ref={dockRef}>
+        <nav
+          ref={barRef}
+          className={`truck-bottom-bar${floating ? ' is-floating' : ' is-docked'}`}
+          aria-label="Quick actions"
+        >
+          <a href="/models#brochure">
+            <FileText size={17} />
+            Brochure
+          </a>
+          <a href={eoiHref}>
+            EOI
+            <ArrowUpRight size={16} />
+          </a>
+          <a className="btn btn-primary truck-header-cta" href={fleetHref}>
+            Fleet evaluation
+          </a>
+        </nav>
+      </div>
+      {contactPanel}
+      <footer className="truck-footer" ref={footerRef}>
         <div className="truck-footer-top">
           <div>
             <a href="/" className="truck-logo" aria-label="JAC Trucks home">
@@ -98,19 +201,6 @@ export function TruckShell({ children }: { children: React.ReactNode }) {
           <span>Website preview</span>
         </div>
       </footer>
-      <nav className="truck-bottom-bar" aria-label="Quick actions">
-        <a href="/models#brochure">
-          <FileText size={17} />
-          Brochure
-        </a>
-        <a href={eoiHref}>
-          EOI
-          <ArrowUpRight size={16} />
-        </a>
-        <a className="btn btn-primary truck-header-cta" href={fleetHref}>
-          Fleet evaluation
-        </a>
-      </nav>
     </div>
   );
 }

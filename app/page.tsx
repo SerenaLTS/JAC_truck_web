@@ -3,7 +3,7 @@ import { TruckRangeCarousel } from '@/components/trucks/range-carousel';
 import { TruckShell } from '@/components/trucks/shell';
 export default function Home() {
   return (
-    <TruckShell>
+    <TruckShell contactPanel={<TruckContactPanel />}>
       <section className="truck-photo-hero" aria-labelledby="truck-hero-title">
         <img
           className="truck-photo-hero-image"
@@ -37,7 +37,6 @@ export default function Home() {
         </div>
       </section>
       <TruckRangeCarousel />
-      <TruckContactPanel />
     </TruckShell>
   );
 }
