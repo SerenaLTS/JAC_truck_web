@@ -2449,7 +2449,8 @@ select:focus-visible {
 .truck-main:has(> .truck-photo-hero) {
   width: 100%;
 }
-.truck-main:has(> .truck-photo-hero) > :not(.truck-photo-hero) {
+.truck-main:has(> .truck-photo-hero)
+  > :not(.truck-photo-hero):not(.truck-history-panel) {
   width: min(1200px, calc(100% - 80px));
   margin-inline: auto;
 }
@@ -2532,7 +2533,35 @@ select:focus-visible {
   }
 }
 @media (max-width: 800px) {
-  .truck-main:has(> .truck-photo-hero) > :not(.truck-photo-hero) {
+  .truck-main:has(> .truck-photo-hero)
+    > :not(.truck-photo-hero):not(.truck-history-panel) {
     width: calc(100% - 44px);
   }
+}
+
+/* JAC History: a full-width slate panel directly following the hero. */
+.truck-history-panel {
+  position: relative;
+  width: 100%;
+  background: #303b46;
+  color: #fff;
+  padding: clamp(56px, 6vw, 100px) clamp(24px, 4.2vw, 80px);
+}
+.truck-history-content {
+  max-width: 1000px;
+}
+.truck-history-panel h2 {
+  margin: 0;
+  color: #ff525b;
+  font-size: clamp(1.875rem, 2.7vw, 3rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.truck-history-panel p {
+  margin: 24px 0 0;
+  max-width: 940px;
+  color: #fff;
+  font-size: clamp(1rem, 1.4vw, 1.5rem);
+  line-height: 1.75;
 }
