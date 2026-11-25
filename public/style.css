@@ -2552,7 +2552,7 @@ select:focus-visible {
 }
 .truck-history-panel h2 {
   margin: 0;
-  color: #ff525b;
+  color: var(--jac-accent);
   font-size: clamp(1.875rem, 2.7vw, 3rem);
   font-weight: 500;
   line-height: 1.2;
