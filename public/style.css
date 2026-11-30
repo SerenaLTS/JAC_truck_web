@@ -1542,8 +1542,8 @@ select:focus-visible {
   top: 10px;
 }
 .truck-header {
-  min-height: 90px;
-  padding: 20px 40px;
+  min-height: 104px;
+  padding: 24px 40px;
   display: flex;
   align-items: center;
   gap: 32px;
@@ -1558,6 +1558,9 @@ select:focus-visible {
   width: 220px;
   flex-shrink: 0;
 }
+.truck-header .truck-logo {
+  width: 240px;
+}
 .truck-logo img {
   width: 100%;
   height: auto;
@@ -1571,7 +1574,7 @@ select:focus-visible {
 }
 .truck-nav a {
   position: relative;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -2065,7 +2068,8 @@ select:focus-visible {
     padding-inline: 25px;
     gap: 20px;
   }
-  .truck-logo {
+  .truck-logo,
+  .truck-header .truck-logo {
     width: 180px;
   }
   .truck-nav {
