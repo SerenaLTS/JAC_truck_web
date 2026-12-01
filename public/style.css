@@ -2449,21 +2449,28 @@ select:focus-visible {
   }
 }
 
-/* Full-bleed truck photography immediately below the main navigation. */
-.truck-main:has(> .truck-photo-hero) {
+/* Full-width banner slideshow, using the supplied 512:213 composition. */
+.truck-hero-carousel {
+  position: relative;
   width: 100%;
+  background: #111315;
+  color: white;
 }
-
+.truck-hero-viewport {
+  overflow: hidden;
+}
+.truck-hero-track {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
 .truck-photo-hero {
   position: relative;
   isolation: isolate;
+  flex: 0 0 100%;
+  min-width: 0;
+  aspect-ratio: 512 / 213;
   display: flex;
   align-items: flex-end;
-  min-height: 0;
-  height: auto;
-  aspect-ratio: 2048 / 1200;
-  background: #262c32;
-  color: #fff;
   overflow: hidden;
 }
 .truck-photo-hero-image {
@@ -2473,25 +2480,28 @@ select:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom;
 }
 .truck-photo-hero::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(0deg, #111315 0%, rgb(17 19 21 / 0) 24%),
-    linear-gradient(90deg, rgb(0 0 0 / 58%), transparent 72%),
-    linear-gradient(0deg, rgb(0 0 0 / 68%), transparent 65%);
+  background: linear-gradient(
+    0deg,
+    #111315 0%,
+    rgb(0 0 0 / 70%) 15%,
+    transparent 48%
+  );
 }
 .truck-photo-hero-content {
   width: 100%;
-  padding: 20px clamp(24px, 4.2vw, 80px);
+  padding: 24px clamp(32px, 4.2vw, 80px) 48px;
 }
-.truck-photo-hero h1 {
+.truck-photo-hero h1,
+.truck-photo-hero h2 {
   max-width: none;
-  color: #fff;
+  margin: 0;
+  color: white;
   font-size: clamp(1.75rem, 2.4vw, 2.875rem);
   font-weight: 500;
   line-height: 1.16;
@@ -2501,7 +2511,7 @@ select:focus-visible {
 .truck-photo-hero p {
   max-width: none;
   margin: 10px 0 18px;
-  color: #fff;
+  color: white;
   font-size: clamp(1rem, 1.15vw, 1.25rem);
   line-height: 1.65;
 }
@@ -2509,28 +2519,84 @@ select:focus-visible {
   min-width: 132px;
   min-height: 48px;
 }
-@media (max-width: 1100px) {
+.truck-hero-arrow {
+  position: absolute;
+  top: 44%;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 78%);
+  color: #181b20;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.truck-hero-prev {
+  left: 10px;
+}
+.truck-hero-next {
+  right: 10px;
+}
+.truck-hero-pagination {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+}
+.truck-hero-pagination button {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 0;
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.truck-hero-pagination span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 45%);
+}
+.truck-hero-pagination [aria-current] span {
+  background: white;
+}
+.truck-hero-carousel button:focus-visible,
+.truck-hero-carousel a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
   .truck-photo-hero {
     aspect-ratio: auto;
-    min-height: calc(66.7vw + 190px);
-    background: #111315;
+    padding-top: 41.6%;
   }
   .truck-photo-hero-image {
     height: auto;
-    object-fit: contain;
-    object-position: center top;
+    aspect-ratio: 512 / 213;
   }
   .truck-photo-hero::before {
-    background: linear-gradient(to bottom, transparent 35%, #111315 70%);
+    background: linear-gradient(to bottom, transparent, #111315);
+    top: 20vw;
+    height: 22vw;
+    bottom: auto;
   }
   .truck-photo-hero-content {
-    padding: 28px 24px;
+    padding: 12px 24px 56px;
   }
-  .truck-photo-hero h1 {
+  .truck-photo-hero h1,
+  .truck-photo-hero h2 {
     font-size: clamp(1.75rem, 4vw, 2.5rem);
   }
-  .truck-photo-hero p {
-    margin: 14px 0 20px;
+  .truck-hero-arrow {
+    top: 20.8vw;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
   }
 }
 
