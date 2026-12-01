@@ -2450,6 +2450,11 @@ select:focus-visible {
 }
 
 /* Full-width banner slideshow, using the supplied 512:213 composition. */
+.truck-main:has(> .truck-hero-carousel) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
 .truck-hero-carousel {
   position: relative;
   width: 100%;
