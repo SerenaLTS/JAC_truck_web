@@ -11,11 +11,7 @@ export function TruckContactPanel() {
       aria-labelledby="truck-contact-panel-title"
     >
       <div className="truck-contact-panel-inner">
-        <h2 id="truck-contact-panel-title">
-          Start the Conversation.
-          <br />
-          Talk to the JAC Trucks team.
-        </h2>
+        <h2 id="truck-contact-panel-title">Talk to the JAC Truck team</h2>
         <form
           className="truck-contact-panel-form"
           onChange={() => setSubmitted(false)}
