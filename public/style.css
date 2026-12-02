@@ -3477,7 +3477,7 @@ select:focus-visible {
   padding: 32px 0;
   border-top: 1px solid #dedfe1;
 }
-.truck-safety-features svg {
+.truck-safety-features .truck-safety-icon {
   width: 52px;
   height: 52px;
   flex-shrink: 0;
@@ -3502,7 +3502,7 @@ select:focus-visible {
   .truck-safety-features li {
     padding: 24px 0;
   }
-  .truck-safety-features svg {
+  .truck-safety-features .truck-safety-icon {
     width: 44px;
     height: 44px;
   }
@@ -3533,13 +3533,13 @@ select:focus-visible {
   --jac-accent-hover: #1b5d9f;
   --primary: #2474c6;
 }
-.truck-safety-features svg {
+.truck-safety-features .truck-safety-icon {
   width: 72px;
   height: 60px;
   color: #2474c6;
 }
 @media (max-width: 600px) {
-  .truck-safety-features svg {
+  .truck-safety-features .truck-safety-icon {
     width: 60px;
     height: 50px;
   }
@@ -3552,4 +3552,16 @@ select:focus-visible {
 .truck-main:has(> .truck-model-video) .btn-primary {
   --jac-accent: #d71920;
   --jac-accent-hover: #b9131a;
+}
+
+/* Original PNG alpha shapes, tinted without changing the source files. */
+.truck-safety-icon {
+  display: block;
+  background-color: #2474c6;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
 }

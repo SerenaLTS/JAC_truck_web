@@ -1,19 +1,16 @@
-import {
-  BrakingIcon,
-  LaneIcon,
-  CruiseIcon,
-  VisionIcon,
-  AirbagIcon,
-  HillIcon,
-} from './safety-icons';
-
 const features = [
-  { icon: BrakingIcon, title: 'Autonomous Emergency Braking System (AEBS)' },
-  { icon: LaneIcon, title: 'Lane Departure Warning System (LDWS)' },
-  { icon: CruiseIcon, title: 'Cruise Control' },
-  { icon: VisionIcon, title: '360 Degree Vision' },
-  { icon: AirbagIcon, title: 'Dual Airbags' },
-  { icon: HillIcon, title: 'Hill Start Assist' },
+  {
+    icon: '/images/safety/braking.png',
+    title: 'Autonomous Emergency Braking System (AEBS)',
+  },
+  {
+    icon: '/images/safety/lane.png',
+    title: 'Lane Departure Warning System (LDWS)',
+  },
+  { icon: '/images/safety/cruise.png', title: 'Cruise Control' },
+  { icon: '/images/safety/360-vision.png', title: '360 Degree Vision' },
+  { icon: '/images/safety/airbags.png', title: 'Dual Airbags' },
+  { icon: '/images/safety/hill-start.png', title: 'Hill Start Assist' },
 ];
 
 export function TruckSafetyPanel() {
@@ -31,9 +28,16 @@ export function TruckSafetyPanel() {
         and other road users.
       </p>
       <ul className="truck-safety-features">
-        {features.map(({ icon: Icon, title }) => (
+        {features.map(({ icon, title }) => (
           <li key={title}>
-            <Icon />
+            <span
+              className="truck-safety-icon"
+              aria-hidden="true"
+              style={{
+                maskImage: `url(${icon})`,
+                WebkitMaskImage: `url(${icon})`,
+              }}
+            />
             <h3>{title}</h3>
           </li>
         ))}
