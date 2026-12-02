@@ -1,3 +1,4 @@
+import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
 import { ArrowUpRight, FileText, Video } from 'lucide-react';
 import { TruckShell, fleetHref, eoiHref } from '@/components/trucks/shell';
@@ -32,6 +33,10 @@ export default function Models() {
           <a href="#brochure">Brochure</a>
         </nav>
         <div className="truck-model-spec-section">
+          <PhotoPlaceholder
+            title="N45EV / N65EV"
+            suggestion="Truck image coming soon."
+          />
           <section className="truck-model-panel" id="overview">
             <span
               id="n45ev"

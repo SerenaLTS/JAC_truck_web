@@ -3280,3 +3280,21 @@ select:focus-visible {
     max-height: 240px;
   }
 }
+
+/* Full-width section with equal image and specification columns. */
+.truck-model-spec-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 56px);
+  padding: clamp(32px, 4vw, 72px) clamp(24px, 4.2vw, 80px);
+}
+.truck-model-spec-section .truck-model-panel {
+  padding: 24px 0;
+  min-width: 0;
+}
+@media (max-width: 800px) {
+  .truck-model-spec-section {
+    grid-template-columns: 1fr;
+  }
+}
