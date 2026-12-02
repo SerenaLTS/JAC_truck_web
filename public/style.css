@@ -2608,7 +2608,7 @@ select:focus-visible {
 /* Brand-red history timeline on slate grey. */
 .truck-history-panel {
   width: 100%;
-  background: #303a44;
+  background: #181A1F;
   color: #fff;
   padding: clamp(48px, 5vw, 88px) clamp(24px, 4.2vw, 80px);
 }
@@ -2676,7 +2676,7 @@ select:focus-visible {
   height: 18px;
   border: 2px solid var(--jac-accent);
   border-radius: 50%;
-  background: #303a44;
+  background: #181A1F;
 }
 .truck-history-timeline li:last-child .truck-history-node {
   background: var(--jac-accent);
