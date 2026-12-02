@@ -2683,18 +2683,34 @@ select:focus-visible {
 }
 .truck-history-milestone {
   margin-top: 24px;
+}
+.truck-history-node,
+.truck-history-milestone {
   transition:
-    opacity 0.65s ease,
-    transform 0.65s ease;
+    opacity 0.55s ease,
+    transform 0.55s ease;
+  transition-delay: var(--history-delay);
 }
-.truck-history-timeline li:nth-child(2) .truck-history-milestone {
-  transition-delay: 0.15s;
+.truck-history-timeline li {
+  --history-delay: 1.4s;
 }
-.truck-history-timeline li:nth-child(3) .truck-history-milestone {
-  transition-delay: 0.3s;
+.truck-history-timeline li:nth-child(2) {
+  --history-delay: 2.1s;
 }
-.truck-history-timeline li:nth-child(4) .truck-history-milestone {
-  transition-delay: 0.45s;
+.truck-history-timeline li:nth-child(3) {
+  --history-delay: 2.8s;
+}
+.truck-history-timeline li:nth-child(4) {
+  --history-delay: 3.5s;
+}
+.truck-history-panel[data-reveal='pending'] .truck-history-node {
+  opacity: 0;
+  transform: scale(0.5);
+}
+.truck-history-panel[data-reveal='pending'] .truck-history-node,
+.truck-history-panel[data-reveal='pending'] .truck-history-milestone,
+.truck-history-panel[data-reveal='pending'] .truck-history-timeline::before {
+  transition: none;
 }
 .truck-history-milestone h3 {
   margin: 0 0 10px;
@@ -2752,12 +2768,14 @@ select:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .truck-history-timeline::before,
+  .truck-history-node,
   .truck-history-milestone {
     transition: none;
   }
   .truck-history-panel[data-reveal] .truck-history-timeline::before {
     transform: none;
   }
+  .truck-history-panel[data-reveal] .truck-history-node,
   .truck-history-panel[data-reveal] .truck-history-milestone {
     opacity: 1;
     transform: none;
