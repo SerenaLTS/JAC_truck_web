@@ -1,3 +1,4 @@
+import { TruckEnquiryPanel } from '@/components/trucks/enquiry-panel';
 import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
@@ -7,34 +8,38 @@ export const metadata: Metadata = {
 };
 export default function About() {
   return (
-    <TruckShell>
+    <TruckShell contactPanel={<TruckEnquiryPanel />}>
       <PageHeading eyebrow="ABOUT US" title="JAC Trucks Australia.">
         A place to explore your next step in electric trucking.
       </PageHeading>
       <div className="truck-about-with-photo">
-      <section className="truck-editorial">
-        <h2>Start with your business.</h2>
-        <p>
-          Every operation has different requirements. Explore N45EV / N65EV,
-          review ownership information, and tell us what you need from your next
-          truck.
-        </p>
-        <p>
-          Our fleet evaluation enquiry helps start that conversation, with space
-          to share your business, fleet and operating requirements.
-        </p>
-        <div className="truck-actions">
-          <a href="/models" className="btn btn-outline">
-            Explore N45EV / N65EV
-            <ArrowUpRight size={16} />
-          </a>
-          <a href={fleetHref} className="truck-text-link">
-            Fleet evaluation
-            <ArrowUpRight size={16} />
-          </a>
-        </div>
-      </section>
-      <PhotoPlaceholder title="The people behind your truck." suggestion="Suggested photo: the JAC Trucks Australia team, or a truck at your depot." ratio="3:2" />
+        <section className="truck-editorial">
+          <h2>Start with your business.</h2>
+          <p>
+            Every operation has different requirements. Explore N45EV / N65EV,
+            review ownership information, and tell us what you need from your
+            next truck.
+          </p>
+          <p>
+            Our fleet evaluation enquiry helps start that conversation, with
+            space to share your business, fleet and operating requirements.
+          </p>
+          <div className="truck-actions">
+            <a href="/models" className="btn btn-outline">
+              Explore N45EV / N65EV
+              <ArrowUpRight size={16} />
+            </a>
+            <a href={fleetHref} className="truck-text-link">
+              Fleet evaluation
+              <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </section>
+        <PhotoPlaceholder
+          title="The people behind your truck."
+          suggestion="Suggested photo: the JAC Trucks Australia team, or a truck at your depot."
+          ratio="3:2"
+        />
       </div>
       <section className="truck-callout">
         <div>

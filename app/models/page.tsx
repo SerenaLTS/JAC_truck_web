@@ -1,3 +1,4 @@
+import { TruckEnquiryPanel } from '@/components/trucks/enquiry-panel';
 import { TruckSafetyPanel } from '@/components/trucks/safety-panel';
 import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 };
 export default function Models() {
   return (
-    <TruckShell>
+    <TruckShell contactPanel={<TruckEnquiryPanel />}>
       <section
         className="truck-model-video"
         aria-label="Model hero video placeholder"

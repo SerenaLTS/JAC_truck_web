@@ -5,7 +5,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 
 type Tab = 'fleet-evaluation' | 'eoi';
-function EnquiryForm({ kind, topic }: { kind: Tab; topic: string }) {
+export function EnquiryForm({ kind, topic }: { kind: Tab; topic: string }) {
   const [submitted, setSubmitted] = useState(false);
   return (
     <form
