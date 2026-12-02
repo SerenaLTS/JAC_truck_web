@@ -3330,3 +3330,114 @@ select:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* Application comparison, aligned with the model editorial sections. */
+.truck-applications {
+  width: 100%;
+  padding: clamp(48px, 6vw, 96px) clamp(24px, 4.2vw, 80px);
+  background: #f5f5f5;
+}
+.truck-applications h2 {
+  margin: 0 0 22px;
+  font-size: clamp(1.875rem, 2.7vw, 3rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--jac-charcoal);
+}
+.truck-applications-intro {
+  margin: 0 0 36px;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  line-height: 1.65;
+}
+.truck-applications-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  table-layout: fixed;
+  background: #fff;
+}
+.truck-applications-table thead {
+  background: #181a1f;
+  color: #fff;
+  border-bottom: 3px solid var(--jac-accent);
+}
+.truck-applications-table th,
+.truck-applications-table td {
+  padding: 24px;
+  font-size: 16px;
+  line-height: 1.65;
+  vertical-align: middle;
+}
+.truck-applications-table thead th {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.truck-applications-table th:first-child {
+  width: 30%;
+}
+.truck-applications-table th:nth-child(2) {
+  width: 24%;
+}
+.truck-applications-table tbody tr {
+  border-bottom: 1px solid #dedfe1;
+}
+.truck-applications-table tbody th {
+  font-weight: 600;
+}
+.truck-applications-table .truck-application-body {
+  color: var(--jac-accent);
+  font-weight: 500;
+}
+.truck-applications-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: baseline;
+  margin-top: 28px;
+}
+.truck-applications-bottom p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #62666b;
+  max-width: 680px;
+}
+.truck-applications-bottom a {
+  font-size: 16px;
+}
+@media (max-width: 700px) {
+  .truck-applications-table {
+    display: block;
+    background: transparent;
+  }
+  .truck-applications-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .truck-applications-table tbody {
+    display: grid;
+    gap: 16px;
+  }
+  .truck-applications-table tbody tr {
+    display: grid;
+    background: white;
+    padding: 22px;
+    border-top: 2px solid var(--jac-accent);
+  }
+  .truck-applications-table th,
+  .truck-applications-table td {
+    display: block;
+    width: auto !important;
+    padding: 0;
+  }
+  .truck-applications-table .truck-application-body {
+    margin: 8px 0;
+  }
+  .truck-applications-bottom {
+    flex-direction: column;
+  }
+}

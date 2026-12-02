@@ -117,6 +117,77 @@ export default function Models() {
             </p>
           </div>
         </section>
+        <section
+          className="truck-applications"
+          aria-labelledby="truck-applications-title"
+        >
+          <h2 id="truck-applications-title">Specified for the job.</h2>
+          <p className="truck-applications-intro">
+            The N45EV and N65EV are available on a choice of wheelbases and body
+            configurations.
+          </p>
+          <table className="truck-applications-table">
+            <caption className="sr-only">
+              Truck applications and body configurations
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Application</th>
+                <th scope="col">Body configuration</th>
+                <th scope="col">Built for</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                [
+                  'Delivery and freight',
+                  'Pantech',
+                  'Enclosed load space for general freight and last-mile delivery.',
+                ],
+                [
+                  'Fresh and chilled goods',
+                  'Refrigerated',
+                  'Temperature-controlled load space for food and other chilled loads.',
+                ],
+                [
+                  'Trades and service',
+                  'Tray',
+                  'Open platform for tools, materials and equipment.',
+                ],
+                [
+                  'Councils and municipal',
+                  'Tipper',
+                  'Tipping body for grounds, maintenance and materials work.',
+                ],
+                [
+                  'Large load areas',
+                  'Curtainsider',
+                  'Side-loading access for palletised freight.',
+                ],
+                [
+                  '+ More',
+                  'Other configurations',
+                  'Other body configurations are available. Talk to the team about your application.',
+                ],
+              ].map(([application, body, description]) => (
+                <tr key={application}>
+                  <th scope="row">{application}</th>
+                  <td className="truck-application-body">{body}</td>
+                  <td>{description}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="truck-applications-bottom">
+            <p>
+              Final tare and payload figures will be confirmed by model and body
+              configuration.
+            </p>
+            <a className="truck-text-link" href={fleetHref}>
+              Talk to the team about your application
+            </a>
+          </div>
+        </section>
         <section className="truck-brochure" id="brochure">
           <FileText size={27} />
           <div>
