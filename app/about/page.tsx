@@ -2,16 +2,24 @@ import { TruckEnquiryPanel } from '@/components/trucks/enquiry-panel';
 import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
 import { ArrowUpRight } from 'lucide-react';
-import { TruckShell, PageHeading, fleetHref } from '@/components/trucks/shell';
+import { TruckShell, fleetHref } from '@/components/trucks/shell';
 export const metadata: Metadata = {
   title: 'About JAC Trucks | JAC Trucks Australia',
 };
 export default function About() {
   return (
     <TruckShell contactPanel={<TruckEnquiryPanel />}>
-      <PageHeading eyebrow="ABOUT US" title="JAC Trucks Australia.">
-        A place to explore your next step in electric trucking.
-      </PageHeading>
+      <section
+        className="truck-history-hero"
+        aria-labelledby="history-hero-title"
+      >
+        <h1 id="history-hero-title">A Legacy Built on Trucks.</h1>
+        <p>
+          Founded in 1964, JAC has grown from its beginnings in China into a
+          global automotive manufacturer, with trucks a defining part of its
+          identity.
+        </p>
+      </section>
       <div className="truck-about-with-photo">
         <section className="truck-editorial">
           <h2>Start with your business.</h2>

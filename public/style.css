@@ -3573,3 +3573,25 @@ select:focus-visible {
 .truck-site:has(.truck-model-video) > .truck-page-enquiry .eyebrow {
   color: #2474c6;
 }
+
+/* History opens with a calm, centred editorial hero. */
+.truck-history-hero {
+  background: #fff;
+  color: #181a1f;
+  text-align: center;
+  padding: clamp(64px, 7vw, 112px) 0;
+}
+.truck-history-hero h1 {
+  margin: 0;
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.truck-history-hero p {
+  max-width: 1000px;
+  margin: 28px auto 0;
+  color: #181a1f;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.7;
+}
