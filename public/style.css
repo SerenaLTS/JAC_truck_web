@@ -3298,3 +3298,35 @@ select:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* Weight-class editorial: title and image left, explanation right. */
+.truck-weight-class {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 96px);
+  width: 100%;
+  padding: clamp(48px, 6vw, 100px) clamp(24px, 4.2vw, 80px);
+  background: #fff;
+}
+.truck-weight-visual h2 {
+  margin: 0 0 32px;
+  color: var(--jac-charcoal);
+  font-size: clamp(1.875rem, 2.7vw, 3rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.truck-weight-copy p {
+  margin: 0 0 24px;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.75;
+  color: var(--jac-charcoal);
+}
+.truck-weight-copy p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 800px) {
+  .truck-weight-class {
+    grid-template-columns: 1fr;
+  }
+}

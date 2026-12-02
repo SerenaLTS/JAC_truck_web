@@ -83,6 +83,40 @@ export default function Models() {
             </a>
           </section>
         </div>
+        <section
+          className="truck-weight-class"
+          aria-labelledby="truck-weight-title"
+        >
+          <div className="truck-weight-visual">
+            <h2 id="truck-weight-title">Choose your weight class.</h2>
+            <PhotoPlaceholder
+              title="N45EV / N65EV"
+              suggestion="Model comparison image coming soon."
+              ratio="3:2"
+            />
+          </div>
+          <div className="truck-weight-copy">
+            <p>
+              What separates the N45EV and N65EV is GVM, wheelbase and the
+              licence needed to drive them.
+            </p>
+            <p>
+              The N45EV is rated at 4.5t GVM and the N65EV at 6.5t GVM, can be
+              specified for a wide range of applications, from delivery and
+              service work to refrigerated, tray, tipper and municipal bodies,
+              with the wheelbase and body configuration chosen to suit the job.
+            </p>
+            <p>
+              GVM also determines the licence required, and every vehicle in a
+              fleet depends on licensed drivers being available to operate it.
+              The N45EV is operated on a car licence, which means more of a
+              fleet’s drivers are licensed to operate it. The N65EV is operated
+              on a Light Rigid licence and suits work that calls for a higher
+              GVM. Selecting the model that matches both the task and the
+              available drivers supports more flexible fleet planning.
+            </p>
+          </div>
+        </section>
         <section className="truck-brochure" id="brochure">
           <FileText size={27} />
           <div>
