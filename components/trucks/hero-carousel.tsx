@@ -4,7 +4,29 @@ import { useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 
-const slides = [0, 1, 2];
+const slides = [
+  {
+    headline: 'The Electric Truck Built for Fleets',
+    description:
+      'The JAC N45 EV and N65 EV. One electric platform, two GVM options - Launching early 2027',
+    button: 'Explore',
+    href: '/models',
+  },
+  {
+    headline: 'Choose your weight class.',
+    description:
+      'Drive the 4.5t N45EV on a car licence. Or step up to the 6.5t N65EV on a Light Rigid licence.',
+    button: 'Explore Models',
+    href: '/models',
+  },
+  {
+    headline: 'Early Fleet Loans and Evaluations are on.',
+    description:
+      'Pre-orders open. Talk to the JAC Trucks team about your fleet.',
+    button: 'Start the Conversation',
+    href: '/contact?tab=fleet-evaluation',
+  },
+];
 
 export function TruckHeroCarousel() {
   const [viewport, api] = useEmblaCarousel({ loop: true, duration: 35 });
@@ -58,7 +80,7 @@ export function TruckHeroCarousel() {
     >
       <div className="truck-hero-viewport" ref={viewport}>
         <div className="truck-hero-track">
-          {slides.map((index) => (
+          {slides.map((slide, index) => (
             <div
               className="truck-photo-hero"
               key={index}
@@ -79,20 +101,17 @@ export function TruckHeroCarousel() {
               />
               <div className="truck-photo-hero-content">
                 {index === 0 ? (
-                  <h1>The electric truck with serious range</h1>
+                  <h1>{slide.headline}</h1>
                 ) : (
-                  <h2>The electric truck with serious range</h2>
+                  <h2>{slide.headline}</h2>
                 )}
-                <p>
-                  The EV truck you can drive on a car licence - Launching early
-                  2027
-                </p>
+                <p>{slide.description}</p>
                 <a
                   className="btn btn-primary"
-                  href="/models"
+                  href={slide.href}
                   tabIndex={index === selected ? 0 : -1}
                 >
-                  Explore
+                  {slide.button}
                 </a>
               </div>
             </div>
@@ -116,7 +135,7 @@ export function TruckHeroCarousel() {
         <ChevronRight aria-hidden="true" />
       </button>
       <div className="truck-hero-pagination">
-        {slides.map((index) => (
+        {slides.map((slide, index) => (
           <button
             type="button"
             key={index}

@@ -2449,7 +2449,7 @@ select:focus-visible {
   }
 }
 
-/* Full-width banner slideshow, using the supplied 512:213 composition. */
+/* Full-width banner slideshow, with an exact 2400:1000 (2.4:1) image ratio. */
 .truck-main:has(> .truck-hero-carousel) {
   width: 100%;
   max-width: none;
@@ -2473,7 +2473,7 @@ select:focus-visible {
   isolation: isolate;
   flex: 0 0 100%;
   min-width: 0;
-  aspect-ratio: 512 / 213;
+  aspect-ratio: 2400 / 1000;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -2578,11 +2578,11 @@ select:focus-visible {
 @media (max-width: 900px) {
   .truck-photo-hero {
     aspect-ratio: auto;
-    padding-top: 41.6%;
+    padding-top: calc(100% / 2.4);
   }
   .truck-photo-hero-image {
     height: auto;
-    aspect-ratio: 512 / 213;
+    aspect-ratio: 2400 / 1000;
   }
   .truck-photo-hero::before {
     background: linear-gradient(to bottom, transparent, #111315);
