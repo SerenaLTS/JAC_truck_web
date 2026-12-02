@@ -1,3 +1,4 @@
+import { TruckHistoryPanel } from '@/components/trucks/history-panel';
 import { TruckHeroCarousel } from '@/components/trucks/hero-carousel';
 import { TruckContactPanel } from '@/components/trucks/contact-panel';
 import { TruckRangeCarousel } from '@/components/trucks/range-carousel';
@@ -6,18 +7,7 @@ export default function Home() {
   return (
     <TruckShell contactPanel={<TruckContactPanel />}>
       <TruckHeroCarousel />
-      <section
-        className="truck-history-panel"
-        aria-labelledby="truck-history-title"
-      >
-        <div className="truck-history-content">
-          <h2 id="truck-history-title">JAC Still Holds the Top Spot</h2>
-          <p>
-            In 2025, JAC was China’s #1 exporter of mid-to-high end light
-            trucks, a position it has held for more than 18 consecutive years.
-          </p>
-        </div>
-      </section>
+      <TruckHistoryPanel />
       <TruckRangeCarousel />
     </TruckShell>
   );

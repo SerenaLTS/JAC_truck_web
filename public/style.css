@@ -2605,41 +2605,163 @@ select:focus-visible {
   }
 }
 
-/* The hero fades into charcoal, with a soft diagonal wash across History. */
+/* Brand-red history timeline on slate grey. */
 .truck-history-panel {
-  position: relative;
   width: 100%;
-  background:
-    linear-gradient(180deg, #111315 0%, rgb(17 19 21 / 0) 42%),
-    linear-gradient(
-      125deg,
-      rgb(255 255 255 / 0) 32%,
-      rgb(197 205 214 / 3%) 48%,
-      rgb(197 205 214 / 11%) 60%,
-      rgb(197 205 214 / 3%) 74%,
-      rgb(255 255 255 / 0) 88%
-    ),
-    linear-gradient(145deg, #111315 20%, #22262b 100%);
+  background: #303a44;
   color: #fff;
-  padding: clamp(56px, 6vw, 100px) clamp(24px, 4.2vw, 80px);
+  padding: clamp(48px, 5vw, 88px) clamp(24px, 4.2vw, 80px);
 }
-.truck-history-content {
-  max-width: 1000px;
+.truck-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 54px;
 }
-.truck-history-panel h2 {
+.truck-history-eyebrow {
+  margin: 0 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #fff;
+}
+.truck-history-heading h2 {
+  max-width: 1040px;
   margin: 0;
-  color: var(--jac-accent);
-  font-size: clamp(1.875rem, 2.7vw, 3rem);
+  font-size: clamp(1.5rem, 2.2vw, 2.5rem);
+  line-height: 1.35;
   font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-.truck-history-panel p {
-  margin: 24px 0 0;
-  max-width: 940px;
   color: #fff;
-  font-size: clamp(1rem, 1.4vw, 1.5rem);
-  line-height: 1.75;
+}
+.truck-history-link {
+  flex-shrink: 0;
+  color: #fff;
+  font-size: 16px;
+  padding: 0 0 7px;
+  border-bottom: 2px solid var(--jac-accent);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.truck-history-link:hover {
+  border-color: #fff;
+}
+.truck-history-timeline {
+  position: relative;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+}
+.truck-history-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8px;
+  height: 2px;
+  background: var(--jac-accent);
+  transform-origin: left;
+  transition: transform 1.3s ease;
+}
+.truck-history-timeline li {
+  position: relative;
+  padding-right: clamp(20px, 3vw, 56px);
+}
+.truck-history-node {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--jac-accent);
+  border-radius: 50%;
+  background: #303a44;
+}
+.truck-history-timeline li:last-child .truck-history-node {
+  background: var(--jac-accent);
+}
+.truck-history-milestone {
+  margin-top: 24px;
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
+}
+.truck-history-timeline li:nth-child(2) .truck-history-milestone {
+  transition-delay: 0.15s;
+}
+.truck-history-timeline li:nth-child(3) .truck-history-milestone {
+  transition-delay: 0.3s;
+}
+.truck-history-timeline li:nth-child(4) .truck-history-milestone {
+  transition-delay: 0.45s;
+}
+.truck-history-milestone h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: clamp(2.25rem, 3vw, 3.5rem);
+  line-height: 1.1;
+  font-weight: 500;
+}
+.truck-history-milestone p {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.truck-history-panel[data-reveal='pending'] .truck-history-timeline::before {
+  transform: scaleX(0);
+}
+.truck-history-panel[data-reveal='pending'] .truck-history-milestone {
+  opacity: 0;
+  transform: translateY(16px);
+}
+@media (max-width: 700px) {
+  .truck-history-heading {
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  .truck-history-timeline {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .truck-history-timeline::before {
+    left: 8px;
+    right: auto;
+    top: 8px;
+    bottom: 0;
+    width: 2px;
+    height: auto;
+    transform-origin: top;
+  }
+  .truck-history-timeline li {
+    padding: 0 0 0 42px;
+  }
+  .truck-history-node {
+    position: absolute;
+    left: 0;
+    top: 8px;
+  }
+  .truck-history-milestone {
+    margin: 0;
+  }
+  .truck-history-panel[data-reveal='pending'] .truck-history-timeline::before {
+    transform: scaleY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .truck-history-timeline::before,
+  .truck-history-milestone {
+    transition: none;
+  }
+  .truck-history-panel[data-reveal] .truck-history-timeline::before {
+    transform: none;
+  }
+  .truck-history-panel[data-reveal] .truck-history-milestone {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Full-width, centered vehicle carousel with adjacent slides in view. */
