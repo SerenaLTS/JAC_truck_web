@@ -138,6 +138,7 @@ export function TruckShell({
       <main id="main-content" className="truck-main">
         {children}
       </main>
+      {contactPanel}
       <div className="truck-action-dock" ref={dockRef}>
         <nav
           ref={barRef}
@@ -157,7 +158,6 @@ export function TruckShell({
           </a>
         </nav>
       </div>
-      {contactPanel}
       <footer className="truck-footer" ref={footerRef}>
         <div className="truck-footer-top">
           <div>
