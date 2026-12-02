@@ -3565,3 +3565,11 @@ select:focus-visible {
   -webkit-mask-position: center;
   -webkit-mask-repeat: no-repeat;
 }
+
+/* Separate the model enquiry from the white safety and brochure sections. */
+.truck-site:has(.truck-model-video) > .truck-page-enquiry {
+  background: #f5f5f5;
+}
+.truck-site:has(.truck-model-video) > .truck-page-enquiry .eyebrow {
+  color: #2474c6;
+}
