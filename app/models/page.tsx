@@ -202,16 +202,6 @@ export default function Models() {
             <ArrowUpRight size={16} />
           </a>
         </section>
-        <section className="truck-callout">
-          <div>
-            <h2>How does it fit your fleet?</h2>
-            <p>Share your fleet requirements with the team.</p>
-          </div>
-          <a className="btn btn-primary" href={fleetHref}>
-            Fleet evaluation
-            <ArrowUpRight size={16} />
-          </a>
-        </section>
       </div>
     </TruckShell>
   );

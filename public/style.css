@@ -3527,8 +3527,8 @@ select:focus-visible {
   padding: 0;
 }
 
-/* Models has its own blue accent; other pages retain the red brand theme. */
-.truck-site:has(.truck-model-video) {
+/* Scope model accents to content, preserving shared navigation and actions. */
+.truck-main:has(> .truck-model-video) {
   --jac-accent: #2474c6;
   --jac-accent-hover: #1b5d9f;
   --primary: #2474c6;
@@ -3543,4 +3543,13 @@ select:focus-visible {
     width: 60px;
     height: 50px;
   }
+}
+
+.truck-site .truck-model-introduction > .eyebrow,
+.truck-site .truck-model-panel > .eyebrow {
+  color: #2474c6;
+}
+.truck-main:has(> .truck-model-video) .btn-primary {
+  --jac-accent: #d71920;
+  --jac-accent-hover: #b9131a;
 }
