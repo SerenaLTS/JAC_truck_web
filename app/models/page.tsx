@@ -1,3 +1,4 @@
+import { TruckSafetyPanel } from '@/components/trucks/safety-panel';
 import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
 import { ArrowUpRight, FileText, Video } from 'lucide-react';
@@ -188,6 +189,7 @@ export default function Models() {
             </a>
           </div>
         </section>
+        <TruckSafetyPanel />
         <section className="truck-brochure" id="brochure">
           <FileText size={27} />
           <div>
