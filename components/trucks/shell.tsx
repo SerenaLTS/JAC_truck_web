@@ -15,9 +15,11 @@ export const truckLinks = [
 export function TruckShell({
   children,
   contactPanel,
+  dockBeforeContact = false,
 }: {
   children: React.ReactNode;
   contactPanel?: React.ReactNode;
+  dockBeforeContact?: boolean;
 }) {
   const path = usePathname();
   const [menu, setMenu] = useState(false);
@@ -138,7 +140,7 @@ export function TruckShell({
       <main id="main-content" className="truck-main">
         {children}
       </main>
-      {contactPanel}
+      {!dockBeforeContact && contactPanel}
       <div className="truck-action-dock" ref={dockRef}>
         <nav
           ref={barRef}
@@ -158,6 +160,7 @@ export function TruckShell({
           </a>
         </nav>
       </div>
+      {dockBeforeContact && contactPanel}
       <footer className="truck-footer" ref={footerRef}>
         <div className="truck-footer-top">
           <div>
