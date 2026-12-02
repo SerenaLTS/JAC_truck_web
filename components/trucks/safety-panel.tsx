@@ -1,12 +1,19 @@
-import { Radar, Route, Gauge, View, ShieldCheck, Mountain } from 'lucide-react';
+import {
+  BrakingIcon,
+  LaneIcon,
+  CruiseIcon,
+  VisionIcon,
+  AirbagIcon,
+  HillIcon,
+} from './safety-icons';
 
 const features = [
-  { icon: Radar, title: 'Autonomous Emergency Braking System (AEBS)' },
-  { icon: Route, title: 'Lane Departure Warning System (LDWS)' },
-  { icon: Gauge, title: 'Cruise Control' },
-  { icon: View, title: '360 Degree Vision' },
-  { icon: ShieldCheck, title: 'Dual Airbags' },
-  { icon: Mountain, title: 'Hill Start Assist' },
+  { icon: BrakingIcon, title: 'Autonomous Emergency Braking System (AEBS)' },
+  { icon: LaneIcon, title: 'Lane Departure Warning System (LDWS)' },
+  { icon: CruiseIcon, title: 'Cruise Control' },
+  { icon: VisionIcon, title: '360 Degree Vision' },
+  { icon: AirbagIcon, title: 'Dual Airbags' },
+  { icon: HillIcon, title: 'Hill Start Assist' },
 ];
 
 export function TruckSafetyPanel() {
@@ -26,7 +33,7 @@ export function TruckSafetyPanel() {
       <ul className="truck-safety-features">
         {features.map(({ icon: Icon, title }) => (
           <li key={title}>
-            <Icon aria-hidden="true" strokeWidth={1.5} />
+            <Icon />
             <h3>{title}</h3>
           </li>
         ))}

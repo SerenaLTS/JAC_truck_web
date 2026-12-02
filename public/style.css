@@ -3526,3 +3526,21 @@ select:focus-visible {
   margin: 0;
   padding: 0;
 }
+
+/* Models has its own blue accent; other pages retain the red brand theme. */
+.truck-site:has(.truck-model-video) {
+  --jac-accent: #2474c6;
+  --jac-accent-hover: #1b5d9f;
+  --primary: #2474c6;
+}
+.truck-safety-features svg {
+  width: 72px;
+  height: 60px;
+  color: #2474c6;
+}
+@media (max-width: 600px) {
+  .truck-safety-features svg {
+    width: 60px;
+    height: 50px;
+  }
+}
