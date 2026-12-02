@@ -1,4 +1,3 @@
-import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
 import { ArrowUpRight, FileText, Video } from 'lucide-react';
 import { TruckShell, fleetHref, eoiHref } from '@/components/trucks/shell';
@@ -32,11 +31,7 @@ export default function Models() {
           <a href="#specifications">Specifications</a>
           <a href="#brochure">Brochure</a>
         </nav>
-        <div className="truck-model-with-photo">
-          <PhotoPlaceholder
-            title="N45EV / N65EV"
-            suggestion="Suggested photo: a clear front three-quarter view of the truck, with the full vehicle visible."
-          />
+        <div className="truck-model-spec-section">
           <section className="truck-model-panel" id="overview">
             <span
               id="n45ev"
@@ -61,12 +56,20 @@ export default function Models() {
                 <dd>Electric truck</dd>
               </div>
               <div>
-                <dt>Specifications</dt>
-                <dd>To be confirmed</dd>
+                <dt>GVM</dt>
+                <dd>4,500kg / 6,500kg</dd>
+              </div>
+              <div>
+                <dt>Peak Power</dt>
+                <dd>140kW</dd>
+              </div>
+              <div>
+                <dt>Battery</dt>
+                <dd>120kW LFP</dd>
               </div>
               <div>
                 <dt>Availability</dt>
-                <dd>Enquire with our team</dd>
+                <dd>Launching February 2027</dd>
               </div>
             </dl>
             <a className="truck-text-link" href={eoiHref}>
