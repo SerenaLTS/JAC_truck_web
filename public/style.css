@@ -3595,3 +3595,25 @@ select:focus-visible {
   font-size: clamp(17px, 1.5vw, 22px);
   line-height: 1.7;
 }
+
+/* Four original archive photographs beneath the History introduction. */
+.truck-history-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 24px);
+  background: #fff;
+  padding: 0 0 clamp(48px, 6vw, 96px);
+}
+.truck-history-collage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #f5f5f5;
+}
+@media (max-width: 600px) {
+  .truck-history-collage {
+    grid-template-columns: 1fr;
+  }
+}

@@ -20,6 +20,31 @@ export default function About() {
           identity.
         </p>
       </section>
+      <section
+        className="truck-history-collage"
+        aria-label="JAC through the years"
+      >
+        <img
+          src="/images/history/archive-1.jpg"
+          alt="JAC historical archive photograph"
+          loading="lazy"
+        />
+        <img
+          src="/images/history/archive-2.jpg"
+          alt="JAC historical archive photograph"
+          loading="lazy"
+        />
+        <img
+          src="/images/history/archive-3.jpg"
+          alt="The first HFC1061 light truck rolling off the JAC production line in 1996"
+          loading="lazy"
+        />
+        <img
+          src="/images/history/archive-4.png"
+          alt="JAC bus chassis development in 1990"
+          loading="lazy"
+        />
+      </section>
       <div className="truck-about-with-photo">
         <section className="truck-editorial">
           <h2>Start with your business.</h2>
