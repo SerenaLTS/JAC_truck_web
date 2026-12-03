@@ -4071,3 +4071,21 @@ select:focus-visible {
   background-repeat: no-repeat;
   background-position: right 8px center;
 }
+
+/* Shared navigation: JAC Ute-style charcoal header and grey selection. */
+.truck-header { background: #181a1f; }
+.truck-nav a {
+  padding: 5px 12px;
+  border-radius: 4px;
+  transition: background-color 160ms ease;
+}
+.truck-nav a[aria-current='page'],
+.truck-site .truck-nav a:hover,
+.truck-nav a:focus-visible {
+  background: #707070;
+  text-decoration: none;
+}
+.truck-nav a[aria-current='page']::after { display: none; }
+.truck-bottom-bar.is-floating {
+  background: rgb(35 36 38 / 55%);
+}

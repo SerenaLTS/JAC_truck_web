@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react';
 
 const subscribe = (callback: () => void) => {
-  window.addEventListener('popstate', callback);
-  return () => window.removeEventListener('popstate', callback);
+  window.addEventListener('locationchange', callback);
+  return () => window.removeEventListener('locationchange', callback);
 };
 const snapshot = () => window.location.href;
 function useLocation() {
@@ -17,7 +17,7 @@ export function useRouter() {
   return {
     replace(href: string, options?: { scroll?: boolean }) {
       window.history.replaceState(null, '', href);
-      window.dispatchEvent(new PopStateEvent('popstate'));
+      window.dispatchEvent(new Event('locationchange'));
       if (options?.scroll !== false) window.scrollTo(0, 0);
     },
   };
