@@ -3084,6 +3084,10 @@ select:focus-visible {
 .truck-bottom-bar.is-floating {
   position: fixed;
   bottom: var(--dock-gap);
+  background: rgb(56 56 56 / 45%);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 3px 16px #0001;
 }
 .truck-bottom-bar.is-docked {
   position: relative;
