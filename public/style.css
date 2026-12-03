@@ -3596,24 +3596,36 @@ select:focus-visible {
   line-height: 1.7;
 }
 
-/* Four original archive photographs beneath the History introduction. */
+/* Compact, edge-to-edge archive mosaic with one rectangular outer edge. */
 .truck-history-collage {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 1.5vw, 24px);
-  background: #fff;
-  padding: 0 0 clamp(48px, 6vw, 96px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  width: min(100%, 960px);
+  aspect-ratio: 1.8;
+  gap: 0;
+  margin: 0 auto clamp(48px, 6vw, 96px);
+  padding: 0;
+  overflow: hidden;
 }
 .truck-history-collage img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: contain;
-  background: #f5f5f5;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
 }
-@media (max-width: 600px) {
-  .truck-history-collage {
-    grid-template-columns: 1fr;
-  }
+.truck-history-collage img:nth-child(1) {
+  grid-area: 1 / 1 / 2 / 8;
+}
+.truck-history-collage img:nth-child(2) {
+  grid-area: 1 / 8 / 2 / 13;
+}
+.truck-history-collage img:nth-child(3) {
+  grid-area: 2 / 1 / 3 / 6;
+}
+.truck-history-collage img:nth-child(4) {
+  grid-area: 2 / 6 / 3 / 13;
 }
