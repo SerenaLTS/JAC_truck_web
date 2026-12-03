@@ -3579,7 +3579,7 @@ select:focus-visible {
   background: #fff;
   color: #181a1f;
   text-align: center;
-  padding: clamp(64px, 7vw, 112px) 0 clamp(32px, 3.5vw, 48px);
+  padding: clamp(32px, 3vw, 48px) 0 24px;
 }
 .truck-history-hero h1 {
   margin: 0;
@@ -3590,7 +3590,7 @@ select:focus-visible {
 }
 .truck-history-hero p {
   max-width: 1000px;
-  margin: 28px auto 0;
+  margin: 20px auto 0;
   color: #181a1f;
   font-size: clamp(16px, 1.3vw, 18px);
   line-height: 1.75;

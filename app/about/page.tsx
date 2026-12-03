@@ -1,8 +1,7 @@
 import { TruckEnquiryPanel } from '@/components/trucks/enquiry-panel';
 import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
-import { ArrowUpRight } from 'lucide-react';
-import { TruckShell, fleetHref } from '@/components/trucks/shell';
+import { TruckShell } from '@/components/trucks/shell';
 export const metadata: Metadata = {
   title: 'About JAC Trucks | JAC Trucks Australia',
 };
@@ -160,51 +159,6 @@ export default function About() {
             ratio="21:9"
           />
         </div>
-      </section>
-      <div className="truck-about-with-photo">
-        <section className="truck-editorial">
-          <h2>Start with your business.</h2>
-          <p>
-            Every operation has different requirements. Explore N45EV / N65EV,
-            review ownership information, and tell us what you need from your
-            next truck.
-          </p>
-          <p>
-            Our fleet evaluation enquiry helps start that conversation, with
-            space to share your business, fleet and operating requirements.
-          </p>
-          <div className="truck-actions">
-            <a href="/models" className="btn btn-outline">
-              Explore N45EV / N65EV
-              <ArrowUpRight size={16} />
-            </a>
-            <a href={fleetHref} className="truck-text-link">
-              Fleet evaluation
-              <ArrowUpRight size={16} />
-            </a>
-          </div>
-        </section>
-        <PhotoPlaceholder
-          title="The people behind your truck."
-          suggestion="Suggested photo: the JAC Trucks Australia team, or a truck at your depot."
-          ratio="3:2"
-        />
-      </div>
-      <section className="truck-callout">
-        <div>
-          <h2>Stay connected.</h2>
-          <p>Follow JAC Trucks Australia on LinkedIn.</p>
-        </div>
-        <a
-          className="btn btn-outline"
-          href="https://www.linkedin.com/company/jac-trucks-australia/home/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Visit LinkedIn
-          <ArrowUpRight size={16} />
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
       </section>
     </TruckShell>
   );
