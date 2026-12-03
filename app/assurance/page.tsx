@@ -9,9 +9,11 @@ export default function Assurance() {
         className="truck-assurance-intro"
         aria-labelledby="assurance-title"
       >
-        <h1 id="assurance-title">Global Scale. Australian Accountability.</h1>
         <div className="truck-assurance-layout">
           <div className="truck-assurance-copy">
+            <h1 id="assurance-title">
+              Global Scale. Australian Accountability.
+            </h1>
             <p>
               JAC Trucks Australia is lining up service points, parts and people
               ahead of launch, so support is there from the day your truck is
