@@ -3688,3 +3688,19 @@ select:focus-visible {
   margin-top: 32px;
   border: 0;
 }
+
+.truck-history-innovation .truck-photo-placeholder {
+  margin: 32px 0;
+}
+.truck-history-partner-logos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px 64px;
+  margin-top: 36px;
+}
+.truck-history-partner-logos img {
+  display: block;
+  object-fit: contain;
+  max-width: 100%;
+}

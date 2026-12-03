@@ -89,6 +89,55 @@ export default function About() {
           />
         </div>
       </section>
+      <section
+        className="truck-history-foundation truck-history-innovation"
+        aria-labelledby="history-innovation-title"
+      >
+        <div className="truck-history-foundation-inner">
+          <h2 id="history-innovation-title">
+            Innovation backed by investment.
+          </h2>
+          <p>
+            JAC became the first Chinese automotive brand to exceed 10,000
+            patents in 2018. Today, its portfolio has grown to more than 16,000
+            granted patents, including over 4,000 invention patents.
+          </p>
+          <p>
+            With research and development facilities in China and Italy, JAC
+            continues to invest in advancing vehicle technology and engineering
+            capabilities.
+          </p>
+          <PhotoPlaceholder
+            title="Research and development"
+            suggestion="Research and development image coming soon."
+            ratio="21:9"
+          />
+          <p>
+            JAC also maintains long-standing partnerships with more than 40
+            Fortune Global 500 enterprises, including CATL, Cummins and
+            Volkswagen.
+          </p>
+          <div
+            className="truck-history-partner-logos"
+            aria-label="Volkswagen and CATL"
+          >
+            <img
+              src="/images/history/volkswagen-logo.svg"
+              alt="Volkswagen"
+              width="96"
+              height="96"
+              loading="lazy"
+            />
+            <img
+              src="/images/history/catl-logo.svg"
+              alt="CATL"
+              width="210"
+              height="45"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
       <div className="truck-about-with-photo">
         <section className="truck-editorial">
           <h2>Start with your business.</h2>
