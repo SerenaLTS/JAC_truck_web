@@ -3974,7 +3974,7 @@ select:focus-visible {
   gap: clamp(32px, 6vw, 96px);
 }
 .truck-team-portrait {
-  width: 160px;
+  width: 220px;
   max-width: 100%;
   height: auto;
   display: block;
