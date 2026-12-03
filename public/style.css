@@ -3677,3 +3677,14 @@ select:focus-visible {
   line-height: 1.75;
   margin: 20px 0 0;
 }
+
+.truck-history-export {
+  background: #e3e8eb;
+}
+.truck-history-export-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 32px;
+  border: 0;
+}

@@ -65,6 +65,30 @@ export default function About() {
           </p>
         </div>
       </section>
+      <section
+        className="truck-history-foundation truck-history-export"
+        aria-labelledby="history-export-title"
+      >
+        <div className="truck-history-foundation-inner">
+          <h2 id="history-export-title">JAC Still Holds the Top Spot.</h2>
+          <p className="truck-history-stat">18 YEARS, #1</p>
+          <p>
+            JAC's position in the global light truck market is backed by a
+            long-standing record of export success.
+          </p>
+          <p>
+            Its mid-to-high-end light-duty trucks have ranked number one for
+            export volume in China's light truck industry for 18 years, with the
+            latest results reaffirming its position in 2025.
+          </p>
+          <img
+            className="truck-history-export-image"
+            src="/images/history/jac-trucks.avif"
+            alt="JAC trucks"
+            loading="lazy"
+          />
+        </div>
+      </section>
       <div className="truck-about-with-photo">
         <section className="truck-editorial">
           <h2>Start with your business.</h2>
