@@ -62,6 +62,17 @@ export function AssuranceSupport() {
           </div>
         </div>
       </div>
+      <figure className="truck-assurance-quote">
+        <blockquote>
+          <p>
+            “We’re not here just to sell you a truck. We’re here to keep your
+            fleet moving. Treat the JAC Trucks teams as an extension of your
+            own. We’ll work across every level of your business, from drivers to
+            decision-makers, to make the transition to JAC Trucks work.”
+          </p>
+        </blockquote>
+        <figcaption>— Jeff Morgan</figcaption>
+      </figure>
     </section>
   );
 }
