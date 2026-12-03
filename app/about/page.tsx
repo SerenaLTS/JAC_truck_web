@@ -81,7 +81,7 @@ export default function About() {
           </p>
           <img
             className="truck-history-export-image"
-            src="/images/history/jac-trucks.avif"
+            src="/images/history/trucks.jpg"
             alt="JAC trucks"
             loading="lazy"
           />
@@ -115,25 +115,6 @@ export default function About() {
             Fortune Global 500 enterprises, including CATL, Cummins and
             Volkswagen.
           </p>
-          <div
-            className="truck-history-partner-logos"
-            aria-label="Volkswagen and CATL"
-          >
-            <img
-              src="/images/history/volkswagen-logo.svg"
-              alt="Volkswagen"
-              width="96"
-              height="96"
-              loading="lazy"
-            />
-            <img
-              src="/images/history/catl-logo.svg"
-              alt="CATL"
-              width="210"
-              height="45"
-              loading="lazy"
-            />
-          </div>
         </div>
       </section>
       <section

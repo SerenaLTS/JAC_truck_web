@@ -3656,7 +3656,7 @@ select:focus-visible {
   aspect-ratio: 1.8;
   gap: 8px;
   background: #fff;
-  margin: 0 auto clamp(48px, 6vw, 96px);
+  margin: 0 auto clamp(32px, 4vw, 48px);
   padding: 0;
   overflow: hidden;
 }
@@ -3701,7 +3701,7 @@ select:focus-visible {
 }
 .truck-history-foundation {
   background: #f2f4f5;
-  padding: clamp(44px, 5vw, 72px) clamp(24px, 4.2vw, 80px);
+  padding: clamp(32px, 4vw, 48px) clamp(24px, 4.2vw, 80px);
   text-align: left;
   color: #181a1f;
 }
@@ -3743,19 +3743,6 @@ select:focus-visible {
 .truck-history-innovation .truck-photo-placeholder {
   margin: 32px 0;
 }
-.truck-history-partner-logos {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 40px 64px;
-  margin-top: 36px;
-}
-.truck-history-partner-logos img {
-  display: block;
-  object-fit: contain;
-  max-width: 100%;
-}
-
 .truck-history-local {
   background: #e3e8eb;
 }
