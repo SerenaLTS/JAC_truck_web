@@ -1,4 +1,3 @@
-import { TruckEnquiryPanel } from '@/components/trucks/enquiry-panel';
 import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
 import { TruckShell } from '@/components/trucks/shell';
@@ -7,7 +6,7 @@ export const metadata: Metadata = {
 };
 export default function About() {
   return (
-    <TruckShell contactPanel={<TruckEnquiryPanel />}>
+    <TruckShell>
       <section
         className="truck-history-hero"
         aria-labelledby="history-hero-title"
