@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { TruckContactPanel } from '@/components/trucks/contact-panel';
 import { AssuranceSupport } from '@/components/trucks/assurance-support';
-import { Check, Mail, UserRound } from 'lucide-react';
+import { Check, Mail } from 'lucide-react';
 import { TruckShell } from '@/components/trucks/shell';
 export const metadata: Metadata = { title: 'Assurance | JAC Trucks Australia' };
 export default function Assurance() {
@@ -68,18 +68,19 @@ export default function Assurance() {
           <h2 id="truck-team-title">The JAC Trucks Team.</h2>
           <div className="truck-assurance-team-grid">
             {[
-              { name: 'Jeff Morgan', role: 'Director – Heavy Commercial' },
-              { name: 'Finn Dunleavy', role: 'National Operations Manager' },
+              { name: 'Jeff Morgan', role: 'Director – Heavy Commercial', image: '/images/assurance/jeff-morgan.png' },
+              { name: 'Finn Dunleavy', role: 'National Operations Manager', image: '/images/assurance/finn-dunleavy.png' },
             ].map((person) => (
               <article className="truck-team-person" key={person.name}>
-                <div
+                <img
                   className="truck-team-portrait"
-                  role="img"
-                  aria-label={`${person.name} — photo to come`}
-                >
-                  <UserRound size={48} strokeWidth={1} aria-hidden="true" />
-                  <span>Photo to come</span>
-                </div>
+                  src={person.image}
+                  alt={person.name}
+                  width={1080}
+                  height={1080}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <h3>{person.name}</h3>
                 <p>{person.role}</p>
                 <div

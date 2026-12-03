@@ -3975,15 +3975,9 @@ select:focus-visible {
 }
 .truck-team-portrait {
   width: 160px;
-  height: 180px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: #f2f4f5;
-  color: #858a8e;
-  font-size: 11px;
+  max-width: 100%;
+  height: auto;
+  display: block;
   margin-bottom: 24px;
 }
 .truck-team-person h3 {
