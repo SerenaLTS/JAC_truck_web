@@ -173,7 +173,7 @@ export default function ContactForm() {
         <EnquiryForm kind="fleet-evaluation" topic={query.get('topic') ?? ''} showIntro={false} />
       </TabsContent>
       <TabsContent value="eoi" keepMounted>
-        <EnquiryForm kind="eoi" topic={query.get('topic') ?? ''} />
+        <EnquiryForm kind="eoi" topic={query.get('topic') ?? ''} showIntro={false} />
       </TabsContent>
     </Tabs>
   );

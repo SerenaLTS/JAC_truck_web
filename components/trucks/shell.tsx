@@ -125,7 +125,7 @@ export function TruckShell({
           ))}
         </nav>
         <a className="btn btn-primary truck-header-cta" href={fleetHref}>
-          Fleet evaluation
+          Fleet Evaluation
         </a>
         <Button
           className="truck-menu"
@@ -156,7 +156,7 @@ export function TruckShell({
             <ArrowUpRight size={16} />
           </a>
           <a className="btn btn-primary truck-header-cta" href={fleetHref}>
-            Fleet evaluation
+            Fleet Evaluation
           </a>
         </nav>
       </div>
@@ -176,7 +176,7 @@ export function TruckShell({
           </div>
           <div>
             <h2>Contact</h2>
-            <a href={fleetHref}>Fleet evaluation</a>
+            <a href={fleetHref}>Fleet Evaluation</a>
             <a href={eoiHref}>Expression of interest</a>
             <a href="/contact">Contact JAC Trucks</a>
           </div>
