@@ -149,7 +149,7 @@ export function TruckShell({
         >
           <a href="/models#brochure">
             <FileText size={17} />
-            Brochure
+            Exclusive Invitation
           </a>
           <a href={eoiHref}>
             EOI

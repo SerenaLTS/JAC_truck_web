@@ -3,7 +3,7 @@ import { TruckSafetyPanel } from '@/components/trucks/safety-panel';
 import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
 import { ArrowUpRight, Video } from 'lucide-react';
-import { TruckShell, eoiHref, fleetHref } from '@/components/trucks/shell';
+import { TruckShell, eoiHref } from '@/components/trucks/shell';
 export const metadata: Metadata = {
   title: 'N45EV / N65EV | JAC Trucks Australia',
 };
@@ -184,7 +184,7 @@ export default function Models() {
               Final tare and payload figures will be confirmed by model and body
               configuration.
             </p>
-            <a className="truck-text-link" href={fleetHref}>
+            <a className="truck-text-link" href="#request-conversation">
               Talk to the team about your application
             </a>
           </div>

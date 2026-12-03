@@ -3536,6 +3536,7 @@ select:focus-visible {
 
 /* Shared full enquiry form at the end of Models and History. */
 .truck-page-enquiry {
+  scroll-margin-top: 124px;
   width: 100%;
   background: #fff;
   padding: clamp(36px, 4vw, 56px) clamp(24px, 4.2vw, 80px);
