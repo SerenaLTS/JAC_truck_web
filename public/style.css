@@ -3579,7 +3579,7 @@ select:focus-visible {
   background: #fff;
   color: #181a1f;
   text-align: center;
-  padding: clamp(64px, 7vw, 112px) 0;
+  padding: clamp(64px, 7vw, 112px) 0 clamp(32px, 3.5vw, 48px);
 }
 .truck-history-hero h1 {
   margin: 0;
@@ -3603,7 +3603,8 @@ select:focus-visible {
   grid-template-rows: repeat(2, minmax(0, 1fr));
   width: min(100%, 960px);
   aspect-ratio: 1.8;
-  gap: 0;
+  gap: 8px;
+  background: #fff;
   margin: 0 auto clamp(48px, 6vw, 96px);
   padding: 0;
   overflow: hidden;
