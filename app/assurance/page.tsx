@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { AssuranceSupport } from '@/components/trucks/assurance-support';
-import { ArrowUpRight, Check, Mail, Linkedin, UserRound } from 'lucide-react';
+import { ArrowUpRight, Check, Mail, UserRound } from 'lucide-react';
 import { TruckShell, eoiHref } from '@/components/trucks/shell';
 export const metadata: Metadata = { title: 'Assurance | JAC Trucks Australia' };
 export default function Assurance() {
@@ -99,7 +99,9 @@ export default function Assurance() {
                     aria-label={`${person.name} LinkedIn — to come`}
                     title="LinkedIn link to come"
                   >
-                    <Linkedin size={21} aria-hidden="true" />
+                    <span className="truck-team-linkedin" aria-hidden="true">
+                      in
+                    </span>
                   </button>
                 </div>
               </article>

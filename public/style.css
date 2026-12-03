@@ -3973,3 +3973,16 @@ select:focus-visible {
     gap: 40px;
   }
 }
+.truck-team-linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 2px;
+  color: #fff;
+  background: #181a1f;
+  font:
+    bold 17px/1 Arial,
+    sans-serif;
+}
