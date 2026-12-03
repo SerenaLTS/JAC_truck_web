@@ -3686,6 +3686,8 @@ select:focus-visible {
 .truck-main:has(> .truck-history-hero) {
   width: 100%;
   max-width: none;
+  background: #fff;
+  padding-bottom: 16px;
 }
 .truck-history-hero {
   padding-inline: clamp(24px, 4.2vw, 80px);
@@ -3701,7 +3703,10 @@ select:focus-visible {
 }
 .truck-history-foundation {
   background: #f2f4f5;
-  padding: clamp(32px, 4vw, 48px) clamp(24px, 4.2vw, 80px);
+  width: min(1056px, calc(100% - 32px));
+  margin: 0 auto 16px;
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px);
+  border-radius: 20px;
   text-align: left;
   color: #181a1f;
 }
