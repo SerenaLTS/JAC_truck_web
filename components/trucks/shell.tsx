@@ -167,11 +167,6 @@ export function TruckShell({
             <a href="/" className="truck-logo" aria-label="JAC Trucks home">
               <img src="/images/jac-trucks-logo.png" alt="JAC Trucks" />
             </a>
-            <p>
-              Electric trucks. A conversation
-              <br />
-              about your next move.
-            </p>
           </div>
           <div>
             <h2>Information</h2>
