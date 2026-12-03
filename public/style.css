@@ -3270,8 +3270,8 @@ select:focus-visible {
   height: clamp(180px, 36svh, 400px);
 }
 .truck-model-introduction {
-  padding-top: 24px;
-  padding-bottom: 24px;
+  padding-top: 32px;
+  padding-bottom: 32px;
 }
 .truck-model-details {
   width: 100%;
@@ -3308,7 +3308,7 @@ select:focus-visible {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(24px, 3vw, 56px);
-  padding: clamp(24px, 2.5vw, 40px) clamp(24px, 4.2vw, 80px);
+  padding: clamp(32px, 3vw, 48px) clamp(24px, 4.2vw, 80px);
 }
 .truck-model-spec-section .truck-model-panel {
   padding: 12px 0;
@@ -3327,7 +3327,7 @@ select:focus-visible {
   align-items: start;
   gap: clamp(32px, 5vw, 96px);
   width: 100%;
-  padding: clamp(32px, 3vw, 48px) clamp(24px, 4.2vw, 80px);
+  padding: clamp(40px, 4vw, 64px) clamp(24px, 4.2vw, 80px);
   background: #fff;
 }
 .truck-weight-visual h2 {
@@ -3356,7 +3356,7 @@ select:focus-visible {
 /* Application comparison, aligned with the model editorial sections. */
 .truck-applications {
   width: 100%;
-  padding: clamp(32px, 3vw, 48px) clamp(24px, 4.2vw, 80px);
+  padding: clamp(40px, 4vw, 64px) clamp(24px, 4.2vw, 80px);
   background: #f5f5f5;
 }
 .truck-applications h2 {
@@ -3468,7 +3468,7 @@ select:focus-visible {
 .truck-safety-panel {
   width: 100%;
   background: #fff;
-  padding: clamp(32px, 3vw, 48px) clamp(24px, 4.2vw, 80px);
+  padding: clamp(40px, 4vw, 64px) clamp(24px, 4.2vw, 80px);
 }
 .truck-safety-panel h2 {
   margin: 0 0 24px;
@@ -3534,7 +3534,7 @@ select:focus-visible {
 .truck-page-enquiry {
   width: 100%;
   background: #fff;
-  padding: clamp(28px, 3vw, 40px) clamp(24px, 4.2vw, 80px);
+  padding: clamp(36px, 4vw, 56px) clamp(24px, 4.2vw, 80px);
   border-top: 1px solid #e3e3e3;
 }
 .truck-page-enquiry-inner {
@@ -3552,7 +3552,7 @@ select:focus-visible {
   margin-top: 28px;
 }
 .truck-brochure-request {
-  padding: 0 clamp(24px, 4.2vw, 80px) 32px;
+  padding: 8px clamp(24px, 4.2vw, 80px) 40px;
   text-align: center;
 }
 .truck-brochure-button {
