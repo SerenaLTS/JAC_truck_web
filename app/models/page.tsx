@@ -199,7 +199,7 @@ export default function Models() {
             className="truck-brochure-button"
             href={`${eoiHref}&topic=brochure`}
           >
-            Request For the Brochure
+            Request Brochure
           </a>
         </section>
       </div>
