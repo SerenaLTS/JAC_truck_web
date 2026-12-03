@@ -14,7 +14,7 @@ export default defineConfig({
       transform(code, id) {
         if (!id.startsWith(root) || !/\/(app|components)\/.*\.tsx$/.test(id)) return;
         // Prefix local URL literals only; external URLs and anchors stay intact.
-        return code.replace(/(['"`])\/(?!\/)(?=(?:images\/|fonts\/|models|assurance|about|contact|privacy|legal|sitemap|visual|['"`]))/g,
+        return code.replace(/(['"`])\/(?!\/)(?=(?:documents\/|images\/|fonts\/|models|assurance|about|contact|privacy|legal|sitemap|visual|['"`]))/g,
           (_match, quote) => `${quote}${base}`);
       },
     },

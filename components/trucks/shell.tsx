@@ -147,7 +147,7 @@ export function TruckShell({
           className={`truck-bottom-bar${floating ? ' is-floating' : ' is-docked'}`}
           aria-label="Quick actions"
         >
-          <a href="/models#brochure">
+          <a href="/documents/jac-trucks-exclusive-invitation.pdf" target="_blank" rel="noopener noreferrer">
             <FileText size={17} />
             Exclusive Invitation
           </a>
