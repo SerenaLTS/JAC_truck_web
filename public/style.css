@@ -3231,10 +3231,13 @@ select:focus-visible {
 }
 .truck-model-introduction .eyebrow {
   text-transform: none;
-  margin: 0 0 20px;
+  margin: 0 0 12px;
+  font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
 }
 .truck-model-introduction h1 {
-  margin: 0 0 24px;
+  margin: 0 0 16px;
   font-size: clamp(2rem, 3.2vw, 3.5rem);
   line-height: 1.15;
   font-weight: 500;
@@ -3267,8 +3270,8 @@ select:focus-visible {
   height: clamp(180px, 36svh, 400px);
 }
 .truck-model-introduction {
-  padding-top: 32px;
-  padding-bottom: 40px;
+  padding-top: 24px;
+  padding-bottom: 24px;
 }
 .truck-model-details {
   width: 100%;

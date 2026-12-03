@@ -22,18 +22,17 @@ export default function Models() {
       </section>
       <header className="truck-model-introduction">
         <p className="eyebrow">New Generation N45EV and N65EV</p>
-        <h1>One Electric Platform. Multiple ways to work.</h1>
+        <h1>
+          One Electric Platform.
+          <br />
+          Multiple ways to work.
+        </h1>
         <p className="truck-model-subhead">
           The JAC N45EV and N65EV share one electric platform, engineered around
           the work your fleet does.
         </p>
       </header>
       <div className="truck-model-details">
-        <nav className="truck-model-nav" aria-label="Model sections">
-          <a href="#overview">Overview</a>
-          <a href="#specifications">Specifications</a>
-          <a href="#brochure">Brochure</a>
-        </nav>
         <div className="truck-model-spec-section">
           <PhotoPlaceholder
             title="N45EV / N65EV"
