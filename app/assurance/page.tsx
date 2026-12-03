@@ -1,13 +1,60 @@
 import type { Metadata } from 'next';
-import { ArrowUpRight } from 'lucide-react';
-import { TruckShell, PageHeading, eoiHref } from '@/components/trucks/shell';
+import { ArrowUpRight, Check } from 'lucide-react';
+import { TruckShell, eoiHref } from '@/components/trucks/shell';
 export const metadata: Metadata = { title: 'Assurance | JAC Trucks Australia' };
 export default function Assurance() {
   return (
     <TruckShell>
-      <PageHeading eyebrow="OWNERSHIP & SUPPORT" title="Assurance.">
-        The information you need to plan for ownership.
-      </PageHeading>
+      <section
+        className="truck-assurance-intro"
+        aria-labelledby="assurance-title"
+      >
+        <h1 id="assurance-title">Global Scale. Australian Accountability.</h1>
+        <div className="truck-assurance-layout">
+          <div className="truck-assurance-copy">
+            <p>
+              JAC Trucks Australia is lining up service points, parts and people
+              ahead of launch, so support is there from the day your truck is
+              delivered.
+            </p>
+            <ul>
+              <li>
+                <Check aria-hidden="true" />
+                <span>
+                  <strong>Service points</strong> along the east coast + more on
+                  the way
+                </span>
+              </li>
+              <li>
+                <Check aria-hidden="true" />
+                <span>
+                  <strong>Local parts</strong> supply chain set up for
+                  Australian fleets
+                </span>
+              </li>
+              <li>
+                <Check aria-hidden="true" />
+                <span>
+                  <strong>Australian-based specialists</strong> as your contact
+                  from the first enquiry
+                </span>
+              </li>
+              <li>
+                <Check aria-hidden="true" />
+                <span>
+                  <strong>Your whole team</strong> covered: drivers, fleet and
+                  operations, and workshops
+                </span>
+              </li>
+            </ul>
+          </div>
+          <img
+            className="truck-assurance-map"
+            src="/images/map-east-australia.png"
+            alt="JAC Trucks service network map across eastern Australia"
+          />
+        </div>
+      </section>
       <div className="truck-information-list">
         {[
           ['Warranty', 'Vehicle and battery warranty information.'],
