@@ -26,12 +26,13 @@ export function TruckHistoryPanel() {
       return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.15) {
           element.dataset.reveal = 'visible';
-          observer.disconnect();
+        } else if (!entry.isIntersecting) {
+          element.dataset.reveal = 'pending';
         }
       },
-      { threshold: 0.15 },
+      { threshold: [0, 0.15] },
     );
     element.dataset.reveal = 'pending';
     observer.observe(element);

@@ -1569,12 +1569,12 @@ select:focus-visible {
 .truck-nav {
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: clamp(32px, 3vw, 56px);
   margin-inline: auto;
 }
 .truck-nav a {
   position: relative;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1879,6 +1879,8 @@ select:focus-visible {
   padding: 54px max(40px, calc((100vw - 1200px) /2)) 24px;
 }
 .truck-footer-top {
+  max-width: var(--truck-shared-width);
+  margin-inline: auto;
   display: grid;
   grid-template-columns: 1.5fr 1fr 1.2fr 1fr;
   gap: 40px;
@@ -1908,6 +1910,8 @@ select:focus-visible {
   align-items: center;
 }
 .truck-footer-bottom {
+  max-width: var(--truck-shared-width);
+  margin-inline: auto;
   margin-top: 44px;
   padding-top: 22px;
   border-top: 1px solid #383a3d;
@@ -1926,7 +1930,9 @@ select:focus-visible {
   min-height: 70px;
   padding: 12px 24px;
   border-radius: 14px;
-  background: #383838;
+  background: rgb(56 56 56 / 82%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   color: white;
   display: flex;
   gap: 40px;
@@ -2063,6 +2069,14 @@ select:focus-visible {
   color: #555;
   min-height: 22px;
 }
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .truck-nav {
+    gap: 28px;
+  }
+  .truck-nav a {
+    font-size: 18px;
+  }
+}
 @media (max-width: 1100px) {
   .truck-header {
     padding-inline: 25px;
@@ -2076,7 +2090,7 @@ select:focus-visible {
     gap: 24px;
   }
   .truck-nav a {
-    font-size: 13px;
+    font-size: 15px;
   }
   :is(.truck-header, .truck-bottom-bar) .btn {
     font-size: 11px;
@@ -2120,7 +2134,7 @@ select:focus-visible {
     gap: 24px;
   }
   .truck-nav a {
-    font-size: 14px;
+    font-size: 16px;
   }
   .truck-nav a[aria-current='page']::after {
     width: 24px;
@@ -2611,6 +2625,7 @@ select:focus-visible {
   background: #181a1f;
   color: #fff;
   padding: clamp(48px, 5vw, 88px) clamp(24px, 4.2vw, 80px);
+  padding-bottom: clamp(32px, 3vw, 48px);
 }
 .truck-history-heading {
   display: flex;
@@ -2915,14 +2930,14 @@ select:focus-visible {
   width: 100%;
   background: #181b20;
   color: #fff;
-  padding: 64px clamp(24px, 4.2vw, 80px) 48px;
+  padding: 48px var(--truck-shared-gutter) 48px;
 }
 .truck-contact-panel-inner {
   display: grid;
   grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
   align-items: center;
   gap: clamp(32px, 4vw, 76px);
-  max-width: 1760px;
+  max-width: var(--truck-shared-width);
   margin: 0 auto;
 }
 .truck-contact-panel h2 {
@@ -3047,11 +3062,14 @@ select:focus-visible {
 
 /* Stop the action bar above Contact; the dark footer reaches the page edge. */
 .truck-site {
+  --truck-shared-width: 1760px;
+  --truck-shared-gutter: clamp(24px, 4.2vw, 80px);
   padding-bottom: 0;
 }
 .truck-footer {
   width: 100%;
   margin: 0;
+  padding-inline: var(--truck-shared-gutter);
   background: #181b20;
   padding-bottom: 40px;
 }
@@ -3103,7 +3121,7 @@ select:focus-visible {
   width: 100%;
   background: #fff;
   color: var(--jac-charcoal);
-  padding: clamp(56px, 6vw, 100px) clamp(24px, 4.2vw, 80px);
+  padding: clamp(36px, 3.2vw, 56px) clamp(24px, 4.2vw, 80px);
 }
 .truck-support-inner {
   max-width: 1600px;
