@@ -51,7 +51,7 @@ export function AssuranceSupport() {
                   role="region"
                   aria-labelledby={`support-trigger-${index}`}
                   aria-hidden={open !== index}
-                  className={`truck-support-panel${open === index ? ' is-open' : ''}`}
+                  className={`truck-assurance-accordion-panel${open === index ? ' is-open' : ''}`}
                 >
                   <div>
                     <p>{item.copy}</p>

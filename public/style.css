@@ -3792,10 +3792,11 @@ select:focus-visible {
   padding: clamp(48px, 6vw, 88px) 0;
 }
 .truck-assurance-support-inner {
+  max-width: 1080px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(32px, 5vw, 72px);
+  gap: clamp(28px, 4vw, 56px);
 }
 .truck-assurance-support .truck-photo-placeholder {
   margin: 0;
@@ -3818,7 +3819,7 @@ select:focus-visible {
   justify-content: space-between;
   gap: 20px;
   width: 100%;
-  padding: 20px 0;
+  padding: 15px 0;
   border: 0;
   background: transparent;
   color: #181a1f;
@@ -3839,7 +3840,7 @@ select:focus-visible {
 .truck-support-item button[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
-.truck-support-panel {
+.truck-assurance-accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;
@@ -3847,15 +3848,15 @@ select:focus-visible {
     grid-template-rows 0.3s ease,
     visibility 0.3s;
 }
-.truck-support-panel.is-open {
+.truck-assurance-accordion-panel.is-open {
   grid-template-rows: 1fr;
   visibility: visible;
 }
-.truck-support-panel > div {
+.truck-assurance-accordion-panel > div {
   overflow: hidden;
   min-height: 0;
 }
-.truck-support-panel p {
+.truck-assurance-accordion-panel p {
   font-size: 16px;
   line-height: 1.75;
   margin: 0;
@@ -3873,7 +3874,7 @@ select:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .truck-support-panel,
+  .truck-assurance-accordion-panel,
   .truck-support-item button svg {
     transition: none;
   }
