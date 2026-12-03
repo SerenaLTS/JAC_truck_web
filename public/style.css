@@ -3583,7 +3583,7 @@ select:focus-visible {
 }
 .truck-history-hero h1 {
   margin: 0;
-  font-size: clamp(36px, 4vw, 60px);
+  font-size: clamp(30px, 3vw, 42px);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -3592,8 +3592,8 @@ select:focus-visible {
   max-width: 1000px;
   margin: 28px auto 0;
   color: #181a1f;
-  font-size: clamp(17px, 1.5vw, 22px);
-  line-height: 1.7;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.75;
 }
 
 /* Compact, edge-to-edge archive mosaic with one rectangular outer edge. */
@@ -3666,10 +3666,10 @@ select:focus-visible {
 }
 .truck-history-foundation .truck-history-stat {
   color: #cc000c;
-  font-size: clamp(36px, 4.5vw, 60px);
+  font-size: clamp(23px, 2.2vw, 30px);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   margin: 24px 0;
 }
 .truck-history-foundation p:not(.truck-history-stat) {
@@ -3985,4 +3985,17 @@ select:focus-visible {
   font:
     bold 17px/1 Arial,
     sans-serif;
+}
+
+/* Keep History editorial typography consistent with the innovation section. */
+.truck-main:has(> .truck-history-hero)
+  :is(.truck-editorial, .truck-callout)
+  h2 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.truck-main:has(> .truck-history-hero) :is(.truck-editorial, .truck-callout) p {
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.75;
 }
