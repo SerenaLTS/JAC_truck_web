@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { AssuranceSupport } from '@/components/trucks/assurance-support';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check, Mail, Linkedin, UserRound } from 'lucide-react';
 import { TruckShell, eoiHref } from '@/components/trucks/shell';
 export const metadata: Metadata = { title: 'Assurance | JAC Trucks Australia' };
 export default function Assurance() {
@@ -59,6 +59,54 @@ export default function Assurance() {
         </div>
       </section>
       <AssuranceSupport />
+      <section
+        className="truck-assurance-team"
+        aria-labelledby="truck-team-title"
+      >
+        <div className="truck-assurance-team-inner">
+          <h2 id="truck-team-title">The JAC Trucks Team.</h2>
+          <div className="truck-assurance-team-grid">
+            {[
+              { name: 'Jeff Morgan', role: 'Director – Heavy Commercial' },
+              { name: 'Finn Dunleavy', role: 'National Operations Manager' },
+            ].map((person) => (
+              <article className="truck-team-person" key={person.name}>
+                <div
+                  className="truck-team-portrait"
+                  role="img"
+                  aria-label={`${person.name} — photo to come`}
+                >
+                  <UserRound size={48} strokeWidth={1} aria-hidden="true" />
+                  <span>Photo to come</span>
+                </div>
+                <h3>{person.name}</h3>
+                <p>{person.role}</p>
+                <div
+                  className="truck-team-socials"
+                  aria-label={`${person.name} contact details`}
+                >
+                  <button
+                    type="button"
+                    disabled
+                    aria-label={`${person.name} email — to come`}
+                    title="Email to come"
+                  >
+                    <Mail size={21} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled
+                    aria-label={`${person.name} LinkedIn — to come`}
+                    title="LinkedIn link to come"
+                  >
+                    <Linkedin size={21} aria-hidden="true" />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
       <div className="truck-information-list">
         {[
           ['Warranty', 'Vehicle and battery warranty information.'],
