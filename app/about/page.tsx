@@ -138,6 +138,29 @@ export default function About() {
           </div>
         </div>
       </section>
+      <section
+        className="truck-history-foundation truck-history-local"
+        aria-labelledby="history-local-title"
+      >
+        <div className="truck-history-foundation-inner">
+          <h2 id="history-local-title">Global Experience. Local commitment.</h2>
+          <p>
+            JAC's international operations are supported by 9 overseas
+            subsidiaries and joint ventures, 31 global production facilities and
+            design centres in China and Italy.
+          </p>
+          <p>
+            In Australia, JAC is building on this global foundation with local
+            parts warehousing and an expanding service network, supporting
+            customers throughout their ownership journey.
+          </p>
+          <PhotoPlaceholder
+            title="AUSTRALIA IMAGE HERE: to come"
+            suggestion=""
+            ratio="21:9"
+          />
+        </div>
+      </section>
       <div className="truck-about-with-photo">
         <section className="truck-editorial">
           <h2>Start with your business.</h2>

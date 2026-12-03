@@ -3704,3 +3704,14 @@ select:focus-visible {
   object-fit: contain;
   max-width: 100%;
 }
+
+.truck-history-local {
+  background: #e3e8eb;
+}
+.truck-history-local .truck-photo-placeholder {
+  width: 100%;
+  margin: 32px 0 0;
+}
+.truck-history-local .truck-photo-placeholder figcaption:empty {
+  display: none;
+}
