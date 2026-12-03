@@ -51,7 +51,7 @@ export default function Models() {
             />
             <p className="eyebrow">ELECTRIC TRUCK</p>
             <h2>N45EV / N65EV</h2>
-            <p>Start a conversation about N45EV / N65EV for your business.</p>
+            <p>Go Electric. Keep the Capability.</p>
             <dl id="specifications">
               <div>
                 <dt>Model</dt>
@@ -79,7 +79,7 @@ export default function Models() {
               </div>
             </dl>
             <a className="truck-text-link" href={eoiHref}>
-              Register interest
+              Express Interest
               <ArrowUpRight size={16} />
             </a>
           </section>
@@ -90,6 +90,10 @@ export default function Models() {
         >
           <div className="truck-weight-visual">
             <h2 id="truck-weight-title">Choose your weight class.</h2>
+            <p className="truck-weight-intro">
+              What separates the N45EV and N65EV is GVM, wheelbase and the
+              licence needed to drive them.
+            </p>
             <PhotoPlaceholder
               title="N45EV / N65EV"
               suggestion="Model comparison image coming soon."
@@ -97,10 +101,6 @@ export default function Models() {
             />
           </div>
           <div className="truck-weight-copy">
-            <p>
-              What separates the N45EV and N65EV is GVM, wheelbase and the
-              licence needed to drive them.
-            </p>
             <p>
               The N45EV is rated at 4.5t GVM and the N65EV at 6.5t GVM, can be
               specified for a wide range of applications, from delivery and
