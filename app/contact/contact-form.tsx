@@ -166,11 +166,11 @@ export default function ContactForm() {
       }}
     >
       <TabsList aria-label="Enquiry type">
-        <TabsTrigger value="fleet-evaluation">Fleet evaluation</TabsTrigger>
-        <TabsTrigger value="eoi">EOI</TabsTrigger>
+        <TabsTrigger value="fleet-evaluation">Fleet Evaluation</TabsTrigger>
+        <TabsTrigger value="eoi">Express Interest</TabsTrigger>
       </TabsList>
       <TabsContent value="fleet-evaluation" keepMounted>
-        <EnquiryForm kind="fleet-evaluation" topic={query.get('topic') ?? ''} />
+        <EnquiryForm kind="fleet-evaluation" topic={query.get('topic') ?? ''} showIntro={false} />
       </TabsContent>
       <TabsContent value="eoi" keepMounted>
         <EnquiryForm kind="eoi" topic={query.get('topic') ?? ''} />
