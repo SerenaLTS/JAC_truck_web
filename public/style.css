@@ -3775,3 +3775,106 @@ select:focus-visible {
     margin: 0 auto;
   }
 }
+
+/* Assurance: full-width section backgrounds with a shared content width. */
+.truck-main:has(> .truck-assurance-intro) {
+  width: 100%;
+  max-width: none;
+}
+.truck-main:has(> .truck-assurance-intro)
+  > :is(.truck-assurance-intro, .truck-information-list, .truck-callout),
+.truck-assurance-support-inner {
+  width: min(1200px, calc(100% - 80px));
+  margin-inline: auto;
+}
+.truck-assurance-support {
+  background: #f2f4f5;
+  padding: clamp(48px, 6vw, 88px) 0;
+}
+.truck-assurance-support-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+.truck-assurance-support .truck-photo-placeholder {
+  margin: 0;
+}
+.truck-assurance-support h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.25;
+  font-weight: 500;
+  margin: 0 0 28px;
+}
+.truck-support-item {
+  border-bottom: 1px solid #d3d7da;
+}
+.truck-support-item h3 {
+  margin: 0;
+}
+.truck-support-item button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 20px 0;
+  border: 0;
+  background: transparent;
+  color: #181a1f;
+  text-align: left;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.truck-support-item button:focus-visible {
+  outline: 2px solid #cc000c;
+  outline-offset: 4px;
+}
+.truck-support-item button svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+.truck-support-item button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.truck-support-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s ease,
+    visibility 0.3s;
+}
+.truck-support-panel.is-open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.truck-support-panel > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.truck-support-panel p {
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 0;
+  padding-bottom: 24px;
+  color: #50545a;
+}
+@media (max-width: 700px) {
+  .truck-main:has(> .truck-assurance-intro)
+    > :is(.truck-assurance-intro, .truck-information-list, .truck-callout),
+  .truck-assurance-support-inner {
+    width: calc(100% - 44px);
+  }
+  .truck-assurance-support-inner {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .truck-support-panel,
+  .truck-support-item button svg {
+    transition: none;
+  }
+}

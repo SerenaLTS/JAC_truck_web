@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AssuranceSupport } from '@/components/trucks/assurance-support';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { TruckShell, eoiHref } from '@/components/trucks/shell';
 export const metadata: Metadata = { title: 'Assurance | JAC Trucks Australia' };
@@ -57,6 +58,7 @@ export default function Assurance() {
           />
         </div>
       </section>
+      <AssuranceSupport />
       <div className="truck-information-list">
         {[
           ['Warranty', 'Vehicle and battery warranty information.'],
