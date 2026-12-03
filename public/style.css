@@ -25,8 +25,8 @@
    Colours and proportions are interpreted from the supplied screenshot.
    Import this file after any CSS reset. */
 :root {
-  --jac-accent: #d71920;
-  --jac-accent-hover: #b9131a;
+  --jac-accent: #cc000c;
+  --jac-accent-hover: #cc000c;
   --jac-charcoal: #1c1f23;
   --jac-nav: #1c1f23;
   --jac-ink: #3b3c3f;
@@ -41,7 +41,7 @@
   --jac-font: 'Montserrat', Arial, Helvetica, sans-serif;
   --background: #fff;
   --foreground: #3b3c3f;
-  --primary: #d71920;
+  --primary: #cc000c;
   --primary-foreground: #fff;
   --border: #dcdcdc;
   --muted: #f3f3f3;
@@ -995,7 +995,7 @@ select:focus-visible {
 .enquiry-form input:focus,
 .enquiry-form select:focus {
   border-color: var(--jac-accent);
-  box-shadow: 0 0 0 3px rgb(215 25 32 / 7%);
+  box-shadow: 0 0 0 3px rgb(204 0 12 / 7%);
 }
 .main-nav a::after {
   transition: width 300ms var(--jac-ease);
@@ -1008,7 +1008,7 @@ select:focus-visible {
     transform: translateX(3px);
   }
   .btn-primary:hover {
-    box-shadow: 0 7px 18px rgb(215 25 32 / 18%);
+    box-shadow: 0 7px 18px rgb(204 0 12 / 18%);
   }
   .solution:hover {
     transform: translateY(-5px);
@@ -1526,7 +1526,7 @@ select:focus-visible {
   padding: 12px 24px;
 }
 .truck-site .eyebrow {
-  color: #a61920;
+  color: #cc000c;
   font-size: 10px;
   letter-spacing: 0.14em;
 }
@@ -1941,7 +1941,7 @@ select:focus-visible {
   font-size: 14px;
 }
 .truck-bottom-bar > a > svg {
-  color: #e62b32;
+  color: #cc000c;
 }
 .truck-contact-tabs {
   display: block;
@@ -3550,8 +3550,8 @@ select:focus-visible {
   color: #2474c6;
 }
 .truck-main:has(> .truck-model-video) .btn-primary {
-  --jac-accent: #d71920;
-  --jac-accent-hover: #b9131a;
+  --jac-accent: #cc000c;
+  --jac-accent-hover: #cc000c;
 }
 
 /* Original PNG alpha shapes, tinted without changing the source files. */
@@ -3629,4 +3629,51 @@ select:focus-visible {
 }
 .truck-history-collage img:nth-child(4) {
   grid-area: 2 / 6 / 3 / 13;
+}
+
+/* Full-width History milestone panel. */
+.truck-main:has(> .truck-history-hero) {
+  width: 100%;
+  max-width: none;
+}
+.truck-history-hero {
+  padding-inline: clamp(24px, 4.2vw, 80px);
+}
+.truck-history-collage {
+  width: min(960px, calc(100% - 48px));
+}
+.truck-main:has(> .truck-history-hero) > .truck-about-with-photo,
+.truck-main:has(> .truck-history-hero) > .truck-callout {
+  max-width: 1200px;
+  margin-inline: auto;
+  width: calc(100% - 48px);
+}
+.truck-history-foundation {
+  background: #f2f4f5;
+  padding: clamp(56px, 6vw, 96px) clamp(24px, 4.2vw, 80px);
+  text-align: center;
+  color: #181a1f;
+}
+.truck-history-foundation-inner {
+  max-width: 1100px;
+  margin: auto;
+}
+.truck-history-foundation h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0;
+}
+.truck-history-foundation .truck-history-stat {
+  color: #cc000c;
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 32px 0;
+}
+.truck-history-foundation p:not(.truck-history-stat) {
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.75;
+  margin: 20px 0 0;
 }

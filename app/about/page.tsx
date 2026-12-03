@@ -45,6 +45,26 @@ export default function About() {
           loading="lazy"
         />
       </section>
+      <section
+        className="truck-history-foundation"
+        aria-labelledby="history-foundation-title"
+      >
+        <div className="truck-history-foundation-inner">
+          <h2 id="history-foundation-title">
+            More than a history. A foundation for what’s next.
+          </h2>
+          <p className="truck-history-stat">12M+ VEHICLES.</p>
+          <p>
+            With its roots in commercial vehicle manufacturing, JAC has expanded
+            beyond trucks into passenger vehicles and utes, growing into a
+            diverse automotive manufacturer.
+          </p>
+          <p>
+            Today, JAC has delivered more than 12 million vehicles worldwide
+            across its truck, ute and passenger vehicle ranges.
+          </p>
+        </div>
+      </section>
       <div className="truck-about-with-photo">
         <section className="truck-editorial">
           <h2>Start with your business.</h2>
