@@ -2,8 +2,8 @@ import { TruckEnquiryPanel } from '@/components/trucks/enquiry-panel';
 import { TruckSafetyPanel } from '@/components/trucks/safety-panel';
 import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
-import { ArrowUpRight, FileText, Video } from 'lucide-react';
-import { TruckShell, fleetHref, eoiHref } from '@/components/trucks/shell';
+import { ArrowUpRight, Video } from 'lucide-react';
+import { TruckShell, eoiHref } from '@/components/trucks/shell';
 export const metadata: Metadata = {
   title: 'N45EV / N65EV | JAC Trucks Australia',
 };
@@ -168,7 +168,7 @@ export default function Models() {
                 [
                   '+ More',
                   'Other configurations',
-                  'Other body configurations are available. Talk to the team about your application.',
+                  'Other body configurations are available.',
                 ],
               ].map(([application, body, description]) => (
                 <tr key={application}>
@@ -184,21 +184,19 @@ export default function Models() {
               Final tare and payload figures will be confirmed by model and body
               configuration.
             </p>
-            <a className="truck-text-link" href={fleetHref}>
-              Talk to the team about your application
-            </a>
           </div>
         </section>
         <TruckSafetyPanel />
-        <section className="truck-brochure" id="brochure">
-          <FileText size={27} />
-          <div>
-            <h2>N45EV / N65EV brochure</h2>
-            <p>The brochure will be available here once published.</p>
-          </div>
-          <a className="btn btn-outline" href={`${eoiHref}&topic=brochure`}>
-            Enquire about the brochure
-            <ArrowUpRight size={16} />
+        <section
+          className="truck-brochure-request"
+          id="brochure"
+          aria-label="Request brochure"
+        >
+          <a
+            className="truck-brochure-button"
+            href={`${eoiHref}&topic=brochure`}
+          >
+            Request For the Brochure
           </a>
         </section>
       </div>

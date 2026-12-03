@@ -5,7 +5,17 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 
 type Tab = 'fleet-evaluation' | 'eoi';
-export function EnquiryForm({ kind, topic }: { kind: Tab; topic: string }) {
+export function EnquiryForm({
+  kind,
+  topic,
+  title = 'Enter your details to submit your enquiry.',
+  showIntro = true,
+}: {
+  kind: Tab;
+  topic: string;
+  title?: string;
+  showIntro?: boolean;
+}) {
   const [submitted, setSubmitted] = useState(false);
   return (
     <form
@@ -16,12 +26,14 @@ export function EnquiryForm({ kind, topic }: { kind: Tab; topic: string }) {
         setSubmitted(true);
       }}
     >
-      <h2>Enter your details to submit your enquiry.</h2>
-      <p className="truck-form-intro">
-        {kind === 'fleet-evaluation'
-          ? 'Tell us about your business and your fleet evaluation requirements.'
-          : 'Register your interest in the JAC Trucks N45EV / N65EV.'}
-      </p>
+      <h2>{title}</h2>
+      {showIntro && (
+        <p className="truck-form-intro">
+          {kind === 'fleet-evaluation'
+            ? 'Tell us about your business and your fleet evaluation requirements.'
+            : 'Register your interest in the JAC Trucks N45EV / N65EV.'}
+        </p>
+      )}
       <div className="truck-form-grid">
         <label>
           First Name *
