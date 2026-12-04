@@ -9,7 +9,10 @@ const items = [
     title: 'Drivers',
     copy: 'Familiarisation with the truck and confident day-to-day operation.',
   },
-  { title: 'Fleet & Operations Teams', copy: 'Details to come.' },
+  {
+    title: 'Fleet & Operations Teams',
+    copy: 'Helping reduce whole-of-life fleet costs, planning charging infrastructure and integrating the truck into day-to-day operations.',
+  },
   {
     title: 'Workshops',
     copy: 'On-site technical training, including vehicle systems, safe working practices and maintenance requirements, and local technical support.',
