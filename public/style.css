@@ -4089,8 +4089,8 @@ select:focus-visible {
 @media (min-width: 1281px) {
   .truck-nav a { font-size: 24px; }
   .truck-header .truck-header-cta {
-    font-size: 20px;
-    padding: 12px 22px;
+    font-size: 18px;
+    padding: 11px 20px;
     white-space: nowrap;
   }
 }
