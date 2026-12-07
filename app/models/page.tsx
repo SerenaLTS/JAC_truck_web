@@ -113,7 +113,7 @@ export default function Models() {
               The N45EV is operated on a car licence, which means more of a
               fleet’s drivers are licensed to operate it. The N65EV is operated
               on a Light Rigid licence and suits work that calls for a higher
-              GVM. Selecting the model that matches both the task and the
+              payload. Selecting the model that matches both the task and the
               available drivers supports more flexible fleet planning.
             </p>
           </div>

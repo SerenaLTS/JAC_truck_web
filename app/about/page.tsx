@@ -13,9 +13,7 @@ export default function About() {
       >
         <h1 id="history-hero-title">A Legacy Built on Trucks.</h1>
         <p>
-          Founded in 1964, JAC has grown from its beginnings in China into a
-          global automotive manufacturer, with trucks a defining part of its
-          identity.
+          Founded in 1964. With trucks a defining part of its identity, it is today a global automotive manufacturer exporting to more than 130 countries and regions.
         </p>
       </section>
       <section
