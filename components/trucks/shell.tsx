@@ -8,7 +8,7 @@ export const fleetHref = '/contact?tab=fleet-evaluation';
 export const eoiHref = '/contact?tab=eoi';
 export const truckLinks = [
   ['Models', '/models'],
-  ['Assurance', '/assurance'],
+  ['Parts and Service', '/assurance'],
   ['About JAC Trucks', '/about'],
   ['Contact', '/contact'],
 ];
@@ -113,7 +113,17 @@ export function TruckShell({
           className={`truck-nav${menu ? ' is-open' : ''}`}
           aria-label="Main navigation"
         >
-          {truckLinks.map(([label, href]) => (
+          {truckLinks.map(([label, href]) => label === 'Models' ? (
+            <details className="truck-model-menu" key={href}>
+              <summary aria-current={path === href ? 'page' : undefined}>Models <span aria-hidden="true">⌄</span></summary>
+              <div className="truck-model-options">
+                <a href={href} onClick={(event) => {
+                  setMenu(false);
+                  event.currentTarget.closest('details')?.removeAttribute('open');
+                }}>N45EV/N65EV</a>
+              </div>
+            </details>
+          ) : (
             <a
               href={href}
               key={href}
