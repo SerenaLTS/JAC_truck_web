@@ -91,8 +91,8 @@ export default function Models() {
           <div className="truck-weight-visual">
             <h2 id="truck-weight-title">Choose your weight class.</h2>
             <p className="truck-weight-intro">
-              What separates the N45EV and N65EV is GVM, wheelbase and the
-              licence needed to drive them.
+              The N45EV and N65EV differ in GVM, and in the licence needed to
+              drive them.
             </p>
             <PhotoPlaceholder
               title="N45EV / N65EV"
@@ -102,19 +102,27 @@ export default function Models() {
           </div>
           <div className="truck-weight-copy">
             <p>
-              The N45EV is rated at 4.5t GVM and the N65EV at 6.5t GVM, can be
-              specified for a wide range of applications, from delivery and
-              service work to refrigerated, tray, tipper and municipal bodies,
-              with the wheelbase and body configuration chosen to suit the job.
+              The N45EV is rated at <strong>4.5t GVM</strong> and the N65EV at{' '}
+              <strong>6.5t GVM</strong>. Both are available on a choice of two
+              wheelbases and can be specified for a wide range of work, from
+              delivery, trades and service to refrigerated freight, tipping and
+              waste collection, with the body configuration chosen to suit the job.
             </p>
+            <div className="truck-wheelbase-callout">
+              <span>BOTH MODELS. TWO WHEELBASES.</span>
+              <strong>3365 mm<br />or 3845 mm</strong>
+            </div>
             <p>
               GVM also determines the licence required, and every vehicle in a
               fleet depends on licensed drivers being available to operate it.
-              The N45EV is operated on a car licence, which means more of a
-              fleet’s drivers are licensed to operate it. The N65EV is operated
-              on a Light Rigid licence and suits work that calls for a higher
-              payload. Selecting the model that matches both the task and the
-              available drivers supports more flexible fleet planning.
+              The N45EV is operated on a{' '}
+              <strong className="truck-licence-highlight">car licence</strong>,
+              {' '}which means <strong>more of a fleet’s drivers</strong> are
+              licensed to operate it. The N65EV is operated on a{' '}
+              <strong className="truck-licence-highlight">Light Rigid licence</strong>
+              {' '}and suits work that calls for a higher payload. Selecting the
+              model that matches both the task and the available drivers supports
+              more flexible fleet planning.
             </p>
           </div>
         </section>
