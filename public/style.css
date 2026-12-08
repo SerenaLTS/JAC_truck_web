@@ -3832,21 +3832,57 @@ select:focus-visible {
   margin-top: 5px;
   color: #cc000c;
 }
+
+.truck-assurance-map-container {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  align-self: center;
+}
+
 .truck-assurance-map {
   display: block;
   width: 100%;
   height: auto;
   border: 0;
 }
+
+.truck-assurance-map-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.truck-assurance-map-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  color: #cf1532;
+  line-height: 0;
+  pointer-events: auto;
+}
+
+.truck-assurance-map-pin svg {
+  fill: #cf1532;
+  stroke: #ffffff;
+  stroke-width: 1.5px;
+  transition: transform 0.2s ease;
+}
+
+.truck-assurance-map-pin:hover svg {
+  transform: scale(1.3);
+}
+
 @media (max-width: 700px) {
   .truck-assurance-layout {
     grid-template-columns: 1fr;
   }
-  .truck-assurance-map {
+
+  .truck-assurance-map-container {
     max-width: 340px;
     margin: 0 auto;
   }
 }
+
 
 /* Assurance: full-width section backgrounds with a shared content width. */
 .truck-main:has(> .truck-assurance-intro) {
