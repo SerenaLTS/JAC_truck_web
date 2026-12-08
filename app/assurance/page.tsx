@@ -81,8 +81,8 @@ export default function Assurance() {
                   key={point.id}
                   className="truck-assurance-map-pin"
                   style={{
-                    left: `${point.x}%`,
-                    top: `${point.y}%`,
+                    left: `${point.x + 10}%`,
+                    top: `${point.y + 2}%`,
                   }}
                 >
                   <MapPin size={18} />
