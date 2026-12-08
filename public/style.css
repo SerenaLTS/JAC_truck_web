@@ -3837,13 +3837,16 @@ select:focus-visible {
   position: relative;
   width: 100%;
   min-width: 0;
+  height: fit-content;
   align-self: center;
 }
 
 .truck-assurance-map {
   display: block;
   width: 100%;
+  max-width: none;
   height: auto;
+  margin: 0;
   border: 0;
 }
 
