@@ -96,7 +96,7 @@ export default function Models() {
             </p>
             <img
               className="truck-model-comparison-image"
-              src="/images/model page/2027_JAC_N45-22.jpg.jpg"
+              src="/images/model page/2027_JAC_N45-22.jpg"
               alt="JAC N45EV and N65EV truck comparison"
               loading="lazy"
             />
