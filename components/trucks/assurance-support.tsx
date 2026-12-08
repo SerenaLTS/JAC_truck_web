@@ -20,7 +20,9 @@ const items = [
 ];
 
 export function AssuranceSupport() {
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number[]>(
+    items.map((_, index) => index)
+  );
   return (
     <section
       className="truck-assurance-support"
@@ -41,9 +43,15 @@ export function AssuranceSupport() {
                   <button
                     type="button"
                     id={`support-trigger-${index}`}
-                    aria-expanded={open === index}
+                    aria-expanded={open.includes(index)}
                     aria-controls={`support-panel-${index}`}
-                    onClick={() => setOpen(open === index ? null : index)}
+                    onClick={() =>
+                      setOpen(prev =>
+                        prev.includes(index)
+                          ? prev.filter(i => i !== index)
+                          : [...prev, index]
+                      )
+                    }
                   >
                     {item.title}
                     <ChevronDown size={20} aria-hidden="true" />
@@ -53,8 +61,8 @@ export function AssuranceSupport() {
                   id={`support-panel-${index}`}
                   role="region"
                   aria-labelledby={`support-trigger-${index}`}
-                  aria-hidden={open !== index}
-                  className={`truck-assurance-accordion-panel${open === index ? ' is-open' : ''}`}
+                  aria-hidden={!open.includes(index)}
+                  className={`truck-assurance-accordion-panel${open.includes(index) ? ' is-open' : ''}`}
                 >
                   <div>
                     <p>{item.copy}</p>
