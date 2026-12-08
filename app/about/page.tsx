@@ -104,7 +104,7 @@ export default function About() {
             capabilities.
           </p>
           <img
-            className="truck-model-comparison-image"
+            className="truck-history-export-image"
             src="/images/history/Innovation.jpg"
             alt="JAC N45EV and N65EV truck comparison"
             loading="lazy"
@@ -133,7 +133,7 @@ export default function About() {
             customers throughout their ownership journey.
           </p>
           <img
-            className="truck-model-comparison-image"
+            className="truck-history-export-image"
             src="/images/history/2027_JAC_N45-31.jpg"
             alt="JAC N45EV and N65EV truck comparison"
             loading="lazy"
