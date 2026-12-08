@@ -103,10 +103,11 @@ export default function About() {
             continues to invest in advancing vehicle technology and engineering
             capabilities.
           </p>
-          <PhotoPlaceholder
-            title="Research and development"
-            suggestion="Research and development image coming soon."
-            ratio="21:9"
+          <img
+            className="truck-model-comparison-image"
+            src="/images/history/Innovation.jpg"
+            alt="JAC N45EV and N65EV truck comparison"
+            loading="lazy"
           />
           <p>
             JAC also maintains long-standing partnerships with more than 40
@@ -131,10 +132,11 @@ export default function About() {
             parts warehousing and an expanding service network, supporting
             customers throughout their ownership journey.
           </p>
-          <PhotoPlaceholder
-            title="AUSTRALIA IMAGE HERE: to come"
-            suggestion=""
-            ratio="21:9"
+          <img
+            className="truck-model-comparison-image"
+            src="/images/history/2027_JAC_N45-31.jpg"
+            alt="JAC N45EV and N65EV truck comparison"
+            loading="lazy"
           />
         </div>
       </section>
