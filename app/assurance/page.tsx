@@ -33,7 +33,7 @@ export default function Assurance() {
                 <Check aria-hidden="true" />
                 <span>
                   <strong>Local parts</strong> supply chain set up for
-                  Australian fleets
+                  Australian fleets. Warehouses in Sydney and Melbourne.
                 </span>
               </li>
               <li>
@@ -46,8 +46,14 @@ export default function Assurance() {
               <li>
                 <Check aria-hidden="true" />
                 <span>
-                  <strong>Your whole team</strong> covered: drivers, fleet and
+                  <strong>Whole team support: </strong> drivers, fleet and
                   operations, and workshops
+                </span>
+              </li>
+              <li>
+                <Check aria-hidden="true" />
+                <span>
+                  <strong>24/7</strong> Roadside Assistance.
                 </span>
               </li>
             </ul>
@@ -76,8 +82,8 @@ export default function Assurance() {
                   className="truck-team-portrait"
                   src={person.image}
                   alt={person.name}
-                  width={800}
-                  height={800}
+                  width={1080}
+                  height={1080}
                   loading="lazy"
                   decoding="async"
                 />
