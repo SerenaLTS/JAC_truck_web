@@ -29,10 +29,11 @@ export function AssuranceSupport() {
       aria-labelledby="operation-title"
     >
       <div className="truck-assurance-support-inner">
-        <PhotoPlaceholder
-          title="Support for your team"
-          suggestion="Image to come."
-          ratio="4:3"
+        <img
+          className="truck-assurance-support-image"
+          src="/images/assurance/2027_JAC_N45-80.jpg"
+          alt="assurnace support"
+          loading="lazy"
         />
         <div>
           <h2 id="operation-title">Support for the whole operation.</h2>
