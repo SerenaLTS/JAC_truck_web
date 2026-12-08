@@ -94,10 +94,11 @@ export default function Models() {
               The N45EV and N65EV differ in GVM, and in the licence needed to
               drive them.
             </p>
-            <PhotoPlaceholder
-              title="N45EV / N65EV"
-              suggestion="Model comparison image coming soon."
-              ratio="3:2"
+            <img
+              className="truck-model-comparison-image"
+              src="/images/model page/2027_JAC_N45-22.jpg.jpg"
+              alt="JAC N45EV and N65EV truck comparison"
+              loading="lazy"
             />
           </div>
           <div className="truck-weight-copy">
