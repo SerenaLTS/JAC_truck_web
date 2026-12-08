@@ -3999,7 +3999,7 @@ select:focus-visible {
 }
 .truck-team-portrait {
   width: 220px;
-  max-width: 100%;
+  max-width: 70%;
   height: auto;
   display: block;
   margin-bottom: 24px;
