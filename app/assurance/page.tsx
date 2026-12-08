@@ -76,8 +76,8 @@ export default function Assurance() {
                   className="truck-team-portrait"
                   src={person.image}
                   alt={person.name}
-                  width={960}
-                  height={960}
+                  width={800}
+                  height={800}
                   loading="lazy"
                   decoding="async"
                 />
