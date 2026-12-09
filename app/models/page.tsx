@@ -34,9 +34,11 @@ export default function Models() {
       </header>
       <div className="truck-model-details">
         <div className="truck-model-spec-section">
-          <PhotoPlaceholder
-            title="N45EV / N65EV"
-            suggestion="Truck image coming soon."
+          <img
+              className="truck-model-comparison-image"
+              src="/images/models/2027_JAC_N45-14.jpg"
+              alt="JAC N45EV and N65EV truck comparison"
+              loading="lazy"
           />
           <section className="truck-model-panel" id="overview">
             <span
