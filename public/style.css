@@ -3324,51 +3324,60 @@ select:focus-visible {
   }
 }
 
-
-/* Models - Weight class layout */
-
+/* Weight-class editorial: title and image left, explanation right. */
 .truck-weight-class {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 56px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
-}
-
-.truck-weight-visual {
-  min-width: 0;
+  gap: clamp(32px, 5vw, 96px);
   width: 100%;
+  padding: clamp(40px, 4vw, 64px) clamp(24px, 4.2vw, 80px);
+  background: #fff;
 }
-
-.truck-weight-visual .truck-model-comparison-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 75%;
-  margin: 0;
-}
-
-.truck-weight-copy {
-  min-width: 0;
-}
-
-.truck-weight-copy h2 {
+.truck-weight-visual h2 {
   margin: 0 0 20px;
+  color: var(--jac-charcoal);
+  font-size: clamp(1.875rem, 2.7vw, 3rem);
+  font-weight: 500;
+  line-height: 1.2;
 }
-
-.truck-weight-copy .truck-weight-intro {
+.truck-weight-copy p,
+.truck-weight-intro {
   margin: 0 0 24px;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.75;
+  color: var(--jac-charcoal);
 }
-
-@media (max-width: 760px) {
+.truck-wheelbase-callout {
+  margin: 0 0 24px;
+  padding: 20px 24px;
+  background: #F2F4F5;
+  border-radius: 6px;
+}
+.truck-wheelbase-callout span {
+  display: block;
+  margin-bottom: 12px;
+  color: #CC000C;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.truck-wheelbase-callout strong {
+  display: block;
+  color: var(--jac-charcoal);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.truck-licence-highlight {
+  color: #2474c6;
+}
+.truck-weight-copy p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 800px) {
   .truck-weight-class {
     grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .truck-weight-copy {
-    grid-row: 1;
   }
 }
 
