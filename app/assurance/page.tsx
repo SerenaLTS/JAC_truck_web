@@ -5,14 +5,13 @@ import { Check, Mail, MapPin } from 'lucide-react';
 import { TruckShell } from '@/components/trucks/shell';
 export const metadata: Metadata = { title: 'Assurance | JAC Trucks Australia' };
 const servicePoints = [
-  { id: 1, x: 90.0, y: 51.3 },
-  { id: 2, x: 92.5, y: 51.0 },
-  { id: 3, x: 87.0, y: 67.5 },
-  { id: 4, x: 82.0, y: 70.0 },
-  { id: 5, x: 85.5, y: 70.7 },
-  { id: 6, x: 83.2, y: 72.5 },
-  { id: 7, x: 57.0, y: 82.0 },
-  { id: 8, x: 59.5, y: 82.0 },
+  { id: 1, x: 90.0, y: 51.3, name: 'Bellbowrie, QLD' },
+  { id: 2, x: 92.5, y: 51.0, name: 'Milton, QLD' },
+  { id: 3, x: 87.0, y: 67.5, name: 'Newcastle, NSW' },
+  { id: 4, x: 82.0, y: 70.0, name: 'Blacktown, NSW' },
+  { id: 5, x: 85.5, y: 70.7, name: 'Gosford, NSW' },
+  { id: 6, x: 83.2, y: 72.5, name: 'Botany, NSW' },
+  { id: 7, x: 57.0, y: 82.0, name: 'Tullamarine, VIC' },
 ];
 export default function Assurance() {
   return (
