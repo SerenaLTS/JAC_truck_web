@@ -4269,3 +4269,111 @@ select:focus-visible {
   margin-bottom: 20px !important;
   font-weight: 500 !important;
 }
+
+/* ========================================
+   About JAC Trucks — Zigzag Layout
+   ======================================== */
+
+.truck-history-foundation {
+  width: 100%;
+  margin: 0;
+  padding: clamp(48px, 5vw, 88px)
+           clamp(24px, 4.2vw, 80px);
+  border-radius: 0;
+  background: #fff;
+}
+
+/* Alternating section backgrounds */
+
+.truck-history-foundation.truck-history-export,
+.truck-history-foundation.truck-history-local {
+  background: #f2f4f5;
+}
+
+/* Two-column layout */
+
+.truck-history-foundation-inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+/* Image area */
+
+.truck-history-media {
+  width: 100%;
+  min-width: 0;
+}
+
+.truck-history-media .truck-history-export-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+
+.truck-history-media .truck-photo-placeholder {
+  width: 100%;
+  margin: 0;
+}
+
+/* Text area */
+
+.truck-history-copy {
+  min-width: 0;
+}
+
+.truck-history-foundation h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0 0 24px;
+}
+
+.truck-history-foundation .truck-history-stat {
+  color: #2375b9;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 24px 0;
+}
+
+.truck-history-copy p:not(.truck-history-stat) {
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.8;
+  margin: 20px 0 0;
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 760px) {
+  .truck-history-foundation {
+    padding: 40px 24px;
+  }
+
+  .truck-history-foundation-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .truck-history-media {
+    grid-row: 1;
+  }
+
+  .truck-history-copy {
+    grid-row: 2;
+  }
+
+  .truck-history-foundation h2 {
+    font-size: 28px;
+  }
+
+  .truck-history-foundation .truck-history-stat {
+    font-size: 30px;
+  }
+}
