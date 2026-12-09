@@ -3955,7 +3955,7 @@ select:focus-visible {
   max-width: 1080px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
+  align-items: start;
   gap: clamp(28px, 4vw, 56px);
 }
 .truck-assurance-support .truck-photo-placeholder {
@@ -3999,6 +3999,15 @@ select:focus-visible {
 }
 .truck-support-item button[aria-expanded='true'] svg {
   transform: rotate(180deg);
+}
+.truck-assurance-support-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.truck-assurance-support-visual h2 {
+  margin: 0;
 }
 .truck-assurance-accordion-panel {
   display: grid;

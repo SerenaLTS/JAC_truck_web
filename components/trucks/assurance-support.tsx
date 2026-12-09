@@ -29,14 +29,16 @@ export function AssuranceSupport() {
       aria-labelledby="operation-title"
     >
       <div className="truck-assurance-support-inner">
-        <img
-          className="truck-assurance-support-image"
-          src="/images/assurance/2027_JAC_N45-80.jpg"
-          alt="assurnace support"
-          loading="lazy"
-        />
-        <div>
+        <div className="truck-assurance-support-visual">
           <h2 id="operation-title">Support for the whole operation.</h2>
+          <img
+            className="truck-assurance-support-image"
+            src="/images/assurance/2027_JAC_N45-80.jpg"
+            alt="assurance support"
+            loading="lazy"
+          />
+        </div>
+        <div>
           <div className="truck-support-accordion">
             {items.map((item, index) => (
               <div className="truck-support-item" key={item.title}>
