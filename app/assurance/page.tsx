@@ -72,22 +72,28 @@ export default function Assurance() {
               className="truck-assurance-map"
               src="/images/map-east-australia-base.png"
               alt="JAC Trucks service network map across eastern Australia"
-            />
+            />            
+          <div className="truck-assurance-map-pins">
+            {servicePoints.map((point) => (
+              <div
+                key={point.id}
+                className="truck-assurance-map-pin"
+                style={{
+                  left: `${point.x}%`,
+                  top: `${point.y}%`,
+                }}
+                tabIndex={0}
+                aria-label={point.name}
+              >
+                <MapPin size={18} aria-hidden="true" />
 
-            <div className="truck-assurance-map-pins">
-              {servicePoints.map((point) => (
-                <div
-                  key={point.id}
-                  className="truck-assurance-map-pin"
-                  style={{
-                      left: `${point.x}%`,
-                      top: `${point.y}%`,
-                  }}
-                >
-                  <MapPin size={18} />
-                </div>
-              ))}
-            </div>
+                <span className="truck-assurance-map-tooltip">
+                  {point.name}
+                </span>
+              </div>
+            ))}
+          </div>
+
           </div>
         </div>
       </section>

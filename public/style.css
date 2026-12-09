@@ -3840,42 +3840,28 @@ select:focus-visible {
   left: 50%;
   transform: translateX(-50%);
   padding: 7px 12px;
-
   background: #18191b;
   color: #ffffff;
   border-radius: 4px;
-
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
-
-  opacity: 0;
-  visibility: hidden;
+  display: none;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  z-index: 100;
 }
 
-.truck-assurance-map-tooltip::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 5px solid transparent;
-  border-top-color: #18191b;
-}
-
-.truck-assurance-map-pin:hover .truck-assurance-map-tooltip,
-.truck-assurance-map-pin:focus .truck-assurance-map-tooltip {
-  opacity: 1;
-  visibility: visible;
+.truck-assurance-map-pin:hover
+.truck-assurance-map-tooltip,
+.truck-assurance-map-pin:focus
+.truck-assurance-map-tooltip {
+  display: block;
 }
 
 .truck-assurance-map-pin:hover,
 .truck-assurance-map-pin:focus {
-  z-index: 20;
-  cursor: pointer;
+  z-index: 100;
 }
 
 .truck-assurance-map-container {
@@ -3895,10 +3881,22 @@ select:focus-visible {
   border: 0;
 }
 
+.truck-assurance-map-container {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: fit-content;
+  align-self: center;
+  overflow: visible;
+  isolation: isolate;
+}
+
 .truck-assurance-map-pins {
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
+  overflow: visible;
 }
 
 .truck-assurance-map-pin {
@@ -3907,6 +3905,10 @@ select:focus-visible {
   color: #cf1532;
   line-height: 0;
   pointer-events: auto;
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+  z-index: 3;
 }
 
 .truck-assurance-map-pin svg {
