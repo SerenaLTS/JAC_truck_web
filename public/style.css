@@ -3865,6 +3865,8 @@ select:focus-visible {
 }
 
 .truck-assurance-map-pin svg {
+  width: 18px;
+  height: 18px;
   fill: #cf1532;
   stroke: #ffffff;
   stroke-width: 1.5px;
