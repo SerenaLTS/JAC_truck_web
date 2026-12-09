@@ -89,11 +89,6 @@ export default function Models() {
           aria-labelledby="truck-weight-title"
         >
           <div className="truck-weight-visual">
-            <h2 id="truck-weight-title">Choose your weight class.</h2>
-            <p className="truck-weight-intro">
-              The N45EV and N65EV differ in GVM, and in the licence needed to
-              drive them.
-            </p>
             <img
               className="truck-model-comparison-image"
               src="/images/models/2027_JAC_N45-22.jpg"
@@ -102,6 +97,11 @@ export default function Models() {
             />
           </div>
           <div className="truck-weight-copy">
+            <h2 id="truck-weight-title">Choose your weight class.</h2>
+            <p className="truck-weight-intro">
+              The N45EV and N65EV differ in GVM, and in the licence needed to
+              drive them.
+            </p>
             <p>
               The N45EV is rated at <strong>4.5t GVM</strong> and the N65EV at{' '}
               <strong>6.5t GVM</strong>. Both are available on a choice of two
