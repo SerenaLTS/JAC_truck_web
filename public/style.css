@@ -3334,7 +3334,7 @@ select:focus-visible {
   padding: clamp(40px, 4vw, 64px) clamp(24px, 4.2vw, 80px);
   background: #fff;
 }
-.truck-weight-visual h2 {
+.truck-weight-class .truck-weight-copy h2 {
   margin: 0 0 20px;
   color: var(--jac-charcoal);
   font-size: clamp(1.875rem, 2.7vw, 3rem);
@@ -4248,4 +4248,22 @@ select:focus-visible {
 }
 @media (max-width: 520px) {
   .truck-header .truck-logo { width: 125px; }
+}
+
+.truck-weight-class .truck-weight-visual img {
+  display: block;
+  width: 100%;
+  height: 520px !important;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.truck-weight-class .truck-weight-copy h2 {
+  margin-bottom: 20px !important;
+  font-weight: 500 !important;
+}
+@media (max-width: 700px) {
+  .truck-weight-class .truck-weight-visual img {
+    height: 320px !important;
+  }
 }
