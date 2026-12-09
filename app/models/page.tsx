@@ -111,7 +111,7 @@ export default function Models() {
             </p>
             <div className="truck-wheelbase-callout">
               <span>BOTH MODELS. TWO WHEELBASES.</span>
-              <strong>3365 mm<br />or 3845 mm</strong>
+              <strong>3365 mm or 3845 mm</strong>
             </div>
             <p>
               GVM also determines the licence required, and every vehicle in a
