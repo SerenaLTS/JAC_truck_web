@@ -151,7 +151,7 @@ export default function About() {
               Global Experience. Local commitment.
             </h2>
             <p className="truck-history-stat">
-              31 GLOBAL SITES.
+              Arriving 2027.
             </p>
             <p>
               JAC's international operations are supported by 9 overseas
