@@ -121,6 +121,7 @@ export default function About() {
             <h2 id="history-innovation-title">
               Innovation backed by investment.
             </h2>
+            <p className="truck-history-stat">16,000+ PATENTS.</p>
             <p>
               JAC became the first Chinese automotive brand to exceed 10,000
               patents in 2018. Today, its portfolio has grown to more than 16,000
@@ -149,6 +150,9 @@ export default function About() {
             <h2 id="history-local-title">
               Global Experience. Local commitment.
             </h2>
+            <p className="truck-history-stat">
+              31 GLOBAL PRODUCTION FACILITIES.
+            </p>
             <p>
               JAC's international operations are supported by 9 overseas
               subsidiaries and joint ventures, 31 global production facilities and
