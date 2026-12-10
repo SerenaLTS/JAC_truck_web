@@ -4510,7 +4510,7 @@ select:focus-visible {
 
 /* 最后一组与 Footer 保持距离 */
 .truck-history-local {
-  padding-bottom: 64px;
+  padding-bottom: 0;
 }
 
 /* 手机端恢复单栏布局 */
@@ -4535,4 +4535,12 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+/* Jigsaw outer background */
+.truck-history-foundation,
+.truck-history-foundation.truck-history-export,
+.truck-history-foundation.truck-history-innovation,
+.truck-history-foundation.truck-history-local {
+  background: #fff;
 }
