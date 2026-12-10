@@ -4494,7 +4494,7 @@ select:focus-visible {
 
 /* 第四组：文字左，大图右 */
 .truck-history-local .truck-history-foundation-inner {
-  grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
 }
 
 /* 图片填满所在区域 */
