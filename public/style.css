@@ -4450,3 +4450,89 @@ select:focus-visible {
     grid-row: 2;
   }
 }
+
+/* About — Jigsaw Layout V2 */
+
+/* 取消整行背景，缩小 section 间距 */
+.truck-history-foundation {
+  background: #fff;
+  padding: 0 clamp(24px, 4vw, 80px) 8px;
+  margin: 0;
+}
+
+/* 第一组与历史照片之间保留留白 */
+.truck-history-foundation:not(.truck-history-export):not(.truck-history-innovation):not(.truck-history-local) {
+  padding-top: 48px;
+}
+
+/* 统一整体宽度，缩小图文间距 */
+.truck-history-foundation-inner {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  gap: 8px;
+  align-items: stretch;
+  background: transparent;
+  border-radius: 0;
+}
+
+/* 第一组：图片宽，文字窄 */
+.truck-history-foundation-inner {
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+}
+
+/* 第二组：文字左，图片右 */
+.truck-history-export .truck-history-foundation-inner {
+  grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+}
+
+/* 第三组：图片左，文字右 */
+.truck-history-innovation .truck-history-foundation-inner {
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+}
+
+/* 第四组：文字左，大图右 */
+.truck-history-local .truck-history-foundation-inner {
+  grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+}
+
+/* 图片填满所在区域 */
+.truck-history-foundation .truck-history-export-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* 最后一组与 Footer 保持距离 */
+.truck-history-local {
+  padding-bottom: 64px;
+}
+
+/* 手机端恢复单栏布局 */
+@media (max-width: 768px) {
+  .truck-history-foundation .truck-history-foundation-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .truck-history-foundation .truck-history-export-image {
+    height: auto;
+  }
+
+  .truck-history-foundation {
+    padding-bottom: 24px;
+  }
+}
+
+.truck-history-foundation .truck-history-copy {
+  background: #f1f2f3;
+  padding: clamp(24px, 3vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
