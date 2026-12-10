@@ -4557,7 +4557,12 @@ select:focus-visible {
 
 /* About — Highlight spacing */
 
+.truck-history-copy h2 {
+  margin-bottom: 17px;
+}
+
 .truck-history-copy .truck-history-stat {
+  margin-top: 0;
   margin-bottom: 0;
 }
 
