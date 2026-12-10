@@ -6,6 +6,8 @@ import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 
 const slides = [
   {
+    image: '/images/2027_JAC_N45-4_desktop_1.jpg',
+    alt: 'White JAC electric truck at an Australian port',
     headline: 'The Electric Truck Built for Fleets',
     description:
       'The JAC N45 EV and N65 EV. One electric platform, two GVM options - Launching early 2027',
@@ -13,6 +15,8 @@ const slides = [
     href: '/models',
   },
   {
+    image: '/images/hero-banner-2.jpg',
+    alt: 'JAC electric truck',
     headline: 'Choose your weight class.',
     description:
       'Drive the 4.5t N45EV on a car licence. Or step up to the 6.5t N65EV on a Light Rigid licence.',
@@ -20,6 +24,8 @@ const slides = [
     href: '/models',
   },
   {
+    image: '/images/hero-banner-3.jpg',
+    alt: 'JAC electric truck for fleet operations',
     headline: 'Early Fleet Loans and Evaluations are on.',
     description:
       'Pre-orders open. Talk to the JAC Trucks team about your fleet.',
@@ -91,8 +97,8 @@ export function TruckHeroCarousel() {
             >
               <img
                 className="truck-photo-hero-image"
-                src="/images/banner.png"
-                alt="White JAC electric truck at an Australian port"
+                src={slide.image}
+                alt={slide.alt}
                 width={512}
                 height={213}
                 fetchPriority={index === 0 ? 'high' : 'auto'}
