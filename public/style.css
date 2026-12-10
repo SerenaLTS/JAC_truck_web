@@ -4570,3 +4570,9 @@ select:focus-visible {
 .truck-history-copy .truck-history-stat + p {
   margin-top: 16px;
 }
+.truck-history-collage {
+  width: calc(100% - 2 * clamp(24px, 4vw, 80px));
+  max-width: 1440px;
+  aspect-ratio: 2.4;
+  margin: 0 auto;
+}
