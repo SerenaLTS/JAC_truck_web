@@ -4531,7 +4531,7 @@ select:focus-visible {
 
 .truck-history-foundation .truck-history-copy {
   background: #f1f2f3;
-  padding: clamp(24px, 3vw, 48px);
+  padding: clamp(16px, 1.8vw, 28px);
   display: flex;
   flex-direction: column;
   justify-content: center;
