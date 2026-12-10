@@ -4295,7 +4295,7 @@ select:focus-visible {
 
 .truck-history-foundation-inner {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1200px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4386,7 +4386,7 @@ select:focus-visible {
 }
 
 .truck-history-foundation-inner {
-  max-width: 1440px;
+  max-width: 1200px;
   gap: clamp(24px, 3vw, 48px);
   align-items: center;
 }
@@ -4468,7 +4468,7 @@ select:focus-visible {
 
 /* 统一整体宽度，缩小图文间距 */
 .truck-history-foundation-inner {
-  max-width: 1440px;
+  max-width: 1200px;
   width: 100%;
   margin: 0 auto;
   padding: 0;
@@ -4572,7 +4572,7 @@ select:focus-visible {
 }
 .truck-history-collage {
   width: calc(100% - 2 * clamp(24px, 4vw, 80px));
-  max-width: 1440px;
-  aspect-ratio: 2.4;
+  max-width: 1200px;
+  aspect-ratio: 2;
   margin: 0 auto;
 }
