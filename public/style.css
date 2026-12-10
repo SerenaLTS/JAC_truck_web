@@ -4544,3 +4544,13 @@ select:focus-visible {
 .truck-history-foundation.truck-history-local {
   background: #fff;
 }
+
+.truck-history-collage {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.truck-history-collage + .truck-history-foundation {
+  margin-top: 0;
+  padding-top: 32px;
+}
