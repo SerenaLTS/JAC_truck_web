@@ -15,7 +15,7 @@ const slides = [
     href: '/models',
   },
   {
-    image: '/images/hero-banner-2.jpg',
+    image: '/images/2027_JAC_N45-30_desktop_2.jpg',
     alt: 'JAC electric truck',
     headline: 'Choose your weight class.',
     description:
@@ -24,7 +24,7 @@ const slides = [
     href: '/models',
   },
   {
-    image: '/images/hero-banner-3.jpg',
+    image: '/images/2027_JAC_N45-37_desktop_3.jpg',
     alt: 'JAC electric truck for fleet operations',
     headline: 'Early Fleet Loans and Evaluations are on.',
     description:
