@@ -1784,11 +1784,11 @@ select:focus-visible {
   background: #f6f6f6;
 }
 .truck-model-panel h2 {
-  font-size: 36px;
+  font-size: 40px;
   margin-bottom: 15px;
 }
 .truck-model-panel > p:not(.eyebrow) {
-  font-size: 13px;
+  font-size: 16px;
 }
 .truck-model-panel dl {
   margin: 26px 0;
@@ -1799,7 +1799,7 @@ select:focus-visible {
   gap: 20px;
   padding: 14px 0;
   border-bottom: 1px solid #ddd;
-  font-size: 12px;
+  font-size: 16px;
 }
 .truck-model-panel dt {
   color: #777;
@@ -1807,6 +1807,9 @@ select:focus-visible {
 .truck-model-panel dd {
   margin: 0;
   text-align: right;
+}
+.truck-model-panel .truck-text-link {
+  font-size: 15px;
 }
 .truck-brochure {
   border: 1px solid #ddd;
