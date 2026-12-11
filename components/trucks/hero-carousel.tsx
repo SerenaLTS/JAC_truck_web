@@ -63,7 +63,7 @@ export function TruckHeroCarousel() {
     if (!api || paused || hovered || reduced) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) api.scrollNext();
-    }, 6000);
+    }, 7000);
     return () => window.clearInterval(timer);
   }, [api, paused, hovered, reduced, selected]);
 
