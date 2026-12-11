@@ -4476,7 +4476,7 @@ select:focus-visible {
 
 /* 统一整体宽度，缩小图文间距 */
 .truck-history-foundation-inner {
-  max-width: 1200px;
+  max-width: 1320px;
   width: 100%;
   margin: 0 auto;
   padding: 0;
@@ -4580,7 +4580,7 @@ select:focus-visible {
 }
 .truck-history-collage {
   width: calc(100% - 2 * clamp(24px, 4vw, 80px));
-  max-width: 1200px;
+  max-width: 1320px;
   aspect-ratio: 2;
   margin: 0 auto;
 }
