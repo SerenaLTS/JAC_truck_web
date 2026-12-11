@@ -3300,17 +3300,27 @@ select:focus-visible {
   background: #f5f5f5;
 }
 .truck-model-spec-section .truck-model-panel {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  border-radius: 0;
-  padding: clamp(40px, 4vw, 72px) clamp(24px, 4.2vw, 80px);
+  padding: 12px 0;
+  min-width: 0;
 }
-@media (max-width: 700px) {
-  .truck-model-video {
-    height: 24svh;
-    min-height: 150px;
-    max-height: 240px;
+
+/* Desktop — Text left, image right */
+@media (min-width: 801px) {
+  .truck-model-spec-section > .truck-model-panel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .truck-model-spec-section > .truck-model-comparison-image {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* Mobile — Keep original layout */
+@media (max-width: 800px) {
+  .truck-model-spec-section {
+    grid-template-columns: 1fr;
   }
 }
 
