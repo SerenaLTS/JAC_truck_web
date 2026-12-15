@@ -96,7 +96,7 @@ export default function Models() {
           <div className="truck-weight-visual">
             <img
               className="truck-model-comparison-image"
-              src="/images/models/2027_JAC_N45-22.jpg"
+              src="https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/bc2144e4-67ce-4b99-c311-e812c6e06100/public"
               alt="JAC N45EV and N65EV truck comparison"
               loading="lazy"
             />
