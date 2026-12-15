@@ -16,7 +16,7 @@ export default function Models() {
         aria-label="JAC N45EV and N65EV model video"
       >
         <iframe
-          src="https://customer-y5nzzjm4xyxhhg1m.cloudflarestream.com/bc3fbba3392796ebb48c4f35ae9a29b9/iframe?poster=https%3A%2F%2Fcustomer-y5nzzjm4xyxhhg1m.cloudflarestream.com%2Fbc3fbba3392796ebb48c4f35ae9a29b9%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600"
+          src="https://customer-y5nzzjm4xyxhhg1m.cloudflarestream.com/bc3fbba3392796ebb48c4f35ae9a29b9/iframe?poster=https%3A%2F%2Fcustomer-y5nzzjm4xyxhhg1m.cloudflarestream.com%2Fbc3fbba3392796ebb48c4f35ae9a29b9%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600?autoplay=true&muted=true&loop=true&controls=false"
           allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
           title="Truck Model Page Banner"
           allowFullScreen
