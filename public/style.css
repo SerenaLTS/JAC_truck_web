@@ -1594,7 +1594,7 @@ select:focus-visible {
   display: none;
 }
 .truck-main {
-  width: min(1200px, calc(100% - 80px));
+  width: var(--truck-content-width);
   margin: auto;
   min-height: 55vh;
 }
@@ -2159,7 +2159,7 @@ select:focus-visible {
     padding: 0;
   }
   .truck-main {
-    width: calc(100% - 44px);
+    width: var(--truck-content-width);
   }
   .truck-home-intro {
     padding: 48px 0 34px;
@@ -2474,11 +2474,11 @@ select:focus-visible {
   }
 }
 
-/* Full-width banner slideshow, with an exact 2400:1000 (2.4:1) image ratio. */
+/* Banner slideshow stays within the shared page width. */
 .truck-main:has(> .truck-hero-carousel) {
-  width: 100%;
-  max-width: none;
-  margin: 0;
+  width: var(--truck-content-width);
+  max-width: var(--truck-content-max-width);
+  margin-inline: auto;
 }
 .truck-hero-carousel {
   position: relative;
@@ -2529,7 +2529,7 @@ select:focus-visible {
 }
 .truck-photo-hero h1,
 .truck-photo-hero h2 {
-  max-width: none;
+  max-width: 800px;
   margin: 0;
   color: white;
   font-size: clamp(1.75rem, 2.4vw, 2.875rem);
@@ -2539,7 +2539,7 @@ select:focus-visible {
   text-wrap: balance;
 }
 .truck-photo-hero p {
-  max-width: none;
+  max-width: 720px;
   margin: 10px 0 18px;
   color: white;
   font-size: clamp(1rem, 1.15vw, 1.25rem);
@@ -2810,7 +2810,9 @@ select:focus-visible {
 
 /* Ute-style contact strip with understated fields and a cream submit pill. */
 .truck-contact-panel {
-  width: 100%;
+  width: var(--truck-content-width);
+  max-width: var(--truck-content-max-width);
+  margin-inline: auto;
   background: #181b20;
   color: #fff;
   padding: 48px var(--truck-shared-gutter) 48px;
@@ -2945,8 +2947,17 @@ select:focus-visible {
 
 /* Stop the action bar above Contact; the dark footer reaches the page edge. */
 .truck-site {
-  --truck-shared-width: 1760px;
-  --truck-shared-gutter: clamp(24px, 4.2vw, 80px);
+  --truck-site-max-width: 1440px;
+  --truck-content-max-width: 1200px;
+  --truck-page-gutter: clamp(20px, 4vw, 48px);
+  --truck-content-width: min(
+    var(--truck-content-max-width),
+    calc(100% - var(--truck-page-gutter) - var(--truck-page-gutter))
+  );
+  --truck-shared-width: var(--truck-content-max-width);
+  --truck-shared-gutter: var(--truck-page-gutter);
+  width: min(100%, var(--truck-site-max-width));
+  margin-inline: auto;
   padding-bottom: 0;
 }
 .truck-footer {
@@ -3011,7 +3022,8 @@ select:focus-visible {
   padding: clamp(36px, 3.2vw, 56px) clamp(24px, 4.2vw, 80px);
 }
 .truck-support-inner {
-  max-width: 1600px;
+  width: 100%;
+  max-width: var(--truck-content-max-width);
   margin: 0 auto;
 }
 .truck-support-panel h2 {
@@ -3081,11 +3093,11 @@ select:focus-visible {
   }
 }
 
-/* Models: full-width video reservation, followed by a white introduction. */
+/* Model video and content stay within the shared page width. */
 .truck-main:has(> .truck-model-video) {
-  width: 100%;
-  max-width: none;
-  margin: 0;
+  width: var(--truck-content-width);
+  max-width: var(--truck-content-max-width);
+  margin-inline: auto;
   background: #fff;
 }
 .truck-model-video {
@@ -3152,12 +3164,12 @@ select:focus-visible {
   line-height: 1.7;
 }
 .truck-model-details {
-  width: min(1200px, calc(100% - 80px));
+  width: 100%;
   margin: 0 auto;
 }
 @media (max-width: 700px) {
   .truck-model-details {
-    width: calc(100% - 48px);
+    width: 100%;
   }
   .truck-model-video-placeholder svg {
     width: 32px;
@@ -3626,10 +3638,11 @@ select:focus-visible {
   grid-area: 2 / 6 / 3 / 13;
 }
 
-/* Full-width History milestone panel. */
+/* History page uses the shared page width. */
 .truck-main:has(> .truck-history-hero) {
-  width: 100%;
-  max-width: none;
+  width: var(--truck-content-width);
+  max-width: var(--truck-content-max-width);
+  margin-inline: auto;
   background: #fff;
   padding-bottom: 16px;
 }
@@ -3851,10 +3864,11 @@ select:focus-visible {
 }
 
 
-/* Assurance: full-width section backgrounds with a shared content width. */
+/* Assurance page uses the shared page width. */
 .truck-main:has(> .truck-assurance-intro) {
-  width: 100%;
-  max-width: none;
+  width: var(--truck-content-width);
+  max-width: var(--truck-content-max-width);
+  margin-inline: auto;
 }
 .truck-main:has(> .truck-assurance-intro)
   > :is(.truck-assurance-intro, .truck-information-list, .truck-callout),
