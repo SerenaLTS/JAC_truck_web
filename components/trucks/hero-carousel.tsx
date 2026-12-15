@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 
 const slides = [
   {
-    image: '/images/2027_JAC_N45-4_desktop_1.jpg',
+    image: 'https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/4228f7b8-6c33-4af0-7a1a-899118aefd00/public',
     alt: 'White JAC electric truck at an Australian port',
     headline: 'The Electric Truck Built for Fleets',
     description:
@@ -15,7 +15,7 @@ const slides = [
     href: '/models',
   },
   {
-    image: '/images/2027_JAC_N45-30_desktop_2.jpg',
+    image: 'https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/9473ed8e-d43c-421a-fff2-f19f58952500/public',
     alt: 'JAC electric truck',
     headline: 'Choose your weight class.',
     description:
@@ -24,7 +24,7 @@ const slides = [
     href: '/models',
   },
   {
-    image: '/images/2027_JAC_N45-37_desktop_3.jpg',
+    image: 'https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/08cb927f-6a88-4998-c30b-cf07d29bff00/public',
     alt: 'JAC electric truck for fleet operations',
     headline: 'Early Fleet Loans and Evaluations are on.',
     description:
