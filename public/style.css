@@ -3335,15 +3335,6 @@ select:focus-visible {
   gap: clamp(24px, 3vw, 56px);
   padding: clamp(32px, 3vw, 48px) clamp(24px, 4.2vw, 80px);
 }
-.truck-model-spec-section .truck-model-panel {
-  padding: 12px 0;
-  min-width: 0;
-}
-@media (max-width: 800px) {
-  .truck-model-spec-section {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* Weight-class editorial: title and image left, explanation right. */
 .truck-weight-class {
@@ -4462,14 +4453,6 @@ select:focus-visible {
 
   .truck-history-foundation {
     padding: 36px 24px;
-  }
-
-  .truck-history-media {
-    grid-row: 1;
-  }
-
-  .truck-history-copy {
-    grid-row: 2;
   }
 }
 
