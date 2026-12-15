@@ -21,22 +21,22 @@ export default function About() {
         aria-label="JAC through the years"
       >
         <img
-          src="/images/history/archive-1.jpg"
+          src="https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/fe85bb1c-740d-4690-51b0-e17b1ef30500/public"
           alt="JAC historical archive photograph"
           loading="lazy"
         />
         <img
-          src="/images/history/archive-2.jpg"
+          src="https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/f3b8dd46-eb7f-40ac-19a4-ee8944976700/public"
           alt="JAC historical archive photograph"
           loading="lazy"
         />
         <img
-          src="/images/history/archive-3.jpg"
+          src="https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/373aafc8-3511-4995-9bcf-d609ac6e4c00/public"
           alt="The first HFC1061 light truck rolling off the JAC production line in 1996"
           loading="lazy"
         />
         <img
-          src="/images/history/archive-4.png"
+          src="https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/307e92f0-a992-4190-b8d7-ea8585d5b400/public"
           alt="JAC bus chassis development in 1990"
           loading="lazy"
         />
@@ -111,7 +111,7 @@ export default function About() {
           <div className="truck-history-media">
             <img
               className="truck-history-export-image"
-              src="/images/history/Innovation.jpg"
+              src="https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/be830d3d-0dbe-43bd-fafb-28bccc2d1400/public"
               alt="JAC innovation"
               loading="lazy"
             />
@@ -168,7 +168,7 @@ export default function About() {
           <div className="truck-history-media">
             <img
               className="truck-history-export-image"
-              src="/images/history/2027_JAC_N45-31.jpg"
+              src="https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/fd188752-8a6a-4cce-7e7b-4a82cba7f500/public"
               alt="JAC trucks in Australia"
               loading="lazy"
             />
