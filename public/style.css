@@ -3256,7 +3256,7 @@ select:focus-visible {
   font-size: 14px;
 }
 .truck-model-introduction {
-  padding: clamp(40px, 5vw, 80px) clamp(24px, 4.2vw, 80px);
+  padding: clamp(24px, 2.5vw, 40px) clamp(24px, 4.2vw, 80px);
   background: #fff;
 }
 .truck-model-introduction .eyebrow {
