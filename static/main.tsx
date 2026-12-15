@@ -11,7 +11,6 @@ const pages = {
   privacy: () => import('../app/privacy/page'),
   legal: () => import('../app/legal/page'),
   sitemap: () => import('../app/sitemap/page'),
-  visual: () => import('../app/visual/page'),
 };
 const base = import.meta.env.BASE_URL;
 const root = createRoot(document.getElementById('root')!);

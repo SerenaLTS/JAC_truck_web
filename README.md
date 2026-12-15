@@ -35,7 +35,6 @@ The black-and-red theme uses `--jac-accent` / `--jac-accent-hover` and `.btn-pri
 - `/sitemap`: links to the complete frontend.
 - Shared footer links to the supplied JAC Trucks Australia LinkedIn page. Fixed bottom bar provides Brochure / EOI.
 - Brochure PDF, final product specifications, approved assurance/legal/privacy text and destination enquiry email remain to be supplied. No Ute specifications or warranty promises are used for Trucks.
-- `/visual` remains an archived previous Ute concept and is not linked from the Trucks navigation.
 - Local browser automation was unavailable during this update; build, typecheck and HTTP-rendered route/deep-link checks were used. Interactive visual/mobile QA remains outstanding.
 
 ## Single model update
