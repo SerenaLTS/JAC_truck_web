@@ -3218,12 +3218,27 @@ select:focus-visible {
 }
 .truck-model-video {
   position: relative;
+  display: block;
   width: 100%;
-  aspect-ratio: 2.4 / 1;
-  background: linear-gradient(135deg, #e9ebed, #f5f6f7);
-  display: grid;
-  place-items: center;
+  aspect-ratio: 24 / 7;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
 }
+
+.truck-model-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: none;
+}
+
 .truck-model-video-placeholder {
   text-align: center;
   color: #68717a;
@@ -3280,13 +3295,28 @@ select:focus-visible {
 }
 
 /* Keep the model introduction visible on the first desktop viewport. */
+/* Responsive model hero video */
 .truck-model-video {
-  aspect-ratio: auto;
-  height: clamp(180px, 36svh, 400px);
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 24 / 7;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #000;
 }
-.truck-model-introduction {
-  padding-top: 32px;
-  padding-bottom: 32px;
+
+.truck-model-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
 }
 .truck-model-details {
   width: 100%;

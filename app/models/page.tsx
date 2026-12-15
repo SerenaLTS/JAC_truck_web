@@ -14,29 +14,13 @@ export default function Models() {
         className="truck-model-video"
         aria-label="JAC N45EV and N65EV model video"
       >
-        <div
-          style={{
-            padding: '29.17% 0 0 0',
-            position: 'relative',
-            width: '100%',
-          }}
-        >
-          <iframe
-            src="https://player.vimeo.com/video/1255324907?autoplay=1&muted=1&loop=1&background=1&autopause=0"
-            allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-            referrerPolicy="strict-origin-when-cross-origin"
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: '100%',
-              border: 0,
-            }}
-            title="Truck Model Page Banner"
-            allowFullScreen
-          />
-        </div>
+        <iframe
+          src="https://player.vimeo.com/video/1255324907?autoplay=1&muted=1&loop=1&background=1&autopause=0"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+          referrerPolicy="strict-origin-when-cross-origin"
+          title="Truck Model Page Banner"
+          allowFullScreen
+        />
       </section>
 
       <header className="truck-model-introduction">
