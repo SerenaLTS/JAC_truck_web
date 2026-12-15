@@ -10,18 +10,19 @@ export const metadata: Metadata = {
 export default function Models() {
   return (
     <TruckShell contactPanel={<TruckEnquiryPanel />}>      
+      
       <section
         className="truck-model-video"
         aria-label="JAC N45EV and N65EV model video"
       >
         <iframe
-          src="https://player.vimeo.com/video/1255324907?autoplay=1&muted=1&loop=1&background=1&autopause=0"
-          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-          referrerPolicy="strict-origin-when-cross-origin"
+          src="https://customer-y5nzzjm4xyxhhg1m.cloudflarestream.com/bc3fbba3392796ebb48c4f35ae9a29b9/iframe?poster=https%3A%2F%2Fcustomer-y5nzzjm4xyxhhg1m.cloudflarestream.com%2Fbc3fbba3392796ebb48c4f35ae9a29b9%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D%26height%3D600"
+          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
           title="Truck Model Page Banner"
           allowFullScreen
         />
       </section>
+
 
       <header className="truck-model-introduction">
         <p className="eyebrow">New Generation N45EV and N65EV</p>

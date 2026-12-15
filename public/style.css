@@ -1543,7 +1543,7 @@ select:focus-visible {
 }
 .truck-header {
   min-height: 104px;
-  padding: 24px 40px;
+  padding: 24px max(var(--truck-page-gutter), calc((100% - var(--truck-content-max-width)) / 2));
   display: flex;
   align-items: center;
   gap: 32px;
@@ -2090,7 +2090,7 @@ select:focus-visible {
 }
 @media (max-width: 1100px) {
   .truck-header {
-    padding-inline: 25px;
+    padding-inline: max(var(--truck-page-gutter), calc((100% - var(--truck-content-max-width)) / 2));
     gap: 20px;
   }
   .truck-logo,
@@ -2810,14 +2810,13 @@ select:focus-visible {
 
 /* Ute-style contact strip with understated fields and a cream submit pill. */
 .truck-contact-panel {
-  width: var(--truck-content-width);
-  max-width: var(--truck-content-max-width);
-  margin-inline: auto;
+  width: 100%;
   background: #181b20;
   color: #fff;
   padding: 48px var(--truck-shared-gutter) 48px;
 }
 .truck-contact-panel-inner {
+  width: min(100%, var(--truck-content-max-width));
   display: grid;
   grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
   align-items: center;
@@ -2947,7 +2946,6 @@ select:focus-visible {
 
 /* Stop the action bar above Contact; the dark footer reaches the page edge. */
 .truck-site {
-  --truck-site-max-width: 1440px;
   --truck-content-max-width: 1200px;
   --truck-page-gutter: clamp(20px, 4vw, 48px);
   --truck-content-width: min(
@@ -2956,8 +2954,7 @@ select:focus-visible {
   );
   --truck-shared-width: var(--truck-content-max-width);
   --truck-shared-gutter: var(--truck-page-gutter);
-  width: min(100%, var(--truck-site-max-width));
-  margin-inline: auto;
+  width: 100%;
   padding-bottom: 0;
 }
 .truck-footer {
