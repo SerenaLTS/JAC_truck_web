@@ -2,6 +2,7 @@ export type EnquiryKind = 'quick' | 'fleet-evaluation' | 'eoi';
 
 type EnquirySubmission = {
   kind: EnquiryKind;
+  topic?: string;
   turnstileToken: string;
   [key: string]: string | boolean;
 };

@@ -23,6 +23,7 @@ export function EnquiryForm({
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const configured = Boolean(enquiryEndpoint());
+  const isBrochureRequest = topic === 'brochure';
 
   async function submit(form: HTMLFormElement) {
     setStatus('sending');
@@ -46,14 +47,17 @@ export function EnquiryForm({
         void submit(event.currentTarget);
       }}
     >
-      <h2>{title}</h2>
+      <h2>{isBrochureRequest ? 'Request a Brochure' : title}</h2>
       {showIntro && (
         <p className="truck-form-intro">
-          {kind === 'fleet-evaluation'
+          {isBrochureRequest
+            ? 'Enter your details and the JAC Trucks team will follow up with N45EV / N65EV brochure information.'
+            : kind === 'fleet-evaluation'
             ? 'Tell us about your business and your fleet evaluation requirements.'
             : 'Register your interest in the JAC Trucks N45EV / N65EV.'}
         </p>
       )}
+      {isBrochureRequest && <input type="hidden" name="topic" value="brochure" />}
       <div className="truck-form-grid">
         <label>
           First Name *
@@ -171,7 +175,9 @@ export function EnquiryForm({
       </Button>
       <p className="truck-submit-status" role="status" aria-live="polite">
         {status === 'sent'
-          ? 'Thank you. Your enquiry has been sent.'
+          ? isBrochureRequest
+            ? 'Thank you. Your brochure request has been sent.'
+            : 'Thank you. Your enquiry has been sent.'
           : status === 'error'
             ? 'We could not send your enquiry. Please try again.'
             : '\u00a0'}

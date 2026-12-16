@@ -37,7 +37,9 @@ function doPost(event) {
     const values = Object.keys(labels)
       .filter(function (key) { return fields[key]; })
       .map(function (key) { return labels[key] + ': ' + fields[key]; });
-    const kindLabel = payload.kind === 'fleet-evaluation'
+    const kindLabel = payload.topic === 'brochure'
+      ? 'Request Brochure'
+      : payload.kind === 'fleet-evaluation'
       ? 'Fleet Evaluation'
       : payload.kind === 'eoi' ? 'Express Interest' : 'Website Enquiry';
     const subject = 'JAC Trucks ' + kindLabel + ': ' + fields.firstName + ' ' + fields.lastName;

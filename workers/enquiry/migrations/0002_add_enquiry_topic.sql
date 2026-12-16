@@ -1,0 +1,2 @@
+ALTER TABLE enquiries
+ADD COLUMN topic TEXT NOT NULL DEFAULT '';

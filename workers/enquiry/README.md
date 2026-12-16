@@ -22,7 +22,9 @@ npx wrangler d1 migrations apply jac-truck-enquiries --remote --config workers/e
 ```
 
 The stored fields include name, email, phone, postcode, company, fleet size,
-state, comments, consent time, submission time, enquiry type, and email status.
+state, comments, enquiry topic, consent time, submission time, enquiry type,
+and email status. Brochure requests store the `brochure` topic and use a clear
+`JAC Trucks Request Brochure: Name` email subject.
 Records are kept until manually deleted. The website has no public endpoint for
 reading stored enquiries; view them through the Cloudflare D1 console or an
 authenticated admin tool added separately.

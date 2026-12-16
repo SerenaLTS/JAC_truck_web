@@ -1,5 +1,6 @@
 interface EnquiryPayload {
   kind?: unknown;
+  topic?: unknown;
   requestId?: unknown;
   firstName?: unknown;
   lastName?: unknown;
@@ -33,6 +34,8 @@ const FIELD_LIMITS: Record<string, number> = {
   state: 3,
   comments: 3000,
 };
+
+const ALLOWED_TOPICS = new Set(['', 'brochure']);
 
 function json(data: unknown, status: number, origin?: string): Response {
   const headers = new Headers({
@@ -127,6 +130,13 @@ async function handleEnquiry(
   if (!['quick', 'fleet-evaluation', 'eoi'].includes(String(payload.kind))) {
     return json({ error: 'Invalid enquiry type.' }, 400, origin);
   }
+  const topic = clean(payload.topic ?? '', 40);
+  if (topic === null || !ALLOWED_TOPICS.has(topic)) {
+    return json({ error: 'Invalid enquiry topic.' }, 400, origin);
+  }
+  if (topic === 'brochure' && payload.kind !== 'eoi') {
+    return json({ error: 'Invalid enquiry topic.' }, 400, origin);
+  }
   if (payload.privacyConsent !== true) {
     return json({ error: 'Consent is required.' }, 400, origin);
   }
@@ -215,9 +225,9 @@ async function handleEnquiry(
     await env.DB.prepare(
       `INSERT OR IGNORE INTO enquiries (
         id, submitted_at, kind, first_name, last_name, email, phone, postcode,
-        company, fleet_size, state, comments, consented_at, email_status
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    ).bind(...fieldsToSave).run();
+        company, fleet_size, state, comments, consented_at, email_status, topic
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).bind(...fieldsToSave, topic).run();
 
     const existing = await env.DB.prepare(
       'SELECT email_status FROM enquiries WHERE id = ?',
@@ -244,7 +254,9 @@ async function handleEnquiry(
     .filter(([, value]) => value.length > 0)
     .map(([name, value]) => `<p><strong>${labels[name]}:</strong> ${escapeHtml(value)}</p>`)
     .join('');
-  const typeLabel = kind === 'fleet-evaluation' ? 'Fleet Evaluation' : kind === 'eoi' ? 'Express Interest' : 'Website Enquiry';
+  const typeLabel = topic === 'brochure'
+    ? 'Request Brochure'
+    : kind === 'fleet-evaluation' ? 'Fleet Evaluation' : kind === 'eoi' ? 'Express Interest' : 'Website Enquiry';
 
   try {
     const mailResponse = await fetch(scriptUrl, {
@@ -254,6 +266,7 @@ async function handleEnquiry(
         secret: env.GOOGLE_APPS_SCRIPT_SHARED_SECRET,
         requestId,
         kind,
+        topic,
         fields,
       }),
     });
