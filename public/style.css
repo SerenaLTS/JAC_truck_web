@@ -2820,12 +2820,12 @@ select:focus-visible {
   padding: 48px var(--truck-shared-gutter) 48px;
 }
 .truck-contact-panel-inner {
-  width: min(100%, var(--truck-content-max-width));
+  width: 100%;
   display: grid;
   grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
   align-items: center;
   gap: clamp(32px, 4vw, 76px);
-  max-width: var(--truck-shared-width);
+  max-width: none;
   margin: 0 auto;
 }
 .truck-contact-panel h2 {
@@ -4159,7 +4159,7 @@ select:focus-visible {
 .truck-contact-panel-inner,
 .truck-footer-top,
 .truck-footer-bottom {
-  width: min(100%, var(--truck-shared-width));
+  width: 100%;
   margin-inline: auto;
 }
 .truck-site:has(.truck-assurance-intro) > .truck-contact-panel {
