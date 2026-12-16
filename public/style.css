@@ -2037,6 +2037,10 @@ select:focus-visible {
 .truck-full-field {
   grid-column: 1/-1;
 }
+.truck-turnstile {
+  margin-top: 20px;
+  max-width: 100%;
+}
 .truck-consent {
   display: flex;
   align-items: flex-start;
@@ -2888,6 +2892,7 @@ select:focus-visible {
   color: #fff;
 }
 .truck-contact-submit {
+  margin-top: 14px;
   height: 48px;
   border: 0;
   border-radius: 999px;
@@ -2911,6 +2916,37 @@ select:focus-visible {
   font-size: 0.875rem;
   color: #e5e1d1;
   line-height: 1.6;
+}
+.truck-contact-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  color: #e5e1d1;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.truck-contact-consent input {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  accent-color: #e5e1d1;
+}
+.truck-contact-consent a {
+  text-decoration: underline;
+}
+.truck-contact-submit:disabled,
+.truck-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.truck-honeypot {
+  position: fixed;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 @media (max-width: 1500px) {
   .truck-contact-panel-fields {

@@ -42,3 +42,6 @@ N45EV / N65EV is presented as one model, with one homepage card and one model ov
 
 ## Font loading
 Montserrat 400/500/600 is preloaded from the shared HTML head with matching anonymous CORS font requests. `font-display: optional` prevents a late fallback-to-Montserrat swap; slow first loads may retain the fallback for that page view. No JavaScript font gate hides content. Safari cold-cache visual verification remains outstanding because browser tooling is unavailable.
+
+## Enquiry email backend
+The enquiry forms use a Cloudflare Worker endpoint in `workers/enquiry/`. It validates and stores submissions in Cloudflare D1, then calls a Google Apps Script Web App to send mail as `jactrucks@ltsauto.com.au`. Records are retained until manually deleted. Live sending stays disabled until D1, the Apps Script authorization, the Worker secret, the endpoint URL, production privacy text and bot protection are configured. See `workers/enquiry/README.md` for setup steps.

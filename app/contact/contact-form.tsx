@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
+import { enquiryEndpoint, sendEnquiry } from '@/lib/enquiry';
+import { TurnstileWidget } from '@/components/trucks/turnstile-widget';
 
 type Tab = 'fleet-evaluation' | 'eoi';
 export function EnquiryForm({
@@ -10,20 +12,38 @@ export function EnquiryForm({
   topic,
   title = 'Enter your details to submit your enquiry.',
   showIntro = true,
+  active = true,
 }: {
   kind: Tab;
   topic: string;
   title?: string;
   showIntro?: boolean;
+  active?: boolean;
 }) {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+  const configured = Boolean(enquiryEndpoint());
+
+  async function submit(form: HTMLFormElement) {
+    setStatus('sending');
+    try {
+      await sendEnquiry(form, kind);
+      setStatus('sent');
+      form.reset();
+    } catch (error) {
+      setStatus(error instanceof Error && error.message === 'not-configured' ? 'idle' : 'error');
+    } finally {
+      setTurnstileResetKey((key) => key + 1);
+    }
+  }
+
   return (
     <form
       className="truck-enquiry"
-      onChange={() => setSubmitted(false)}
+      onChange={() => setStatus('idle')}
       onSubmit={(event) => {
         event.preventDefault();
-        setSubmitted(true);
+        void submit(event.currentTarget);
       }}
     >
       <h2>{title}</h2>
@@ -125,6 +145,11 @@ export function EnquiryForm({
           />
         </label>
       </div>
+      <label className="truck-honeypot" aria-hidden="true">
+        Leave this field empty
+        <input name="website" tabIndex={-1} autoComplete="off" />
+      </label>
+      <TurnstileWidget resetKey={turnstileResetKey} active={active} />
       <label className="truck-consent">
         <input name="privacyConsent" type="checkbox" required />
         <span>
@@ -137,15 +162,19 @@ export function EnquiryForm({
         </span>
       </label>
       <p className="truck-form-demo">
-        Frontend preview only. No information is sent or saved.
+        {configured
+          ? 'Your enquiry will be sent to the JAC Trucks team.'
+          : 'Preview only. This form is not connected and will not send or save your details.'}
       </p>
-      <Button type="submit" className="truck-submit">
-        Submit
+      <Button type="submit" className="truck-submit" disabled={status === 'sending'}>
+        {status === 'sending' ? 'Sending…' : 'Submit'}
       </Button>
-      <p className="truck-submit-status" role="status">
-        {submitted
-          ? `${kind === 'fleet-evaluation' ? 'Fleet evaluation' : 'EOI'} preview complete. Your details have not been sent or saved.`
-          : '\u00a0'}
+      <p className="truck-submit-status" role="status" aria-live="polite">
+        {status === 'sent'
+          ? 'Thank you. Your enquiry has been sent.'
+          : status === 'error'
+            ? 'We could not send your enquiry. Please try again.'
+            : '\u00a0'}
       </p>
     </form>
   );
@@ -170,10 +199,10 @@ export default function ContactForm() {
         <TabsTrigger value="eoi">Express Interest</TabsTrigger>
       </TabsList>
       <TabsContent value="fleet-evaluation" keepMounted>
-        <EnquiryForm kind="fleet-evaluation" topic={query.get('topic') ?? ''} showIntro={false} />
+        <EnquiryForm kind="fleet-evaluation" topic={query.get('topic') ?? ''} showIntro={false} active={tab === 'fleet-evaluation'} />
       </TabsContent>
       <TabsContent value="eoi" keepMounted>
-        <EnquiryForm kind="eoi" topic={query.get('topic') ?? ''} showIntro={false} />
+        <EnquiryForm kind="eoi" topic={query.get('topic') ?? ''} showIntro={false} active={tab === 'eoi'} />
       </TabsContent>
     </Tabs>
   );

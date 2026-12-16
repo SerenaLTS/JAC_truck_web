@@ -1,0 +1,23 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "jac-truck-enquiry",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-16",
+	"workers_dev": true,
+	"preview_urls": true,
+	"observability": {
+		"enabled": true
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "jac-truck-enquiries",
+			"database_id": "253c056c-26f6-4fe1-8b32-2b7e813c43b5"
+		}
+	],
+	"vars": {
+		"GOOGLE_APPS_SCRIPT_URL": "https://script.google.com/macros/s/AKfycbxAao_DtUK9mPc_cxYYuDxMrsVgeT8a2CGOju3wlXwEALNHXymfHKVXC_jxyB-WZHsaDQ/exec",
+		"ALLOWED_ORIGINS": "https://serenalts.github.io,https://jactrucksaustralia.com.au,https://www.jactrucksaustralia.com.au,https://jac-truck-web.pages.dev,http://localhost:5173,http://localhost:3000"
+	},
+	"preview_urls": false
+}

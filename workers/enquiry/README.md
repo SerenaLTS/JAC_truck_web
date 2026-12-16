@@ -1,0 +1,78 @@
+# Enquiry backend
+
+The Cloudflare Worker validates each submission, saves it in D1, then calls a
+Google Apps Script Web App. The script sends a notification from the account
+that owns it. No enquiry data is automatically deleted; manage deletion in D1.
+
+## 1. Create the Cloudflare D1 database
+
+Create a D1 database named `jac-truck-enquiries` and bind it as `DB`. From the
+project root, Wrangler can create it and update the Worker config:
+
+```sh
+npx wrangler d1 create jac-truck-enquiries --binding DB --update-config --config workers/enquiry/wrangler.jsonc
+```
+
+If creating it in the dashboard, replace `PENDING_D1_DATABASE_ID` in
+`wrangler.jsonc` with the database ID and keep the name and binding shown above.
+Apply the schema:
+
+```sh
+npx wrangler d1 migrations apply jac-truck-enquiries --remote --config workers/enquiry/wrangler.jsonc
+```
+
+The stored fields include name, email, phone, postcode, company, fleet size,
+state, comments, consent time, submission time, enquiry type, and email status.
+Records are kept until manually deleted. The website has no public endpoint for
+reading stored enquiries; view them through the Cloudflare D1 console or an
+authenticated admin tool added separately.
+
+## 2. Set up Google Apps Script
+
+1. Sign in at `script.google.com` as `jactrucks@ltsauto.com.au` and create a
+   project.
+2. Copy `apps-script/Code.gs` into the editor. Enable `appsscript.json` in the
+   project settings and copy the included manifest.
+3. In **Project Settings → Script Properties**, add
+   `WORKER_SHARED_SECRET`. Generate a long random secret and keep it private.
+4. Select `authorizeMailSending` and click **Run**. Approve the permission to
+   send mail. This authorization belongs to the script owner; website visitors
+   do not authorize Google.
+5. Deploy as a **Web app**, set **Execute as** to the owner, and access to
+   **Anyone** so the Worker can call it. Copy the `/exec` URL. A Workspace
+   administrator may restrict public Web Apps.
+
+## 3. Configure and deploy the Worker
+
+1. Set `vars.GOOGLE_APPS_SCRIPT_URL` in `wrangler.jsonc` to the Web App `/exec`
+   URL and set `ALLOWED_ORIGINS` to the site origins that may submit forms.
+2. Create a Turnstile widget in Cloudflare using Managed mode. Allow the active
+   site hostnames (`jactrucksaustralia.com.au`, `www.jactrucksaustralia.com.au`,
+   `jac-truck-web.pages.dev`, and `serenalts.github.io`). Store its secret key
+   as the encrypted Worker secret `TURNSTILE_SECRET`; never put the secret in
+   frontend code or this repository. The frontend needs the public site key as
+   the GitHub Actions repository variable `VITE_TURNSTILE_SITE_KEY`.
+3. Add both server-side credentials to Cloudflare as encrypted Worker secrets:
+
+   ```sh
+   npx wrangler secret put GOOGLE_APPS_SCRIPT_SHARED_SECRET --config workers/enquiry/wrangler.jsonc
+   npx wrangler secret put TURNSTILE_SECRET --config workers/enquiry/wrangler.jsonc
+   ```
+
+4. Deploy the Worker:
+
+   ```sh
+   npx wrangler deploy --config workers/enquiry/wrangler.jsonc
+   ```
+
+5. The website forms include Turnstile and send the token with each enquiry.
+   The Worker validates the token with Cloudflare Siteverify and checks the
+   returned action and hostname before saving any enquiry.
+6. To enable live submissions later, set the GitHub repository variable
+   `VITE_ENQUIRY_API_URL` to the Worker origin and rerun the Pages workflow.
+   Until that variable is set, forms remain in preview mode and do not transmit
+   or save submissions.
+
+Before enabling live submissions, publish approved privacy wording describing
+Cloudflare D1 storage, Google email delivery, who can access enquiry data, and
+manual deletion.
