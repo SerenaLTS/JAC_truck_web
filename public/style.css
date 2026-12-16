@@ -2993,6 +2993,19 @@ select:focus-visible {
   width: 100%;
   padding-bottom: 0;
 }
+
+/* Homepage full-bleed elements; editorial content below remains adjustable. */
+.truck-site:has(> .truck-header) .truck-header {
+  padding-inline: max(var(--truck-page-gutter), calc((100% - var(--truck-content-max-width)) / 2));
+}
+.truck-site:has(> .truck-header) .truck-main:has(> .truck-hero-carousel) {
+  width: 100%;
+  max-width: none;
+}
+.truck-site:has(> .truck-header) .truck-history-timeline::before {
+  left: calc(-1 * clamp(24px, 4.2vw, 80px));
+  right: calc(-1 * clamp(24px, 4.2vw, 80px));
+}
 .truck-footer {
   width: 100%;
   margin: 0;
