@@ -2996,7 +2996,19 @@ select:focus-visible {
 
 /* Homepage full-bleed elements; editorial content below remains adjustable. */
 .truck-site:has(> .truck-header) .truck-header {
-  padding-inline: max(var(--truck-page-gutter), calc((100% - var(--truck-content-max-width)) / 2));
+  padding-inline: var(--truck-page-gutter);
+}
+.truck-site:has(> .truck-header) .truck-header > .truck-logo {
+  width: clamp(160px, 12vw, 204px);
+}
+.truck-site:has(> .truck-header) .truck-nav {
+  flex: 1 1 auto;
+  justify-content: space-evenly;
+  margin-inline: clamp(24px, 5vw, 96px);
+}
+.truck-site:has(> .truck-header) .truck-nav > a,
+.truck-site:has(> .truck-header) .truck-nav > .truck-model-menu {
+  flex: 0 0 auto;
 }
 .truck-site:has(> .truck-header) .truck-main:has(> .truck-hero-carousel) {
   width: 100%;
@@ -3012,6 +3024,11 @@ select:focus-visible {
   padding-inline: var(--truck-shared-gutter);
   background: #181b20;
   padding-bottom: 40px;
+}
+.truck-footer-top,
+.truck-footer-bottom {
+  width: 100%;
+  max-width: none;
 }
 .truck-action-dock {
   position: relative;
