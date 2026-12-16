@@ -48,10 +48,10 @@ authenticated admin tool added separately.
    URL and set `ALLOWED_ORIGINS` to the site origins that may submit forms.
 2. Create a Turnstile widget in Cloudflare using Managed mode. Allow the active
    site hostnames (`jactrucksaustralia.com.au`, `www.jactrucksaustralia.com.au`,
-   `jac-truck-web.pages.dev`, and `serenalts.github.io`). Store its secret key
-   as the encrypted Worker secret `TURNSTILE_SECRET`; never put the secret in
-   frontend code or this repository. The frontend needs the public site key as
-   the GitHub Actions repository variable `VITE_TURNSTILE_SITE_KEY`.
+   and `jac-truck-web.pages.dev`). Store its secret key as the encrypted Worker
+   secret `TURNSTILE_SECRET`; never put the secret in frontend code or this
+   repository. Set the public site key as `VITE_TURNSTILE_SITE_KEY` in the
+   Cloudflare Pages project variables.
 3. Add both server-side credentials to Cloudflare as encrypted Worker secrets:
 
    ```sh
@@ -68,11 +68,10 @@ authenticated admin tool added separately.
 5. The website forms include Turnstile and send the token with each enquiry.
    The Worker validates the token with Cloudflare Siteverify and checks the
    returned action and hostname before saving any enquiry.
-6. To enable live submissions later, set the GitHub repository variable
-   `VITE_ENQUIRY_API_URL` to the Worker origin and rerun the Pages workflow.
-   Until that variable is set, forms remain in preview mode and do not transmit
-   or save submissions.
+6. In the Cloudflare Pages project, set `VITE_ENQUIRY_API_URL` to the Worker
+   origin (without `/api/enquiry`) and `VITE_TURNSTILE_SITE_KEY` to the public
+   Turnstile site key. Save and trigger a production build so Vite embeds these
+   values in the frontend.
 
-Before enabling live submissions, publish approved privacy wording describing
-Cloudflare D1 storage, Google email delivery, who can access enquiry data, and
-manual deletion.
+The site's privacy policy should describe Cloudflare D1 storage, Google email
+delivery, who can access enquiry data, and the manual deletion process.

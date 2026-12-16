@@ -30,7 +30,7 @@ The black-and-red theme uses `--jac-accent` / `--jac-accent-hover` and `.btn-pri
 - `/`: information-first Trucks homepage.
 - `/models`: one page for N45EV / N65EV, including `#n45ev`, `#n65ev`, `#brochure`.
 - `/assurance`, `/about`: independent information pages.
-- `/contact?tab=fleet-evaluation` and `/contact?tab=eoi`: accessible tabbed forms, with native required/email/postcode validation. Fleet evaluation adds company and fleet-size fields. Each tab retains its draft while switching; no entries are transmitted or persisted.
+- `/contact?tab=fleet-evaluation` and `/contact?tab=eoi`: accessible tabbed forms, with native required/email/postcode validation. Fleet evaluation adds company and fleet-size fields. Each tab retains its draft while switching. Submissions are verified with Turnstile, stored in Cloudflare D1 and emailed to JAC Trucks.
 - `/privacy`, `/legal`: explicitly marked placeholders pending approved copy.
 - `/sitemap`: links to the complete frontend.
 - Shared footer links to the supplied JAC Trucks Australia LinkedIn page. Fixed bottom bar provides Brochure / EOI.
@@ -44,4 +44,4 @@ N45EV / N65EV is presented as one model, with one homepage card and one model ov
 Montserrat 400/500/600 is preloaded from the shared HTML head with matching anonymous CORS font requests. `font-display: optional` prevents a late fallback-to-Montserrat swap; slow first loads may retain the fallback for that page view. No JavaScript font gate hides content. Safari cold-cache visual verification remains outstanding because browser tooling is unavailable.
 
 ## Enquiry email backend
-The enquiry forms use a Cloudflare Worker endpoint in `workers/enquiry/`. It validates and stores submissions in Cloudflare D1, then calls a Google Apps Script Web App to send mail as `jactrucks@ltsauto.com.au`. Records are retained until manually deleted. Live sending stays disabled until D1, the Apps Script authorization, the Worker secret, the endpoint URL, production privacy text and bot protection are configured. See `workers/enquiry/README.md` for setup steps.
+The enquiry forms use a Cloudflare Worker endpoint in `workers/enquiry/`. It validates and stores submissions in Cloudflare D1, then calls a Google Apps Script Web App to send mail as `jactrucks@ltsauto.com.au`. Records are retained until manually deleted. The production form connection and Turnstile protection are configured and were verified with a labeled test submission. See `workers/enquiry/README.md` for the backend setup and `CLOUDFLARE-PAGES.md` for the frontend deployment.
