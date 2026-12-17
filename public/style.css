@@ -3297,6 +3297,7 @@ select:focus-visible {
   }
 }
 
+
 /* Mobile — Keep original layout */
 @media (max-width: 800px) {
   .truck-model-spec-section {
@@ -4718,5 +4719,14 @@ select:focus-visible {
     object-fit: contain;
     object-position: center;
     transform: translateX(-24px);
+  }
+}
+
+/* First History feature: narrower image, wider copy card, shorter overall row. */
+@media (min-width: 769px) {
+  .truck-history-foundation:not(.truck-history-export):not(.truck-history-innovation):not(.truck-history-local)
+    .truck-history-foundation-inner {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    align-items: stretch;
   }
 }
