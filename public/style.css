@@ -3670,7 +3670,7 @@ select:focus-visible {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  width: min(calc(100% - 2 * clamp(24px, 4vw, 80px)), 1440px);
+  width: min(calc(100% - 2 * clamp(24px, 4vw, 80px)), 1200px);
   aspect-ratio: 2.4;
   gap: 8px;
   background: #fff;
@@ -4637,5 +4637,42 @@ select:focus-visible {
 @media (max-width: 800px) {
   .truck-model-details > .truck-model-spec-section {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* About JAC Trucks — Layout settings */
+
+:root {
+  --history-gutter: 48px;
+  --history-collage-width: 1100px;
+  --history-card-width: 1440px;
+}
+
+/* 上方四张历史图片：收窄 */
+.truck-history-collage {
+  width: calc(100% - var(--history-gutter) * 2);
+  max-width: var(--history-collage-width);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* 下方所有图文卡片：加宽 */
+.truck-history-foundation-inner {
+  width: calc(100% - var(--history-gutter) * 2);
+  max-width: var(--history-card-width);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* 平板 */
+@media (max-width: 1024px) {
+  :root {
+    --history-gutter: 32px;
+  }
+}
+
+/* 手机 */
+@media (max-width: 768px) {
+  :root {
+    --history-gutter: 20px;
   }
 }
