@@ -206,7 +206,12 @@ async function handleEnquiry(
 
   const requestId = payload.requestId;
   const submittedAt = new Date().toISOString();
-  let submissionUrl = `${origin}/`;
+  const fallbackPath = payload.kind === 'fleet-evaluation'
+    ? '/contact?tab=fleet-evaluation'
+    : payload.kind === 'eoi'
+      ? topic === 'brochure' ? '/contact?tab=eoi&topic=brochure' : '/contact?tab=eoi'
+      : '/';
+  let submissionUrl = `${origin}${fallbackPath}`;
   const requestedSubmissionUrl = clean(payload.submissionUrl ?? '', 2048);
   if (requestedSubmissionUrl) {
     try {
@@ -214,7 +219,12 @@ async function handleEnquiry(
       if (parsedSubmissionUrl.origin !== origin) {
         return json({ error: 'Invalid submission URL.' }, 400, origin);
       }
-      submissionUrl = `${parsedSubmissionUrl.origin}${parsedSubmissionUrl.pathname}${parsedSubmissionUrl.search}`;
+      const sanitizedUrl = new URL(parsedSubmissionUrl.pathname, origin);
+      for (const key of ['tab', 'topic', 'model']) {
+        const value = parsedSubmissionUrl.searchParams.get(key);
+        if (value && value.length <= 100) sanitizedUrl.searchParams.set(key, value);
+      }
+      submissionUrl = sanitizedUrl.toString();
     } catch {
       return json({ error: 'Invalid submission URL.' }, 400, origin);
     }
