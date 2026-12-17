@@ -16,7 +16,7 @@ export default function Models() {
       <link
         rel="preload"
         as="image"
-        href="https://customer-y5nzzjm4xyxhhg1m.cloudflarestream.com/bc3fbba3392796ebb48c4f35ae9a29b9/thumbnails/thumbnail.jpg?time=0s&height=1080"
+        href="/images/models/model-hero-poster.webp"
         fetchPriority="high"
       />
       <ModelHeroVideo />
