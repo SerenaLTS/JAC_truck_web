@@ -13,6 +13,12 @@ export default function Models() {
     <TruckShell contactPanel={<TruckEnquiryPanel />}>      
       
       
+      <link
+        rel="preload"
+        as="image"
+        href="https://customer-y5nzzjm4xyxhhg1m.cloudflarestream.com/bc3fbba3392796ebb48c4f35ae9a29b9/thumbnails/thumbnail.jpg?time=0s&height=1080"
+        fetchPriority="high"
+      />
       <ModelHeroVideo />
 
 
