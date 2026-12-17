@@ -4529,6 +4529,34 @@ select:focus-visible {
   background: #fff;
 }
 
+/* Give History text cards more room so copy wraps less and cards stay shorter. */
+.truck-history-foundation-inner {
+  max-width: 1440px;
+  gap: clamp(12px, 1.4vw, 22px);
+  grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+}
+.truck-history-export .truck-history-foundation-inner {
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+}
+.truck-history-innovation .truck-history-foundation-inner {
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+}
+.truck-history-local .truck-history-foundation-inner {
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+}
+.truck-history-foundation .truck-history-copy {
+  padding: clamp(18px, 2vw, 30px);
+}
+@media (max-width: 768px) {
+  .truck-history-foundation-inner,
+  .truck-history-export .truck-history-foundation-inner,
+  .truck-history-innovation .truck-history-foundation-inner,
+  .truck-history-local .truck-history-foundation-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
 .truck-history-collage {
   margin-bottom: 0;
   padding-bottom: 0;
