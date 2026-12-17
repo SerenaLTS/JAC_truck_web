@@ -4714,8 +4714,9 @@ select:focus-visible {
   .truck-model-spec-section > .truck-model-comparison-image {
     width: min(100%, 560px);
     max-height: 620px;
-    justify-self: end;
+    justify-self: center;
     object-fit: contain;
-    object-position: right center;
+    object-position: center;
+    transform: translateX(-24px);
   }
 }
