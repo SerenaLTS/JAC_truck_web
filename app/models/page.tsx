@@ -4,6 +4,7 @@ import { PhotoPlaceholder } from '@/components/trucks/photo-placeholder';
 import type { Metadata } from 'next';
 import { ArrowUpRight, Video } from 'lucide-react';
 import { TruckShell, eoiHref } from '@/components/trucks/shell';
+import { ModelHeroVideo } from '@/components/trucks/model-hero-video';
 export const metadata: Metadata = {
   title: 'N45EV / N65EV | JAC Trucks Australia',
 };
@@ -12,18 +13,7 @@ export default function Models() {
     <TruckShell contactPanel={<TruckEnquiryPanel />}>      
       
       
-      <section
-        className="truck-model-video"
-        aria-label="JAC N45EV and N65EV model video"
-      >
-        <iframe
-          src="https://customer-y5nzzjm4xyxhhg1m.cloudflarestream.com/bc3fbba3392796ebb48c4f35ae9a29b9/iframe?autoplay=true&muted=true&loop=true&controls=false"
-          loading="eager"
-          allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
-          title="Truck Model Page Banner"
-          allowFullScreen
-        />
-      </section>
+      <ModelHeroVideo />
 
 
 
