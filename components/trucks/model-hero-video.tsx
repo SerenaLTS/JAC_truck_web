@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from 'react';
 const customer = 'customer-y5nzzjm4xyxhhg1m.cloudflarestream.com';
 const videoId = 'bc3fbba3392796ebb48c4f35ae9a29b9';
 const playerSdk = 'https://embed.cloudflarestream.com/embed/sdk.latest.js';
-const thumbnail = `https://${customer}/${videoId}/thumbnails/thumbnail.jpg?time=1s&height=1080`;
+const thumbnail = `https://${customer}/${videoId}/thumbnails/thumbnail.jpg?time=0s&height=1080`;
 
 type StreamPlayer = {
+  paused?: boolean;
   addEventListener: (event: string, callback: () => void) => void;
   removeEventListener?: (event: string, callback: () => void) => void;
 };
@@ -21,10 +22,12 @@ declare global {
 export function ModelHeroVideo() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [delayElapsed, setDelayElapsed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     let player: StreamPlayer | undefined;
+    const delay = window.setTimeout(() => setDelayElapsed(true), 3000);
     const reveal = () => {
       if (!cancelled) setPlaying(true);
     };
@@ -33,6 +36,7 @@ export function ModelHeroVideo() {
       if (cancelled || !iframeRef.current || !window.Stream) return;
       player = window.Stream(iframeRef.current);
       player.addEventListener('playing', reveal);
+      if (player.paused === false) reveal();
     };
 
     let script = document.querySelector<HTMLScriptElement>(
@@ -53,6 +57,7 @@ export function ModelHeroVideo() {
 
     return () => {
       cancelled = true;
+      window.clearTimeout(delay);
       script?.removeEventListener('load', connect);
       player?.removeEventListener?.('playing', reveal);
     };
@@ -60,7 +65,7 @@ export function ModelHeroVideo() {
 
   return (
     <section
-      className={`truck-model-video${playing ? ' is-playing' : ''}`}
+      className={`truck-model-video${playing && delayElapsed ? ' is-playing' : ''}`}
       aria-label="JAC N45EV and N65EV model video"
     >
       <img
