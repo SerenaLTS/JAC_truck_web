@@ -4658,12 +4658,29 @@ select:focus-visible {
   box-sizing: border-box;
 }
 
+.truck-main:has(> .truck-history-hero) {
+  width: 100%;
+  max-width: none;
+}
+.truck-main:has(> .truck-history-hero) > .truck-history-foundation {
+  width: 100%;
+  max-width: none;
+  padding-inline: var(--history-gutter);
+}
+
 /* 下方所有图文卡片：加宽 */
 .truck-history-foundation-inner {
-  width: calc(100% - var(--history-gutter) * 2);
+  width: 100%;
   max-width: var(--history-card-width);
   margin-inline: auto;
+  gap: clamp(12px, 1vw, 20px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   box-sizing: border-box;
+}
+
+.truck-history-export .truck-history-foundation-inner,
+.truck-history-local .truck-history-foundation-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 /* 平板 */
@@ -4677,5 +4694,11 @@ select:focus-visible {
 @media (max-width: 768px) {
   :root {
     --history-gutter: 20px;
+  }
+  .truck-history-foundation-inner,
+  .truck-history-export .truck-history-foundation-inner,
+  .truck-history-innovation .truck-history-foundation-inner,
+  .truck-history-local .truck-history-foundation-inner {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
