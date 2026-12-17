@@ -3280,6 +3280,7 @@ select:focus-visible {
   object-fit: cover;
   object-position: center;
   z-index: 2;
+  pointer-events: none;
   opacity: 1;
   transition: opacity 500ms ease;
 }
