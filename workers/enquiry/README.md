@@ -29,6 +29,13 @@ Records are kept until manually deleted. The website has no public endpoint for
 reading stored enquiries; view them through the Cloudflare D1 console or an
 authenticated admin tool added separately.
 
+Notification emails follow `Enquiry form.docx`: the subject is `Website Lead ::`
+plus the form name, followed by lead ID, source URL, Sydney submission time,
+dealer, and a field/value table. Fleet Evaluation, Express Interest, and Request
+Brochure each use their own field order. The brochure form is an Express Interest
+submission with the `brochure` topic. Quick contact submissions use the
+`Website Enquiry` label.
+
 ## 2. Set up Google Apps Script
 
 1. Sign in at `script.google.com` as `jactrucks@ltsauto.com.au` and create a

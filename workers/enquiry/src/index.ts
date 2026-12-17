@@ -2,6 +2,7 @@ interface EnquiryPayload {
   kind?: unknown;
   topic?: unknown;
   requestId?: unknown;
+  submissionUrl?: unknown;
   firstName?: unknown;
   lastName?: unknown;
   email?: unknown;
@@ -205,6 +206,20 @@ async function handleEnquiry(
 
   const requestId = payload.requestId;
   const submittedAt = new Date().toISOString();
+  let submissionUrl = `${origin}/`;
+  const requestedSubmissionUrl = clean(payload.submissionUrl ?? '', 2048);
+  if (requestedSubmissionUrl) {
+    try {
+      const parsedSubmissionUrl = new URL(requestedSubmissionUrl);
+      if (parsedSubmissionUrl.origin !== origin) {
+        return json({ error: 'Invalid submission URL.' }, 400, origin);
+      }
+      submissionUrl = `${parsedSubmissionUrl.origin}${parsedSubmissionUrl.pathname}${parsedSubmissionUrl.search}`;
+    } catch {
+      return json({ error: 'Invalid submission URL.' }, 400, origin);
+    }
+  }
+  const referer = origin;
   const fieldsToSave = [
     requestId,
     submittedAt,
@@ -267,6 +282,9 @@ async function handleEnquiry(
         requestId,
         kind,
         topic,
+        referer,
+        submissionUrl,
+        submittedAt,
         fields,
       }),
     });

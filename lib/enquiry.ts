@@ -30,11 +30,23 @@ export async function sendEnquiry(
   fields.privacyConsent = formData.get('privacyConsent') === 'on';
   const requestId = form.dataset.enquiryRequestId ?? crypto.randomUUID();
   form.dataset.enquiryRequestId = requestId;
+  const currentUrl = new URL(window.location.href);
+  const submissionUrl = new URL(currentUrl.pathname, currentUrl.origin);
+  for (const key of ['tab', 'topic', 'model']) {
+    const value = currentUrl.searchParams.get(key);
+    if (value) submissionUrl.searchParams.set(key, value);
+  }
 
   const response = await fetch(`${endpoint.replace(/\/$/, '')}/api/enquiry`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...fields, kind, requestId, turnstileToken } satisfies EnquirySubmission),
+    body: JSON.stringify({
+      ...fields,
+      kind,
+      requestId,
+      submissionUrl: submissionUrl.toString(),
+      turnstileToken,
+    } satisfies EnquirySubmission),
   });
   if (!response.ok) throw new Error('send-failed');
   delete form.dataset.enquiryRequestId;
