@@ -22,12 +22,10 @@ declare global {
 export function ModelHeroVideo() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [playing, setPlaying] = useState(false);
-  const [delayElapsed, setDelayElapsed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     let player: StreamPlayer | undefined;
-    const delay = window.setTimeout(() => setDelayElapsed(true), 3000);
     const reveal = () => {
       if (!cancelled) setPlaying(true);
     };
@@ -57,7 +55,6 @@ export function ModelHeroVideo() {
 
     return () => {
       cancelled = true;
-      window.clearTimeout(delay);
       script?.removeEventListener('load', connect);
       player?.removeEventListener?.('playing', reveal);
     };
@@ -65,7 +62,7 @@ export function ModelHeroVideo() {
 
   return (
     <section
-      className={`truck-model-video${playing && delayElapsed ? ' is-playing' : ''}`}
+      className={`truck-model-video${playing ? ' is-playing' : ''}`}
       aria-label="JAC N45EV and N65EV model video"
     >
       <img
