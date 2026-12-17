@@ -4702,3 +4702,20 @@ select:focus-visible {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Model spec card: give the table more room and place the truck in the open right side. */
+@media (min-width: 801px) {
+  .truck-model-details > .truck-model-spec-section {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  }
+  .truck-model-spec-section > .truck-model-panel {
+    width: 100%;
+  }
+  .truck-model-spec-section > .truck-model-comparison-image {
+    width: min(100%, 560px);
+    max-height: 620px;
+    justify-self: end;
+    object-fit: contain;
+    object-position: right center;
+  }
+}
