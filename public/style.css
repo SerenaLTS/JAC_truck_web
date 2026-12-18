@@ -3287,6 +3287,32 @@ select:focus-visible {
 .truck-model-video.is-playing .truck-model-video-poster {
   opacity: 0;
 }
+.truck-model-video-play {
+  position: absolute;
+  z-index: 3;
+  inset: 50% auto auto 50%;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(20 22 25 / 72%);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.truck-model-video-play:hover {
+  background: rgb(20 22 25 / 90%);
+}
+.truck-model-video-play:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.truck-model-video.is-playing .truck-model-video-play {
+  display: none;
+}
 .truck-model-details {
   width: 100%;
   margin: 0;
