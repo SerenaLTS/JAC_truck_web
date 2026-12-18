@@ -9,6 +9,7 @@ const playerSdk = 'https://embed.cloudflarestream.com/embed/sdk.latest.js';
 const thumbnail = '/images/models/model-hero-poster.webp';
 
 type StreamPlayer = {
+  currentTime: number;
   muted: boolean;
   play: () => Promise<void>;
   addEventListener: (event: string, callback: () => void) => void;
@@ -30,6 +31,7 @@ export function ModelHeroVideo() {
   useEffect(() => {
     let cancelled = false;
     let player: StreamPlayer | undefined;
+    let playbackStarted = false;
     let revealFrame = 0;
     const reveal = () => {
       if (cancelled || revealFrame) return;
@@ -43,12 +45,20 @@ export function ModelHeroVideo() {
         });
       });
     };
+    const handlePlaying = () => {
+      playbackStarted = true;
+      if (player && player.currentTime >= 0.25) reveal();
+    };
+    const handleTimeUpdate = () => {
+      if (playbackStarted && player && player.currentTime >= 0.25) reveal();
+    };
 
     const connect = () => {
       if (cancelled || !iframeRef.current || !window.Stream) return;
       player = window.Stream(iframeRef.current);
       playerRef.current = player;
-      player.addEventListener('playing', reveal);
+      player.addEventListener('playing', handlePlaying);
+      player.addEventListener('timeupdate', handleTimeUpdate);
       player.muted = true;
       void player.play().catch(() => {
         // Keep the local poster visible until the user starts playback.
@@ -76,7 +86,8 @@ export function ModelHeroVideo() {
       cancelled = true;
       if (revealFrame) window.cancelAnimationFrame(revealFrame);
       script?.removeEventListener('load', connect);
-      player?.removeEventListener?.('playing', reveal);
+      player?.removeEventListener?.('playing', handlePlaying);
+      player?.removeEventListener?.('timeupdate', handleTimeUpdate);
       playerRef.current = null;
     };
   }, []);
