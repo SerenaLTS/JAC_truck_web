@@ -31,34 +31,20 @@ export function ModelHeroVideo() {
   useEffect(() => {
     let cancelled = false;
     let player: StreamPlayer | undefined;
-    let playbackStarted = false;
-    let revealFrame = 0;
-    const reveal = () => {
-      if (cancelled || revealFrame) return;
-      // Let Safari composite the first playing frame before fading the poster.
-      revealFrame = window.requestAnimationFrame(() => {
-        revealFrame = window.requestAnimationFrame(() => {
-          if (!cancelled) {
-            setPlaying(true);
-            setAutoplayBlocked(false);
-          }
-        });
-      });
-    };
+    let initializedIframe: HTMLIFrameElement | null = null;
     const handlePlaying = () => {
-      playbackStarted = true;
-      if (player && player.currentTime >= 0.25) reveal();
-    };
-    const handleTimeUpdate = () => {
-      if (playbackStarted && player && player.currentTime >= 0.25) reveal();
+      if (cancelled) return;
+      setPlaying(true);
+      setAutoplayBlocked(false);
     };
 
     const connect = () => {
-      if (cancelled || !iframeRef.current || !window.Stream) return;
-      player = window.Stream(iframeRef.current);
+      const iframe = iframeRef.current;
+      if (cancelled || !iframe || !window.Stream || initializedIframe === iframe) return;
+      initializedIframe = iframe;
+      player = window.Stream(iframe);
       playerRef.current = player;
       player.addEventListener('playing', handlePlaying);
-      player.addEventListener('timeupdate', handleTimeUpdate);
       player.muted = true;
       void player.play().catch(() => {
         // Keep the local poster visible until the user starts playback.
@@ -84,10 +70,8 @@ export function ModelHeroVideo() {
 
     return () => {
       cancelled = true;
-      if (revealFrame) window.cancelAnimationFrame(revealFrame);
       script?.removeEventListener('load', connect);
       player?.removeEventListener?.('playing', handlePlaying);
-      player?.removeEventListener?.('timeupdate', handleTimeUpdate);
       playerRef.current = null;
     };
   }, []);
