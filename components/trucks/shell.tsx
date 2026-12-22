@@ -24,6 +24,7 @@ export function TruckShell({
   const path = usePathname();
   const [menu, setMenu] = useState(false);
   const [floating, setFloating] = useState(false);
+  const [dockAboveFooter, setDockAboveFooter] = useState(false);
   const dockRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLElement>(null);
@@ -44,6 +45,13 @@ export function TruckShell({
       setFloating(
         dock.getBoundingClientRect().bottom > window.innerHeight - bottomGap,
       );
+      const footerTop = footerRef.current?.getBoundingClientRect().top ?? Infinity;
+      setDockAboveFooter(footerTop < window.innerHeight - bar.getBoundingClientRect().height - bottomGap);
+      if (footerTop < window.innerHeight) {
+        bar.style.setProperty('--dock-gap', `${Math.max(bottomGap, window.innerHeight - footerTop + 12)}px`);
+      } else {
+        bar.style.setProperty('--dock-gap', `${bottomGap}px`);
+      }
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -167,7 +175,7 @@ export function TruckShell({
       <div className="truck-action-dock" ref={dockRef}>
         <nav
           ref={barRef}
-          className={`truck-bottom-bar${floating ? ' is-floating' : ' is-docked'}`}
+          className={`truck-bottom-bar${floating ? ' is-floating' : ' is-docked'}${dockAboveFooter ? ' is-above-footer' : ''}`}
           aria-label="Quick actions"
         >
           <a className="truck-dock-invitation" href="/documents/jac-trucks-exclusive-invitation.pdf" target="_blank" rel="noopener noreferrer">

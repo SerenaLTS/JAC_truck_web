@@ -4300,6 +4300,7 @@ select:focus-visible {
   .truck-model-menu[open] .truck-model-options { padding-block: 20px 26px; }
   .truck-model-options a img { width: min(560px, 100%); }
   .truck-header { position: relative; z-index: 60; }
+  .truck-header > .truck-header-cta { display: none; }
   .truck-header .truck-menu { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; min-width: 86px; height: 42px; padding: 0 18px; border-radius: 999px; color: #181a1f; background: #fff; }
   .truck-menu > span:first-child { font-size: 14px; font-weight: 600; text-transform: uppercase; }
   .truck-menu-icon { display: none; }
@@ -4312,6 +4313,7 @@ select:focus-visible {
   .truck-model-options { display: none; }
   .truck-bottom-bar.is-floating { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; min-height: 58px; padding: 8px 10px; border-radius: 14px; }
   .truck-bottom-bar.is-docked { display: none; }
+  .truck-bottom-bar.is-above-footer { position: fixed; bottom: var(--dock-gap); left: 12px; right: 12px; width: auto; }
   .truck-bottom-bar > a:not(.btn) { justify-content: center; gap: 5px; font-size: 11px; white-space: nowrap; }
   .truck-bottom-bar > .btn { min-height: 40px; padding: 0 11px; font-size: 10px; white-space: nowrap; }
   .truck-site { padding-bottom: 86px; }
