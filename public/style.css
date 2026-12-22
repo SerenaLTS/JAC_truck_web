@@ -4862,24 +4862,13 @@ select:focus-visible {
 @media (max-width: 700px) {
   .truck-history-panel .truck-history-timeline {
     position: relative;
+    background-image: linear-gradient(var(--jac-accent), var(--jac-accent));
+    background-repeat: no-repeat;
+    background-size: 3px calc(100% - 26px);
+    background-position: center 13px;
   }
   .truck-history-panel .truck-history-timeline::before {
-    content: '';
-    position: absolute;
-    z-index: 0;
-    top: 13px;
-    bottom: 13px;
-    left: 50%;
-    right: auto;
-    width: 3px;
-    height: auto;
-    background: var(--jac-accent);
-    transform: translateX(-50%);
-    transform-origin: top;
-    transition: none;
-  }
-  .truck-history-panel[data-reveal] .truck-history-timeline::before {
-    transform: translateX(-50%);
+    content: none;
   }
   .truck-history-panel .truck-history-timeline li::after { content: none; }
   .truck-history-panel .truck-history-node {
