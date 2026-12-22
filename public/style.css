@@ -4274,11 +4274,11 @@ select:focus-visible {
 .truck-model-menu { position: relative; }
 .truck-model-menu summary { list-style: none; cursor: pointer; white-space: nowrap; padding: 5px 12px; border-radius: 4px; font-weight: 600; }
 .truck-model-menu summary::-webkit-details-marker { display: none; }
-.truck-model-options a img { display: block; width: 180px; height: auto; object-fit: contain; }
+.truck-model-options a img { display: block; width: min(420px, 70vw); height: auto; object-fit: contain; }
 .truck-model-menu summary[aria-current='page'],
 .truck-model-menu summary:hover,
 .truck-model-menu summary:focus-visible { background: #707070; }
-.truck-model-options { position: absolute; top: 100%; left: 0; min-width: 190px; padding: 10px; background: #181a1f; border-radius: 4px; box-shadow: 0 8px 20px #0003; }
+.truck-model-options { position: absolute; z-index: 50; top: 100%; left: 50%; width: min(460px, 80vw); padding: 16px; transform: translateX(-50%); background: #fff; border-radius: 0 0 8px 8px; box-shadow: 0 14px 28px rgb(0 0 0 / 18%); }
 .truck-model-options a { display: block; font-size: 16px !important; }
 @media (min-width: 1281px) {
   .truck-nav > a, .truck-model-menu summary { font-size: 20px; }
@@ -4294,7 +4294,8 @@ select:focus-visible {
   .truck-header { min-height: 70px; padding-block: 14px; }
   .truck-header .truck-logo { width: 150px; }
   .truck-model-menu summary { font-size: 16px; }
-  .truck-model-options { position: static; margin-top: 8px; min-width: 0; box-shadow: none; }
+  .truck-model-options { position: static; width: 100%; margin-top: 8px; padding: 12px; transform: none; border-radius: 8px; box-shadow: 0 8px 20px rgb(0 0 0 / 14%); }
+  .truck-model-options a img { width: min(420px, 100%); }
 }
 @media (max-width: 520px) {
   .truck-header .truck-logo { width: 125px; }
