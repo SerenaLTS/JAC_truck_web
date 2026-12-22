@@ -28,6 +28,7 @@ export function TruckShell({
   const dockRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLElement>(null);
+  const footerDockedRef = useRef(false);
 
   useEffect(() => {
     const dock = dockRef.current;
@@ -37,6 +38,16 @@ export function TruckShell({
     const update = () => {
       frame = 0;
       // Reserve the same height in normal flow so docking never shifts content.
+      if (footerDockedRef.current) {
+        const footerTopNow = footerRef.current?.getBoundingClientRect().top ?? Infinity;
+        if (footerTopNow > window.innerHeight + 100) {
+          footerDockedRef.current = false;
+          setDockAboveFooter(false);
+          dock.style.removeProperty('--dock-footer-offset');
+        } else {
+          return;
+        }
+      }
       dock.style.height = `${bar.getBoundingClientRect().height}px`;
       const bottomGap =
         Number.parseFloat(
@@ -49,14 +60,15 @@ export function TruckShell({
       setDockAboveFooter(footerTop < window.innerHeight - bar.getBoundingClientRect().height - bottomGap);
       if (footerTop < window.innerHeight) bar.style.setProperty('--dock-gap', `${Math.max(bottomGap, window.innerHeight - footerTop + 12)}px`);
       else bar.style.setProperty('--dock-gap', `${bottomGap}px`);
-      if (footerRef.current && footerTop < window.innerHeight) {
-        const dockTop = dock.getBoundingClientRect().top + window.scrollY;
+      dock.style.height = `${bar.getBoundingClientRect().height}px`;
+      if (footerRef.current && footerTop < window.innerHeight - bar.getBoundingClientRect().height - bottomGap) {
         const footerTopInDocument = footerTop + window.scrollY;
-        const footerOffset = Math.max(0, footerTopInDocument - dockTop - bar.getBoundingClientRect().height);
-        dock.style.setProperty('--dock-footer-offset', `${footerOffset}px`);
-        dock.style.height = `${footerOffset + bar.getBoundingClientRect().height}px`;
-      } else {
-        dock.style.height = `${bar.getBoundingClientRect().height}px`;
+        const dockTopInDocument = dock.getBoundingClientRect().top + window.scrollY;
+        const offset = Math.max(0, footerTopInDocument - dockTopInDocument - bar.getBoundingClientRect().height);
+        dock.style.setProperty('--dock-footer-offset', `${offset}px`);
+        dock.style.height = `${offset + bar.getBoundingClientRect().height}px`;
+        footerDockedRef.current = true;
+        setDockAboveFooter(true);
       }
     };
     const schedule = () => {
