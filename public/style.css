@@ -4299,6 +4299,22 @@ select:focus-visible {
   .truck-model-options { position: absolute; left: 0; right: 0; width: 100vw; margin: 0; padding-inline: 20px; border-radius: 0; }
   .truck-model-menu[open] .truck-model-options { padding-block: 20px 26px; }
   .truck-model-options a img { width: min(560px, 100%); }
+  .truck-header { position: relative; z-index: 60; }
+  .truck-header .truck-menu { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; min-width: 86px; height: 42px; padding: 0 18px; border-radius: 999px; color: #181a1f; background: #fff; }
+  .truck-menu > span:first-child { font-size: 14px; font-weight: 600; text-transform: uppercase; }
+  .truck-menu-icon { display: none; }
+  .truck-mobile-menu { position: fixed; z-index: 55; inset: 0; overflow-y: auto; padding: 120px 28px 40px; background: #fff; opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity 220ms ease, transform 280ms ease, visibility 0s linear 280ms; }
+  .truck-mobile-menu.is-open { opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 0s; }
+  .truck-mobile-menu nav { display: grid; }
+  .truck-mobile-menu a { display: block; padding: 20px 0; border-bottom: 1px solid #e5e5e5; color: #181a1f; font-size: clamp(24px, 6vw, 34px); font-weight: 500; }
+  .truck-mobile-menu a[aria-current='page'] { color: #1976c9; }
+  .truck-nav.is-open { display: none; }
+  .truck-model-options { display: none; }
+  .truck-bottom-bar.is-floating { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; min-height: 58px; padding: 8px 10px; border-radius: 14px; }
+  .truck-bottom-bar.is-docked { display: none; }
+  .truck-bottom-bar > a:not(.btn) { justify-content: center; gap: 5px; font-size: 11px; white-space: nowrap; }
+  .truck-bottom-bar > .btn { min-height: 40px; padding: 0 11px; font-size: 10px; white-space: nowrap; }
+  .truck-site { padding-bottom: 86px; }
 }
 @media (max-width: 520px) {
   .truck-header .truck-logo { width: 125px; }

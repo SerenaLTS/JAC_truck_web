@@ -146,9 +146,20 @@ export function TruckShell({
           aria-expanded={menu}
           onClick={() => setMenu(!menu)}
         >
-          {menu ? <X /> : <Menu />}
+          <span>{menu ? 'Close' : 'Menu'}</span>
+          <span className="truck-menu-icon" aria-hidden="true">{menu ? <X /> : <Menu />}</span>
         </Button>
       </header>
+      <div className={`truck-mobile-menu${menu ? ' is-open' : ''}`} aria-hidden={!menu}>
+        <nav aria-label="Mobile navigation">
+          {truckLinks.map(([label, href]) => (
+            <a href={href} key={href} aria-current={path === href ? 'page' : undefined} onClick={() => setMenu(false)}>{label}</a>
+          ))}
+          <a href="/privacy" onClick={() => setMenu(false)}>Privacy</a>
+          <a href="/legal" onClick={() => setMenu(false)}>Legal</a>
+          <a href="/sitemap" onClick={() => setMenu(false)}>Sitemap</a>
+        </nav>
+      </div>
       <main id="main-content" className="truck-main">
         {children}
       </main>
@@ -159,7 +170,7 @@ export function TruckShell({
           className={`truck-bottom-bar${floating ? ' is-floating' : ' is-docked'}`}
           aria-label="Quick actions"
         >
-          <a href="/documents/jac-trucks-exclusive-invitation.pdf" target="_blank" rel="noopener noreferrer">
+          <a className="truck-dock-invitation" href="/documents/jac-trucks-exclusive-invitation.pdf" target="_blank" rel="noopener noreferrer">
             <FileText size={17} />
             Exclusive Invitation
           </a>
