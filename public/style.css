@@ -2786,25 +2786,25 @@ select:focus-visible {
     content: none;
   }
   .truck-history-timeline li {
-    min-height: 132px;
-    padding: 0 0 28px;
+    min-height: 152px;
+    padding: 0 0 36px;
   }
   .truck-history-timeline li:not(:last-child)::after {
     content: '';
     position: absolute;
     top: 18px;
-    bottom: -2px;
+    height: calc(100% - 18px);
     left: 50%;
     width: 2px;
     background: var(--jac-accent);
-    transform-origin: top;
+    transform-origin: top center;
     transition: transform 1.3s ease;
   }
   .truck-history-timeline li:nth-child(odd)::after {
-    transform: rotate(24deg) scaleY(1.08);
+    transform: rotate(24deg);
   }
   .truck-history-timeline li:nth-child(even)::after {
-    transform: rotate(-24deg) scaleY(1.08);
+    transform: rotate(-24deg);
   }
   .truck-history-node {
     position: absolute;
