@@ -1854,6 +1854,10 @@ select:focus-visible {
   max-width: 800px;
   padding: 20px 0 65px;
 }
+.truck-legal-copy {
+  width: 100%;
+  margin-inline: auto;
+}
 .truck-editorial h2 {
   font-size: 27px;
   margin-bottom: 24px;
