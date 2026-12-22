@@ -146,8 +146,7 @@ export function TruckShell({
           aria-expanded={menu}
           onClick={() => setMenu(!menu)}
         >
-          <span>{menu ? 'Close' : 'Menu'}</span>
-          <span className="truck-menu-icon" aria-hidden="true">{menu ? <X /> : <Menu />}</span>
+          {menu ? <X className="truck-menu-close-icon" aria-hidden="true" /> : <span>Menu</span>}
         </Button>
       </header>
       <div className={`truck-mobile-menu${menu ? ' is-open' : ''}`} aria-hidden={!menu}>
@@ -165,9 +164,6 @@ export function TruckShell({
           ) : (
             <a href={href} key={href} aria-current={path === href ? 'page' : undefined} onClick={() => setMenu(false)}>{label}</a>
           ))}
-          <a href="/privacy" onClick={() => setMenu(false)}>Privacy</a>
-          <a href="/legal" onClick={() => setMenu(false)}>Legal</a>
-          <a href="/sitemap" onClick={() => setMenu(false)}>Sitemap</a>
         </nav>
       </div>
       <main id="main-content" className="truck-main">

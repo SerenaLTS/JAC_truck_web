@@ -4318,6 +4318,7 @@ select:focus-visible {
   .truck-header > .truck-header-cta { display: none; }
   .truck-header .truck-menu { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; min-width: 86px; height: 42px; padding: 0 18px; border-radius: 999px; color: #181a1f; background: #fff; }
   .truck-menu > span:first-child { font-size: 14px; font-weight: 600; text-transform: uppercase; }
+  .truck-menu-close-icon { width: 24px; height: 24px; stroke-width: 1.8; }
   .truck-menu-icon { display: none; }
   .truck-mobile-menu { position: fixed; z-index: 55; inset: 0; overflow-y: auto; padding: 120px 28px 40px; background: #fff; opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity 220ms ease, transform 280ms ease, visibility 0s linear 280ms; }
   .truck-mobile-menu.is-open { opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 0s; }
