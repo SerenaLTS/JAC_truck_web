@@ -85,7 +85,7 @@ export function AssuranceSupport() {
             decision-makers, to make the transition to JAC Trucks work.”
           </p>
         </blockquote>
-        <figcaption>— Jeff Morgan</figcaption>
+        <figcaption>— Jeff Morgan, Director Heavy Commercial</figcaption>
       </figure>
     </section>
   );
