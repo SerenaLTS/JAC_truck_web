@@ -4309,7 +4309,7 @@ select:focus-visible {
   .truck-model-options { position: absolute; left: 0; right: 0; width: 100vw; margin: 0; padding-inline: 20px; border-radius: 0; }
   .truck-model-menu[open] .truck-model-options { padding-block: 20px 26px; }
   .truck-model-options a img { width: min(560px, 100%); }
-  .truck-header { position: relative; z-index: 60; }
+  .truck-header { position: sticky; top: 0; z-index: 60; }
   .truck-mobile-menu { display: block; }
   .truck-header > .truck-header-cta { display: none; }
   .truck-header .truck-menu { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; min-width: 86px; height: 42px; padding: 0 18px; border-radius: 999px; color: #181a1f; background: #fff; }
