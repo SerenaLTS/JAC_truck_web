@@ -4864,8 +4864,15 @@ select:focus-visible {
     position: relative;
     background-image: linear-gradient(var(--jac-accent), var(--jac-accent));
     background-repeat: no-repeat;
-    background-size: 3px calc(100% - 26px);
+    background-size: 3px 0;
     background-position: center 13px;
+    transition: background-size 2.8s cubic-bezier(.2,.7,.2,1);
+  }
+  .truck-history-panel[data-reveal='visible'] .truck-history-timeline {
+    background-size: 3px calc(100% - 26px);
+  }
+  .truck-history-panel:not([data-reveal='visible']) .truck-history-timeline {
+    background-size: 3px 0;
   }
   .truck-history-panel .truck-history-timeline::before {
     content: none;
