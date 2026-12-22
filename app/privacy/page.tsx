@@ -134,7 +134,9 @@ const privacyContent = [
 export default function Privacy() {
   return (
     <TruckShell>
-      <PageHeading eyebrow="INFORMATION" title="Privacy." />
+      <div className="truck-legal-heading">
+        <PageHeading eyebrow="INFORMATION" title="Privacy." />
+      </div>
       <section className="truck-editorial truck-legal-copy">
         {privacyContent.map((text, index) => /^\d+\. [A-Z]/.test(text) ? (
           <h2 key={index}>{text}</h2>

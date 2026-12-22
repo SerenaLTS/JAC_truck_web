@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { TruckShell, PageHeading } from '@/components/trucks/shell';
 
-export const metadata: Metadata = { title: 'Legal | JAC Trucks Australia' };
+export const metadata: Metadata = { title: 'Terms and Conditions | JAC Trucks Australia' };
 
 const legalContent = [
   "This site is provided as an introduction to JAC Trucks only, based on general information including that provided by third parties. Information given may change and some time may pass before this website can be updated in respect of all information affected. That being so JAC Trucks do not guarantee or warrant that information on this website is accurate or complete and makes no representations or warranties of any kind, express or implied, as to the operation of the site or the information, content or details disclosed on this site.",
@@ -27,7 +27,9 @@ const legalHeadings = new Set(['Vehicle Information', 'Copyright and Intellectua
 export default function Legal() {
   return (
     <TruckShell>
-      <PageHeading eyebrow="INFORMATION" title="Legal." />
+      <div className="truck-legal-heading">
+        <PageHeading eyebrow="INFORMATION" title="Terms and Conditions." />
+      </div>
       <section className="truck-editorial truck-legal-copy">
         {legalContent.map((text, index) => legalHeadings.has(text) ? (
           <h2 key={index}>{text}</h2>
