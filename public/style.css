@@ -3000,7 +3000,13 @@ select:focus-visible {
   --truck-shared-width: var(--truck-content-max-width);
   --truck-shared-gutter: var(--truck-page-gutter);
   width: 100%;
+  max-width: 100%;
   padding-bottom: 0;
+}
+
+@media (max-width: 800px) {
+  html { overflow-x: clip; }
+  .truck-site { width: 100%; max-width: 100%; }
 }
 
 /* Homepage full-bleed elements; editorial content below remains adjustable. */
