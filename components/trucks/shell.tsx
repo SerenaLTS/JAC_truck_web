@@ -115,7 +115,9 @@ export function TruckShell({
         >
           {truckLinks.map(([label, href]) => label === 'Models' ? (
             <details className="truck-model-menu" key={href}>
-              <summary aria-current={path === href ? 'page' : undefined}>Models <span aria-hidden="true">⌄</span></summary>
+              <summary aria-label="Models" aria-current={path === href ? 'page' : undefined}>
+                <img src="/dropdown.png" alt="" />
+              </summary>
               <div className="truck-model-options">
                 <a href={href} onClick={(event) => {
                   setMenu(false);
