@@ -47,10 +47,12 @@ export function TruckShell({
       );
       const footerTop = footerRef.current?.getBoundingClientRect().top ?? Infinity;
       setDockAboveFooter(footerTop < window.innerHeight - bar.getBoundingClientRect().height - bottomGap);
-      if (footerTop < window.innerHeight) {
-        bar.style.setProperty('--dock-gap', `${Math.max(bottomGap, window.innerHeight - footerTop + 12)}px`);
-      } else {
-        bar.style.setProperty('--dock-gap', `${bottomGap}px`);
+      if (footerTop < window.innerHeight) bar.style.setProperty('--dock-gap', `${Math.max(bottomGap, window.innerHeight - footerTop + 12)}px`);
+      else bar.style.setProperty('--dock-gap', `${bottomGap}px`);
+      if (footerRef.current && footerTop < window.innerHeight) {
+        const dockTop = dock.getBoundingClientRect().top + window.scrollY;
+        const footerTopInDocument = footerTop + window.scrollY;
+        dock.style.setProperty('--dock-footer-offset', `${Math.max(0, footerTopInDocument - dockTop - bar.getBoundingClientRect().height)}px`);
       }
     };
     const schedule = () => {
