@@ -4857,3 +4857,27 @@ select:focus-visible {
     align-items: stretch;
   }
 }
+
+/* Mobile home timeline: keep the connector on the exact center axis. */
+@media (max-width: 700px) {
+  .truck-history-panel .truck-history-timeline {
+    position: relative;
+    isolation: isolate;
+  }
+  .truck-history-panel .truck-history-timeline::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 4px;
+    bottom: 4px;
+    left: 50%;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: var(--jac-accent);
+    transform: translateX(-50%);
+    transform-origin: top;
+  }
+  .truck-history-panel .truck-history-timeline li::after { content: none; }
+  .truck-history-panel .truck-history-node { left: calc(50% - 9px); }
+}
