@@ -4312,8 +4312,7 @@ select:focus-visible {
   .truck-nav.is-open { display: none; }
   .truck-model-options { display: none; }
   .truck-bottom-bar.is-floating { left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; min-height: 58px; padding: 8px 10px; border-radius: 14px; }
-  .truck-bottom-bar.is-docked { display: none; }
-  .truck-bottom-bar.is-above-footer { display: grid; position: absolute; top: var(--dock-footer-offset); bottom: auto; left: 12px; right: 12px; width: auto; margin: 0; }
+  .truck-bottom-bar.is-docked { position: relative; inset: auto; left: 12px; right: 12px; width: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; min-height: 58px; padding: 8px 10px; border-radius: 14px; }
   .truck-bottom-bar > a:not(.btn) { justify-content: center; gap: 5px; font-size: 11px; white-space: nowrap; }
   .truck-bottom-bar > .btn { min-height: 40px; padding: 0 11px; font-size: 10px; white-space: nowrap; }
   .truck-site { padding-bottom: 86px; }
