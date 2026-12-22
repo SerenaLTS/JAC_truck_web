@@ -60,6 +60,9 @@ export function TruckHistoryPanel() {
         </a>
       </div>
       <ol className="truck-history-timeline">
+        <svg className="truck-history-flow" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M 50 0 V 25 H 20 V 50 H 80 V 75 H 20 V 100" />
+        </svg>
         {milestones.map((milestone) => (
           <li key={milestone.value}>
             <span className="truck-history-node" aria-hidden="true" />
