@@ -4862,12 +4862,11 @@ select:focus-visible {
 @media (max-width: 700px) {
   .truck-history-panel .truck-history-timeline {
     position: relative;
-    isolation: isolate;
   }
   .truck-history-panel .truck-history-timeline::before {
     content: '';
     position: absolute;
-    z-index: -1;
+    z-index: 0;
     top: 4px;
     bottom: 4px;
     left: 50%;
@@ -4875,9 +4874,16 @@ select:focus-visible {
     width: 2px;
     height: auto;
     background: var(--jac-accent);
-    transform: translateX(-50%);
+    transform: translateX(-50%) scaleY(1);
     transform-origin: top;
   }
   .truck-history-panel .truck-history-timeline li::after { content: none; }
-  .truck-history-panel .truck-history-node { left: calc(50% - 9px); }
+  .truck-history-panel .truck-history-node {
+    z-index: 1;
+    left: calc(50% - 9px);
+  }
+  .truck-history-panel .truck-history-milestone {
+    position: relative;
+    z-index: 1;
+  }
 }
