@@ -41,9 +41,9 @@ export function TruckShell({
         Number.parseFloat(
           getComputedStyle(bar).getPropertyValue('--dock-gap'),
         ) || 16;
-      setFloating(
-        dock.getBoundingClientRect().bottom > window.innerHeight - bottomGap,
-      );
+      const dockTop = dock.getBoundingClientRect().top;
+      const barHeight = bar.getBoundingClientRect().height;
+      setFloating(dockTop > window.innerHeight - barHeight - bottomGap);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
