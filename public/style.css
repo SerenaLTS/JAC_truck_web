@@ -4867,15 +4867,19 @@ select:focus-visible {
     content: '';
     position: absolute;
     z-index: 0;
-    top: 4px;
-    bottom: 4px;
+    top: 13px;
+    bottom: 13px;
     left: 50%;
     right: auto;
-    width: 2px;
+    width: 3px;
     height: auto;
     background: var(--jac-accent);
-    transform: translateX(-50%) scaleY(1);
+    transform: translateX(-50%);
     transform-origin: top;
+    transition: none;
+  }
+  .truck-history-panel[data-reveal] .truck-history-timeline::before {
+    transform: translateX(-50%);
   }
   .truck-history-panel .truck-history-timeline li::after { content: none; }
   .truck-history-panel .truck-history-node {
