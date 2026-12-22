@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 const slides = [
   {
     image: 'https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/4228f7b8-6c33-4af0-7a1a-899118aefd00/public',
+    mobileImage: '/images/Mobile/Banner-1.png',
     alt: 'White JAC electric truck at an Australian port',
     headline: 'The Electric Truck Built for Fleets.',
     description:
@@ -16,6 +17,7 @@ const slides = [
   },
   {
     image: 'https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/9473ed8e-d43c-421a-fff2-f19f58952500/public',
+    mobileImage: '/images/Mobile/banner-2.png',
     alt: 'JAC electric truck',
     headline: 'Choose your weight class.',
     description:
@@ -25,6 +27,7 @@ const slides = [
   },
   {
     image: 'https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/08cb927f-6a88-4998-c30b-cf07d29bff00/public',
+    mobileImage: '/images/Mobile/banner-3.png',
     alt: 'JAC electric truck for fleet operations',
     headline: 'Early Fleet Loans and Evaluations are on.',
     description:
@@ -95,16 +98,19 @@ export function TruckHeroCarousel() {
               aria-label={`${index + 1} of 3`}
               aria-hidden={index !== selected}
             >
-              <img
-                className="truck-photo-hero-image"
-                src={slide.image}
-                alt={slide.alt}
-                width={512}
-                height={213}
-                fetchPriority={index === 0 ? 'high' : 'auto'}
-                loading="eager"
-                draggable={false}
-              />
+              <picture className="truck-photo-hero-picture">
+                <source media="(max-width: 800px)" srcSet={slide.mobileImage} />
+                <img
+                  className="truck-photo-hero-image"
+                  src={slide.image}
+                  alt={slide.alt}
+                  width={512}
+                  height={213}
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
+                  loading="eager"
+                  draggable={false}
+                />
+              </picture>
               <div className="truck-photo-hero-content">
                 {index === 0 ? (
                   <h1>{slide.headline}</h1>
