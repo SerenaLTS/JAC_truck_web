@@ -204,18 +204,6 @@ export default function Models() {
           </div>
         </section>
         <TruckSafetyPanel />
-        <section
-          className="truck-brochure-request"
-          id="brochure"
-          aria-label="Request brochure"
-        >
-          <a
-            className="truck-brochure-button"
-            href={`${eoiHref}&topic=brochure`}
-          >
-            Request Brochure
-          </a>
-        </section>
       </div>
     </TruckShell>
   );
