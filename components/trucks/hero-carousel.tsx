@@ -8,9 +8,9 @@ const slides = [
   {
     image: 'https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/4228f7b8-6c33-4af0-7a1a-899118aefd00/public',
     alt: 'White JAC electric truck at an Australian port',
-    headline: 'The Electric Truck Built for Fleets',
+    headline: 'The Electric Truck Built for Fleets.',
     description:
-      'The JAC N45 EV and N65 EV. One electric platform, two GVM options - Launching early 2027',
+      'The JAC N45 EV and N65 EV. One electric platform, two GVM options. Launching early 2027.',
     button: 'Explore',
     href: '/models',
   },

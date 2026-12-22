@@ -3,11 +3,11 @@
 import { useEffect, useRef } from 'react';
 
 const milestones = [
-  { value: '1964', text: 'JAC established' },
-  { value: '130+', text: 'Countries and regions reached' },
+  { value: '1964', text: 'JAC established.' },
+  { value: '130+', text: 'Countries and regions reached.' },
   {
     value: '#1',
-    text: 'China’s exporter of mid-to-high-end light trucks in 2025, 18 years running',
+    text: 'China’s exporter of mid-to-high-end light trucks in 2025, 18 years running.',
   },
   {
     value: '2027',
