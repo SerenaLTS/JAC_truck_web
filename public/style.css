@@ -4231,6 +4231,7 @@ select:focus-visible {
 
 /* Shared navigation: JAC Ute-style charcoal header and grey selection. */
 .truck-header { background: #181a1f; }
+.truck-mobile-menu { display: none; }
 .truck-nav a {
   padding: 5px 12px;
   border-radius: 4px;
@@ -4300,6 +4301,7 @@ select:focus-visible {
   .truck-model-menu[open] .truck-model-options { padding-block: 20px 26px; }
   .truck-model-options a img { width: min(560px, 100%); }
   .truck-header { position: relative; z-index: 60; }
+  .truck-mobile-menu { display: block; }
   .truck-header > .truck-header-cta { display: none; }
   .truck-header .truck-menu { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; min-width: 86px; height: 42px; padding: 0 18px; border-radius: 999px; color: #181a1f; background: #fff; }
   .truck-menu > span:first-child { font-size: 14px; font-weight: 600; text-transform: uppercase; }
