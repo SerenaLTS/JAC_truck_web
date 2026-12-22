@@ -92,6 +92,7 @@ export function TruckHeroCarousel() {
           {slides.map((slide, index) => (
             <div
               className="truck-photo-hero"
+              data-slide-index={index}
               key={index}
               role="group"
               aria-roledescription="slide"
