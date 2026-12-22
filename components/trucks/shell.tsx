@@ -116,7 +116,7 @@ export function TruckShell({
           {truckLinks.map(([label, href]) => label === 'Models' ? (
             <details className="truck-model-menu" key={href}>
               <summary aria-current={path === href ? 'page' : undefined}>Models</summary>
-              <div className="truck-model-options">
+              <div className="truck-model-options" aria-label="Models">
                 <a href={href} onClick={(event) => {
                   setMenu(false);
                   event.currentTarget.closest('details')?.removeAttribute('open');
