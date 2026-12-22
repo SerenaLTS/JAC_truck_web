@@ -115,14 +115,14 @@ export function TruckShell({
         >
           {truckLinks.map(([label, href]) => label === 'Models' ? (
             <details className="truck-model-menu" key={href}>
-              <summary aria-label="Models" aria-current={path === href ? 'page' : undefined}>
-                <img src="/dropdown.png" alt="" />
-              </summary>
+              <summary aria-current={path === href ? 'page' : undefined}>Models</summary>
               <div className="truck-model-options">
                 <a href={href} onClick={(event) => {
                   setMenu(false);
                   event.currentTarget.closest('details')?.removeAttribute('open');
-                }}>N45EV/N65EV</a>
+                }} aria-label="N45EV/N65EV">
+                  <img src="/dropdown.png" alt="N45EV/N65EV" />
+                </a>
               </div>
             </details>
           ) : (

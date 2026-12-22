@@ -4274,7 +4274,7 @@ select:focus-visible {
 .truck-model-menu { position: relative; }
 .truck-model-menu summary { list-style: none; cursor: pointer; white-space: nowrap; padding: 5px 12px; border-radius: 4px; font-weight: 600; }
 .truck-model-menu summary::-webkit-details-marker { display: none; }
-.truck-model-menu summary img { display: block; width: 82px; height: 41px; object-fit: contain; }
+.truck-model-options a img { display: block; width: 180px; height: auto; object-fit: contain; }
 .truck-model-menu summary[aria-current='page'],
 .truck-model-menu summary:hover,
 .truck-model-menu summary:focus-visible { background: #707070; }
