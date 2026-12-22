@@ -47,9 +47,11 @@ export default function About() {
       >
         <div className="truck-history-foundation-inner">
           <div className="truck-history-media">
-            <PhotoPlaceholder
-              title="JAC Global"
-              suggestion="Image coming soon."
+            <img
+              className="truck-history-export-image"
+              src="https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/1ab0a7cc-b35d-4a97-a1c2-aa2207605200/public"
+              alt="JAC trucks"
+              loading="lazy"
             />
           </div>
 
@@ -95,7 +97,7 @@ export default function About() {
           <div className="truck-history-media">
             <img
               className="truck-history-export-image"
-              src="/images/history/trucks.jpg"
+              src="https://imagedelivery.net/86Mp4zXfIaJ0UYDILYNrMw/4b8f0bf5-7eee-429d-7a08-8ebde5860e00/public"
               alt="JAC trucks"
               loading="lazy"
             />
