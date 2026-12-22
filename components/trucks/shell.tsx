@@ -152,7 +152,17 @@ export function TruckShell({
       </header>
       <div className={`truck-mobile-menu${menu ? ' is-open' : ''}`} aria-hidden={!menu}>
         <nav aria-label="Mobile navigation">
-          {truckLinks.map(([label, href]) => (
+          {truckLinks.map(([label, href]) => label === 'Models' ? (
+            <details className="truck-mobile-models" key={href}>
+              <summary aria-current={path === href ? 'page' : undefined}>
+                <span>Models</span><span className="truck-mobile-models-chevron" aria-hidden="true" />
+              </summary>
+              <a className="truck-mobile-model-card" href={href} onClick={() => setMenu(false)}>
+                <img src="/dropdown.png" alt="" />
+                <span>N45EV / N65EV</span>
+              </a>
+            </details>
+          ) : (
             <a href={href} key={href} aria-current={path === href ? 'page' : undefined} onClick={() => setMenu(false)}>{label}</a>
           ))}
           <a href="/privacy" onClick={() => setMenu(false)}>Privacy</a>

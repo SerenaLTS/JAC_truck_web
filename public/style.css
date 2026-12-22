@@ -4319,6 +4319,14 @@ select:focus-visible {
   .truck-mobile-menu.is-open { opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 0s; }
   .truck-mobile-menu nav { display: grid; }
   .truck-mobile-menu a { display: block; padding: 20px 0; border-bottom: 1px solid #e5e5e5; color: #181a1f; font-size: clamp(24px, 6vw, 34px); font-weight: 500; }
+  .truck-mobile-models { border-bottom: 1px solid #e5e5e5; }
+  .truck-mobile-models summary { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; cursor: pointer; list-style: none; font-size: clamp(24px, 6vw, 34px); font-weight: 500; }
+  .truck-mobile-models summary::-webkit-details-marker { display: none; }
+  .truck-mobile-models-chevron { width: 12px; height: 12px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform 180ms ease; }
+  .truck-mobile-models[open] .truck-mobile-models-chevron { transform: rotate(225deg) translate(-2px, -1px); }
+  .truck-mobile-menu .truck-mobile-model-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 8px 0 18px; font-size: 16px; }
+  .truck-mobile-model-card img { display: block; width: 100%; max-width: 420px; height: auto; }
+  .truck-mobile-model-card span { white-space: nowrap; font-size: 15px; }
   .truck-mobile-menu a[aria-current='page'] { color: #1976c9; }
   .truck-nav.is-open { display: none; }
   .truck-model-options { display: none; }
