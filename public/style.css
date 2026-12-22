@@ -2783,12 +2783,21 @@ select:focus-visible {
     gap: 0;
     padding-block: 4px;
   }
-  .truck-history-flow { display: block; position: absolute; z-index: 0; top: 0; bottom: 0; left: 50%; width: 0; height: 100%; overflow: visible; pointer-events: none; }
-  .truck-history-flow path { fill: none; stroke: var(--jac-accent); stroke-width: 0.55; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.8s cubic-bezier(.2,.7,.2,1); }
-  .truck-history-panel[data-reveal='visible'] .truck-history-flow path { stroke-dashoffset: 0; }
   .truck-history-timeline::before {
-    content: none;
+    content: '';
+    position: absolute;
+    z-index: 0;
+    top: 4px;
+    bottom: 4px;
+    left: 50%;
+    width: 2px;
+    height: auto;
+    background: var(--jac-accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 2.8s cubic-bezier(.2,.7,.2,1);
   }
+  .truck-history-panel[data-reveal='visible'] .truck-history-timeline::before { transform: scaleY(1); }
   .truck-history-timeline li {
     min-height: 152px;
     padding: 0 0 36px;
@@ -2814,10 +2823,6 @@ select:focus-visible {
     text-align: right;
   }
   .truck-history-panel[data-reveal='pending'] .truck-history-timeline li::after {
-    transform: scaleY(0);
-  }
-  .truck-history-panel[data-reveal='pending'] .truck-history-flow path { stroke-dashoffset: 1; }
-  .truck-history-panel[data-reveal='pending'] .truck-history-timeline::before {
     transform: scaleY(0);
   }
 }
